@@ -1,63 +1,63 @@
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.20369.1795988933636494770
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.20368.1795988930315298190
  for <meta-virtualization@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 13:48:53 -0800
+ Sun, 29 Nov 2026 13:48:50 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=VJ0BHhlN;
- spf=pass (domain: gmail.com, ip: 209.85.221.44, mailfrom: john.madieu@gmail.com)
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-498f5fa5103so5748080f8f.2
-        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 13:48:53 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=TP3A3bCj;
+ spf=pass (domain: gmail.com, ip: 209.85.221.54, mailfrom: john.madieu@gmail.com)
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so6072213f8f.0
+        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 13:48:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795988932; x=1796593732; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1795988928; x=1796593728; darn=lists.yoctoproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tzDsYxTimfvcwJGT5A93EEOwaMIRqVI9kfTNOel2cm8=;
-        b=VJ0BHhlNmtMlSgoMu0mR5RPA4UxuKWXzdw58J0CjMgcufy6W5vOSFYO3fJ9CBdgliS
-         ViC6dt06+x+M8WySQvFBiiWDK8/+bnZHM89X52/kmrhoDiyjKxLYbNUsF3CE8uZ5RyRU
-         Pb/3+pEH+E9w4BmW2fl+hC81ZsE19XHiVj8Talk9L0KVyxhSlpqs6F9pQ/cy7lBTwshT
-         tyU2cctjIJ0fiothF5cTS91/XjKhMU8wP1s2dKc5SARbbLSLFxLfx1QQeyNkygV5OWMC
-         /QUul2gxj2yAWpKGur2ElrIOIbAtHii5GoYM6ooH9VZFu1HCRD8Ow2Aljyt/sLXB/MP+
-         oFiA==
+        bh=5nKgPZzDq4iPZ62kj0eW6U9C8FMK3TtqInvhVKFj+UM=;
+        b=TP3A3bCjmvwT2CGRENTWKFSjMUL/Zz7GQhzWJvQS9NtqKDpnyK87FIj5I4+c8gbkc0
+         oeaXvqBnSf9x8LExrgRO0yk4wcieY7Cx9oXyIF9gK2pFSCREsk8rbwJNVujYVsxH9O40
+         HxqWVn618kXrGKowHid0ToZ3DMkQmfgAbpu+CRNS0xUB6C98EV8uAYqqTerLn9xLOckA
+         SFIDd+u54cmCnm9yOeQwUD2ESpWP66dMpy3yO+Fc3jDM0FBSUoCJAqfpG4hJDWpCVpUn
+         mtgj51ByHRxY65/2NAZGePOs8vorHkiJz3MwxheQycUXQrQpHTntU5mNVN53jSs0M4vV
+         u4ZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795988932; x=1796593732;
+        d=1e100.net; s=20260707; t=1795988928; x=1796593728;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tzDsYxTimfvcwJGT5A93EEOwaMIRqVI9kfTNOel2cm8=;
-        b=ZY06clcoNPiYgZoYiZBX2JVqpWW/gB338oLDj4/0AlhoutejXECXFLwPuB9OrDpjlm
-         OSMUP6KhXvXsPAtxRLGKlO/UAgkpZFZjQ+rjtiNv+LUcui5xk+hhfP3TBuMTUXuQCufk
-         AxokhOdeeJfb+pALEgwqFbWf71xzKYnJ5D17XJXYEJSLmyILkWisbnCHywa0hKIXODqR
-         iazpyik8RPkbWhOzqQHn3AzAK1hqaVmHT7oWDfEXXBK/T5NxxOjxeL1EXt1E9+adVTEt
-         xwxJaPu6zqNfal/LqdekAyMu85gY8sKxP4ngI6gSf2tpnkPc34S7q+fJd6Y8qmBQtBv7
-         4XEw==
-X-Gm-Message-State: APuU4Z/oGq9PFtcmH7SE+RWrCCT1ma/XEGk/d3V2k/lBtrZCBmMOWE6k
-	+11yCG/Ku3hb7h+tE9+VoR8zE6XHfJ2mjDf/L4PuDbQo9kuG3EK927wauWigpHveuHE=
-X-Gm-Gg: AZFdTZdLiwRAH0jU1tnkqfRsXFIgweir5fHlElhnxByFOfCATVaYO7Sv8PV9W8J3EcC
-	tE64UnjWDBBMjhQSekS6pR5SG65TZWKPtI88Bslq/m1+WIHnoQxqrSAB4FW4w4wD7Gbm5TinMrS
-	ecmdQWMq8Z84ibx7QbnFrwdDMT2BaA+GZFvLjanICZo/t3LPpTq71UX/H599+bAzBdPiAMe/XgP
-	1nXk5bVK3ARIFU2ytQCIbWNRm2fQUykmBBBtOVJ8O75lcNTSTtZFkFjAhFf7LQuokA+UHrTXmjh
-	ei2M9C58Lg9MqI/MZw1FqsA087UW5m99Yl1iIUTma3YF3/NdgAqrV8sBr/WVQwTBycIwzygI5tY
-	pxDv6DZ6m2WjcmGeAQ4gOB2XoNIFqVRdmx9V6AQVmJ7VP7sfIBGa6Sk1CWleJ7QjOsyPfZtaJ5j
-	O9R1HutYGE0BoitM5ibwy8QFckeLLahhXmUJEHFyUgMGXFlf+zIlwijYwIQzbWPyMU/Z1BoIx/K
-	vYHkkYZxuZzrvtPu1ZpKTiCnDbbIJ/0BFogT4CvDG8jFoHWvXkOWZF9VzP4KIi0ygkugVAO/pkM
-	1fa5BEGki8j4CCupwVJqfgVtkLhE8hTHy/eTrM/FmvUBpkw7jcjfQWdz37a3PHNlOQvd7ht48ZV
-	wloYqVSVIBxybd40eoTlz3Idyq8ZGaarZ9E7J0iyi6VxsIWOYUMGjNJr0abnOcQDbWG064XmpT9
-	NGIkgxSXjqd6PfADVtyNhRgpN7NoQHNZHRW7/d
-X-Received: by 2002:a5d:5888:0:b0:4a7:8406:1e91 with SMTP id ffacd0b85a97d-4abb532eaf0mr54037832f8f.30.1795988931647;
-        Sun, 29 Nov 2026 13:48:51 -0800 (PST)
+        bh=5nKgPZzDq4iPZ62kj0eW6U9C8FMK3TtqInvhVKFj+UM=;
+        b=iPyNYF0WNSgmA5LJB2qibpOLQvuhUeS6qYlyIdzgMj0K6QDK3UFbm7gDjPUzTIeR6z
+         quLngJ2xYWcJsHqJYam34FMg4K4tkDi4ZY7XNldNS/89xyXILCeF89FHHPSOPcRrEFNJ
+         BLD34SEyVzUfPHeDVgo0C9y1R0MSeLU7nnqRHDmGh908m3EoawD1gqRuZDAsweJ0i1S+
+         2vK3v/MSs5DBz6djPvlZzQ/idg4JbkKa+30dN+Ht8h95T81TRIgM2PqVnL9ko/g4/rQu
+         8/ysoqQFAPqETE9bIWScl1uW9TAXEAjn/M7QmH0y5BNl4cjfkHWo747P6KEYTgvYGGy6
+         2UQA==
+X-Gm-Message-State: APuU4Z95mJ0Kr+W2VeUHF+eCv8mlfGm2Bui3ZlqOJ84Q1UlK5iazk+Ap
+	j8r9Atk23JKzY0+6okj23szZNZTKN31qBQNbxYVdj+wPXf9oDacpEIpsizz3P80yhVc=
+X-Gm-Gg: AZFdTZcWRn/6pkARpo/U8zj8uK2O5yE+A9wADYukF2FjTaG0PTzqh0U/MmrWdP3tClU
+	87EetkfCbwNrHE6+uwZ/aHpvCXQFxpItylj7YYkKau2ilvJ9aoRAg5kHztrj3rwlmb+GJe31WHH
+	44JTtkbEp1MjbufOJTb7ihZMr6HoODtQBEa2SRoOFdaUC+L4gsIGlBAsw24n7hyUaFnfe3m6KSp
+	GJi/hqMzjrwz9r80AXfwq64XcyzQkwiTAh0/B4Qp1tQPl02QwCU52kR7fI8ZabvEIe9QZU6/MQR
+	TGB6pzd/LmEXHbGw9VIAYjJezpk1Wdq3880YU+kgLIIpfiujnm9Pu/ToVfRa9uMYdhL+Uor/SoO
+	RHAlR99KKbYUSMmTh3HdVebq3cGnbKBY7gJ73I9lAMUzUZWi3xCfLSFr455rIKEITM7CWwiYYQQ
+	7pv+HpGlATZXOflvflwFFv1zj7gN3DtTahWTMSUMBGoUzF+4UjjEtuE/S6Yl6qSemo9pBJq/tB7
+	Ir3Fs4in0nIewE24wbHCRpURCYokJgyc7/yYJKgEs2i3/aknT3jnqSFb6JgxKGexoV5zVpJKGCQ
+	bEQjsVfBB5dOCcEfLxggl0DJLMEbXUHGSZjj3wo/d46Ze5UZQvG+NKcA/p54HMlBodn8GBP7NP6
+	ZC55XQq829d73mj0cE68vQ4dnq8QplLs7nHKaUG1GHHI0oRaJBGvRTh1c1kODtFUISe9jSpORbP
+	A2oRoT69okaX5Ux0w=
+X-Received: by 2002:a05:6000:4310:b0:4a9:6c58:178a with SMTP id ffacd0b85a97d-4aa55bfeb43mr71724752f8f.12.1795988928331;
+        Sun, 29 Nov 2026 13:48:48 -0800 (PST)
 Return-Path: <john.madieu@gmail.com>
 Received: from jma-lap (2a02-8440-2604-b026-f9b8-494a-4e8e-28be.rev.sfr.net. [2a02:8440:2604:b026:f9b8:494a:4e8e:28be])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c3csm58065168f8f.36.2026.11.29.13.48.48
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c3csm58065168f8f.36.2026.11.29.13.48.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 13:48:50 -0800 (PST)
+        Sun, 29 Nov 2026 13:48:47 -0800 (PST)
 From: John Madieu <john.madieu@gmail.com>
 To: meta-virtualization@lists.yoctoproject.org
 Cc: bruce.ashfield@gmail.com,
 	John Madieu <john.madieu@gmail.com>
-Subject: [meta-virtualization][PATCH 2/2] container-registry: default to insecure only without a secure registry
-Date: Sun, 29 Nov 2026 22:48:19 +0100
-Message-ID: <20261129214819.2587429-3-john.madieu@gmail.com>
+Subject: [meta-virtualization][PATCH 1/2] docker-moby: drop the check-config patch for MEMCG_SWAP
+Date: Sun, 29 Nov 2026 22:48:18 +0100
+Message-ID: <20261129214819.2587429-2-john.madieu@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129214819.2587429-1-john.madieu@gmail.com>
 References: <20261129214819.2587429-1-john.madieu@gmail.com>
@@ -65,37 +65,101 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <meta-virtualization.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 21:48:58 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10196
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10195
 Content-Type: text/plain; charset="utf-8"
 
-container-registry.conf sets CONTAINER_REGISTRY_INSECURE ?= "1" and
-its header says to override CONTAINER_REGISTRY_SECURE = "1" for a TLS
-registry. Doing just that leaves both variables at 1, and parsing
-stops with "CONTAINER_REGISTRY_SECURE and CONTAINER_REGISTRY_INSECURE
-cannot both be set to '1'", so CONTAINER_REGISTRY_INSECURE = "0" has
-to be set as well.
+check-config.sh of docker-v29 only checks MEMCG_SWAP on kernels older
+than 5.8, so the patch that skipped that check on 6.1+ kernels has
+nothing left to do.
 
-Derive the default of CONTAINER_REGISTRY_INSECURE from
-CONTAINER_REGISTRY_SECURE, so that the documented override is enough.
-An explicit CONTAINER_REGISTRY_INSECURE still wins.
+When the patch was refreshed for docker-v29.0.0-rc.1, its hunk moved
+onto the CGROUP_PIDS check, where it opens an if in one { } block and
+closes it with fi in the next. The installed check-config.sh stops
+with a syntax error after the optional features, before the network
+and storage driver checks.
+
+Drop the patch.
 
 Signed-off-by: John Madieu <john.madieu@gmail.com>
 ---
- conf/distro/include/container-registry.conf | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ recipes-containers/docker/docker-moby_git.bb  |  1 -
+ ...g-make-CONFIG_MEMCG_SWAP-conditional.patch | 55 -------------------
+ 2 files changed, 56 deletions(-)
+ delete mode 100644 recipes-containers/docker/files/0001-check-config-make-CONFIG_MEMCG_SWAP-conditional.patch
 
-diff --git a/conf/distro/include/container-registry.conf b/conf/distro/include/container-registry.conf
-index 357e7913..1ab512f5 100644
---- a/conf/distro/include/container-registry.conf
-+++ b/conf/distro/include/container-registry.conf
-@@ -24,6 +24,6 @@
+diff --git a/recipes-containers/docker/docker-moby_git.bb b/recipes-containers/docker/docker-moby_git.bb
+index 271f006e..ed944a69 100644
+--- a/recipes-containers/docker/docker-moby_git.bb
++++ b/recipes-containers/docker/docker-moby_git.bb
+@@ -53,7 +53,6 @@ SRC_URI = "\
+ 	file://docker.init \
+         file://0001-cli-use-external-GO111MODULE-and-cross-compiler.patch \
+         file://0001-dynbinary-use-go-cross-compiler.patch;patchdir=src/import \
+-        file://0001-check-config-make-CONFIG_MEMCG_SWAP-conditional.patch;patchdir=src/import \
+ 	"
  
- CONTAINER_REGISTRY_URL ?= "localhost:5000"
- CONTAINER_REGISTRY_NAMESPACE ?= "yocto"
--CONTAINER_REGISTRY_INSECURE ?= "1"
-+CONTAINER_REGISTRY_INSECURE ?= "${@'0' if d.getVar('CONTAINER_REGISTRY_SECURE') == '1' else '1'}"
- 
- IMAGE_FEATURES:append = " container-registry"
+ DOCKER_COMMIT = "${SRCREV_moby}"
+diff --git a/recipes-containers/docker/files/0001-check-config-make-CONFIG_MEMCG_SWAP-conditional.patch b/recipes-containers/docker/files/0001-check-config-make-CONFIG_MEMCG_SWAP-conditional.patch
+deleted file mode 100644
+index b7fe5775..00000000
+--- a/recipes-containers/docker/files/0001-check-config-make-CONFIG_MEMCG_SWAP-conditional.patch
++++ /dev/null
+@@ -1,55 +0,0 @@
+-From 28c115da3c6c2e6edda08c30a779f1ffaab2fbc7 Mon Sep 17 00:00:00 2001
+-From: Bruce Ashfield <bruce.ashfield@gmail.com>
+-Date: Fri, 18 Oct 2024 18:27:16 +0000
+-Subject: [PATCH] check-config: make CONFIG_MEMCG_SWAP conditional
+-
+-Kernel's equal to or greater than 6.1 no longer have this
+-option. See this kernel commit:
+-
+-   commit e55b9f96860f6c6026cff97966a740576285e07b
+-   Author: Johannes Weiner <hannes@cmpxchg.org>
+-   Date:   Mon Sep 26 09:57:04 2022 -0400
+-
+-       mm: memcontrol: drop dead CONFIG_MEMCG_SWAP config symbol
+-
+-       Since 2d1c498072de ("mm: memcontrol: make swap tracking an integral part
+-       of memory control"), CONFIG_MEMCG_SWAP hasn't been a user-visible config
+-       option anymore, it just means CONFIG_MEMCG && CONFIG_SWAP.
+-
+-       Update the sites accordingly and drop the symbol.
+-
+-       [ While touching the docs, remove two references to CONFIG_MEMCG_KMEM,
+-         which hasn't been a user-visible symbol for over half a decade. ]
+-
+-       Link: https://lkml.kernel.org/r/20220926135704.400818-5-hannes@cmpxchg.org
+-       Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
+-       Acked-by: Shakeel Butt <shakeelb@google.com>
+-       Cc: Hugh Dickins <hughd@google.com>
+-       Cc: Michal Hocko <mhocko@suse.com>
+-       Cc: Roman Gushchin <roman.gushchin@linux.dev>
+-       Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+-
+-Upstream-Status: Inappropriate [embedded specific]
+-
+-Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
+----
+- contrib/check-config.sh | 4 +++-
+- 1 file changed, 3 insertions(+), 1 deletion(-)
+-
+-Index: import/contrib/check-config.sh
+-===================================================================
+---- import.orig/contrib/check-config.sh
+-+++ import/contrib/check-config.sh
+-@@ -253,9 +253,11 @@ echo 'Optional Features:'
+- 	check_flags SECCOMP_FILTER
+- }
+- {
+--	check_flags CGROUP_PIDS
+-+	if [ "$kernelMajor" -lt 6 ] || [ "$kernelMajor" -eq 6 -a "$kernelMinor" -le 1 ]; then
+-+		check_flags CGROUP_PIDS
+- }
+- {
+-+	fi
+- 	# Kernel v5.8+ removes MEMCG_SWAP_ENABLED and deprecates MEMCG_SWAP.
+- 	if [ "$kernelMajor" -lt 5 ] || [ "$kernelMajor" -eq 5 -a "$kernelMinor" -lt 8 ]; then
+- 		CODE=${EXITCODE}
 -- 
 2.25.1
 
