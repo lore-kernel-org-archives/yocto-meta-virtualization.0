@@ -1,94 +1,97 @@
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.26388.1796015082107074766
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.26389.1796015083081826070
  for <meta-virtualization@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 21:04:42 -0800
+ Sun, 29 Nov 2026 21:04:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=VcsErBKC;
- spf=pass (domain: gmail.com, ip: 209.85.219.53, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-9211bbce3abso77214276d6.3
-        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 21:04:41 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=ZFNSP2Y+;
+ spf=pass (domain: gmail.com, ip: 209.85.160.174, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-5363c8de563so99480591cf.0
+        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 21:04:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796015081; x=1796619881; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1796015082; x=1796619882; darn=lists.yoctoproject.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qZ8Wzy+IG3OXyq0Kp20HSN2sCekcpUBsI9upUrY/CrY=;
-        b=VcsErBKCez3ZaepcM2tqRZaU4YVce2sKbsR0IaYUNGqP81M1MWuupNFEkHq2Y0yust
-         Qe+V/XNqIB/WOqWM1J2ZiZFn4/L19SrE6Z/Dl+NOkBtCbrsxCbkECJ+ncLMT8iSheovR
-         g+KlVsKO3GcSTrTt5hcaYv9lwlqVNiwZY6vK0EhcxnDLi/w7JI62oiNep45cRKJWxzjI
-         IRs/N6wwgTnQqcLTggLmvQbP+Il6dvFspcD6J2BLdMRglBZSk7BOKvc+ynimq3bh0OS4
-         eaazG78kar7BcWPwoPjg15jv0UrAguoVaXhco3oB0QXf5PFwi6YXh2FTCiZYY0BEEWwA
-         OHgQ==
+        bh=K5Bv2udgV2tezwZ45ov4zLZQ697OR3kVqmwIbW6dO54=;
+        b=ZFNSP2Y+tFpdtIKxA9htbZsa54v/GHUydH2QqJV5WQTH+Oa2s1Bb7vGH31RBVXjoGT
+         uZSFaBZZgo7j8VAzd7q2xvFIDx8+aGBxqIQahTWTXTKZv1G55UX9nTdg85eA+dZAK+fr
+         xQPa0Ysy31qfW4yEkTzXRr+P5eI9jm26pM/boib9u/pSaQgqGzlxxY6WWffRJrKLgdye
+         Oe5R8Xf5dnp2kwfnylprZLSaZrxke0UnKt2u44Vh1ZaFTTsQ0cpU0udZIMPX84AmT2aV
+         zIcBBzigODv+Gycxs6yu+TezvWjH/XLy2ncuORKcye2pSj5MV1/nS+hpCfRvjFivYxzO
+         FCpg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796015081; x=1796619881;
+        d=1e100.net; s=20260707; t=1796015082; x=1796619882;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qZ8Wzy+IG3OXyq0Kp20HSN2sCekcpUBsI9upUrY/CrY=;
-        b=pgfP8NlalPQ8iF9z3hiquAsbTPqfPdsel7cV4uEbdBolc5GUoGI7iFU5ZvurC7ASDI
-         kgzgxWLKxT5rjHzw9wDbI0QkRCMoZlLZxdKCdOiXInNdV343Mwf3i+rv/9TaVv0t17B+
-         gTsKnkJevNnsJvCV/nsRAp9+Y2nMnpsGQhcQg8jlaLAw3Gs3ElP2pboJE5Dotg9xPuTQ
-         NuoDF6PabfHHYcaf9OxWAJVlSDQhzGcQaZKNgl08WzeNHkB4T7NEZD1HFytURyrE2u9x
-         qHGkWXPlxqZeOcSAnAoL+xE7d16pd+fWcpooDJZi0MkYliuWj5/eOKOXuqzuedHJqED7
-         Fvzg==
-X-Gm-Message-State: APuU4Z8O1xSCo29k/KFLKHWWhE7k1l+31fzOxeXeSlH0PqwuaWypK0Uw
-	MhhPGZPNUUq+MeEQEAFSjv3u3Qg967tlWTig3b0Md2wiVpy1R2oQlni5
-X-Gm-Gg: AZFdTZd7mm9CM/yIKyE2sCcFXdf2PYoz/IGUXmH/CHTEKIZnYQai0esqZZfnWhjej5O
-	ZfDs3NrN6bjrZxz6fmmHcG8qPulc366uRgYbo+L4RErw8PWqBPPjTlNvJF7aN6AzFDNqRsa9xdp
-	RGTs3fdaqDWa06RMXlZEhCP4mgqYB1tbtcbDAP89pn5kOYIRYrjXEWwt5vpDdRd1+ddLjJPws+T
-	RCgr5ljU6b5cvHVRBJoJKz7nTq4rHZglMt91BIadyH/0vBPhcePXth+G97AmyF/nMbHrLg8wClB
-	dGr7i8oM5bHXBCc+3hgsKK6O6C7vFpEJihTxtGjLjSiZ9mxWP+y7M45SWGSTAdy1YwzIbtO2JII
-	QeeTecvZcemvZjYs9VjNGIpGvUhOnOwuB8dBuv1TLjJUZWhGpCy43lQvXBFokXXJscbAOM1+VHF
-	NNa3VYqt3lpckqvfVcwia/qBRXToz9TET8jpkgn/WbxhE+KROBzCrsdwrOTgyq2ZJJqx7SVdLWd
-	dFQYBQc/wmNOl7lpBYxoJzqEW3qY3fXUi/OHEWPLDtatjIMrZ1SPghFk7KuHAmTy8oiLr90zKdJ
-	9caAuZSGOhFQjCkdE6bsazUK4Vd+Ihfvkrxb+9WzgcXfU0bCUPaEyyoc7oN3LlQO9PHiBHSiv/h
-	YRQ3vlGn9f6t0T6a2qBKYa9ww7aDZefmJU1vQm9B/RalOWxZneXwZO2d79wU1CHP/wNzS8ho=
-X-Received: by 2002:a05:6214:21a5:b0:921:6e9e:2fe6 with SMTP id 6a1803df08f44-9216e9e3073mr348209366d6.19.1796015080787;
-        Sun, 29 Nov 2026 21:04:40 -0800 (PST)
+        bh=K5Bv2udgV2tezwZ45ov4zLZQ697OR3kVqmwIbW6dO54=;
+        b=VGzzkmEnNHokTeXGY2kLerUNuZMe1eG1rS+1WYwjKKioYcEnfqH4n1WlrFjuJNfUuK
+         mz30NJhtydj2eim16g9Qr6E4e9dfwQy/ICqcZzDuI4F0SYDDKpj1OyZDQRFz7DtTwDfe
+         arju1iYIKxq5pIV2ZrVLnk2TrUJZ2Cm44+1T6hsvKFFZ5XK2+0IPfR5qot44lIh2EOBi
+         wpSspxs9TWDUx6i/LNAfRpiN6kit0j7RB8flITfsmupEQNzMPrKdhJIlTbS9PdfLynRt
+         ++yyFARRO//Mvw5R8Kif0/pxABoj98doorR1ghkCi9tXIBx301nt4F+z6ppw6rwHZPeD
+         Dotg==
+X-Gm-Message-State: APuU4Z/w00w/0DSY041HEl/NJOaBuWjmG669CFaSR/TLI5ydlgKpThvB
+	di2UriVbJv9t/8BkrcrJzMDpTqt6PRtoHkdtdbOfahJN5u7F7RXy00GH
+X-Gm-Gg: AZFdTZd9l1re5/M0Qt6s47gRQYDl1bUpjIGKfw4xoNfafpNS8A3E598nlRFqifSJCVX
+	2Re01isskQdsd8Mguif6DaXHNQ5WMTNfmzPQ1WifweyCMY6EWMM/gN/Thlw6I0XthpuyflWfvku
+	9kq7oPy4ca3l+JDXBcpPOaRiyrv6KdBSTWvP2pTm0/c1kZ01aAsEHfIzBepcRgW+QFpYBk/Lfim
+	ZcH073XF42dhcgxhqJJQukL6NGgPKGuFysTw/ZgiuAWzQGE4SvlfyGKYSNH5AwG4vuxYgaBQ0MQ
+	+Wl4CHF8vpix8rL39/Tgbgk7VsT1oDhReKLmOJty4PFtkyjz54taw4vO8u6rQwA+LT4VShQ8/Os
+	GtOR8t6/b50UyKbxGtsOkltgvfUPR0tzKx/sMN1eY+5uz/jVbqpoG6U6rPfrHLGtttJP5C9Giqm
+	5LZBIfiOhbnJktReEcl/mYiPXJee/uc1hcrwzKaa4YNrb6FtT7jFk8O/Dr/ha8jpTCNmMDnsplx
+	VW7HQZxKnftuTtKhHEV8Quw1GqmHW0P6KFvj0Qwua32DkSN0PaF7fVz0QQ9d/e4uywyFTt79Cle
+	Db0k1kNEbzx6WM7owCd9mSiIuqtqGm7zI8o5bePFiidYdRKq4jHFhD8muCkwRTUjuBew5BWNKOf
+	MWhW4bIP6WlT9LTAOkGyH8K0WgYgA+V+ituvw00dBvx9XWd/L6CwoPjMK50cZQtlZk98nXgQ=
+X-Received: by 2002:ac8:5707:0:b0:55d:2c25:9c79 with SMTP id d75a77b69052e-55d76a87794mr590073651cf.50.1796015081932;
+        Sun, 29 Nov 2026 21:04:41 -0800 (PST)
 Return-Path: <bruce.ashfield@gmail.com>
 Received: from [127.0.1.1] (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a058aasm283005316d6.33.2026.11.29.21.04.40
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d788ae02fsm269343501cf.29.2026.11.29.21.04.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:04:40 -0800 (PST)
-Message-ID: <6b0d03e8.f8e917fe.2417dc.d4b6@mx.google.com>
-Date: Sun, 29 Nov 2026 21:04:40 -0800 (PST)
+        Sun, 29 Nov 2026 21:04:41 -0800 (PST)
+Message-ID: <6b0d03e9.a56822fe.c8a21.a227@mx.google.com>
+Date: Sun, 29 Nov 2026 21:04:41 -0800 (PST)
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
 To: John Madieu <john.madieu@gmail.com>
 Cc: meta-virtualization@lists.yoctoproject.org
-Subject: Re: [meta-virtualization][PATCH 1/2] docker-moby: drop the
- check-config patch for MEMCG_SWAP
-In-Reply-To: <20261129214819.2587429-2-john.madieu@gmail.com>
+Subject: Re: [meta-virtualization][PATCH 2/2] container-registry: default to
+ insecure only without a secure registry
+In-Reply-To: <20261129214819.2587429-3-john.madieu@gmail.com>
 References: <20261129214819.2587429-1-john.madieu@gmail.com>
- <20261129214819.2587429-2-john.madieu@gmail.com>
+ <20261129214819.2587429-3-john.madieu@gmail.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
 List-Id: <meta-virtualization.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 30 Nov 2026 05:04:45 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10211
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10212
 
-merged
+> container-registry.conf sets CONTAINER_REGISTRY_INSECURE ?= "1" and
+> its header says to override CONTAINER_REGISTRY_SECURE = "1" for a TLS
+> registry. Doing just that leaves both variables at 1, and parsing
+> stops with "CONTAINER_REGISTRY_SECURE and CONTAINER_REGISTRY_INSECURE
+> cannot both be set to '1'", so CONTAINER_REGISTRY_INSECURE = "0" has
+> to be set as well.
+
+Thanks for finding this, but I fixed it a different way. What was
+wrong is the advice in the fragment header and in build-profiles.md:
+container-registry.conf is the insecure registry, so turning secure on
+on top of it really is turning on both, and the error is right.
+
+> Derive the default of CONTAINER_REGISTRY_INSECURE from
+> CONTAINER_REGISTRY_SECURE, so that the documented override is enough.
+> An explicit CONTAINER_REGISTRY_INSECURE still wins.
+
+I'd rather not key one default off the other. Instead there's now a
+container-registry-secure.conf fragment, so a TLS registry is just:
+
+  require conf/distro/include/container-registry-secure.conf
+
+The insecure fragment and the docs point at it, and including both
+fragments is still an error, with a message that says to pick one. It's
+on master as "conf/distro: add a secure container registry
+fragment" .. let me know if that works for your qemuarm64 setup.
 
 Bruce
-
-> check-config.sh of docker-v29 only checks MEMCG_SWAP on kernels older
-> than 5.8, so the patch that skipped that check on 6.1+ kernels has
-> nothing left to do.
->
-> When the patch was refreshed for docker-v29.0.0-rc.1, its hunk moved
-> onto the CGROUP_PIDS check, where it opens an if in one { } block and
-> closes it with fi in the next. The installed check-config.sh stops
-> with a syntax error after the optional features, before the network
-> and storage driver checks.
->
-> Drop the patch.
->
-> Signed-off-by: John Madieu <john.madieu@gmail.com>
-> ---
->  recipes-containers/docker/docker-moby_git.bb  |  1 -
->  ...g-make-CONFIG_MEMCG_SWAP-conditional.patch | 55 -------------------
->  2 files changed, 56 deletions(-)
->  delete mode 100644 recipes-containers/docker/files/0001-check-config-make-=
-CONFIG_MEMCG_SWAP-conditional.patch
->
