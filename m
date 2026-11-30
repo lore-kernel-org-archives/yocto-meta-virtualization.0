@@ -1,165 +1,97 @@
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.20368.1795988930315298190
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.24845.1796006512415575274
  for <meta-virtualization@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 13:48:50 -0800
+ Sun, 29 Nov 2026 18:41:52 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=TP3A3bCj;
- spf=pass (domain: gmail.com, ip: 209.85.221.54, mailfrom: john.madieu@gmail.com)
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so6072213f8f.0
-        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 13:48:50 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Dn6NDQ7G;
+ spf=pass (domain: gmail.com, ip: 209.85.222.181, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-949680e6d82so1039174985a.2
+        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 18:41:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795988928; x=1796593728; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5nKgPZzDq4iPZ62kj0eW6U9C8FMK3TtqInvhVKFj+UM=;
-        b=TP3A3bCjmvwT2CGRENTWKFSjMUL/Zz7GQhzWJvQS9NtqKDpnyK87FIj5I4+c8gbkc0
-         oeaXvqBnSf9x8LExrgRO0yk4wcieY7Cx9oXyIF9gK2pFSCREsk8rbwJNVujYVsxH9O40
-         HxqWVn618kXrGKowHid0ToZ3DMkQmfgAbpu+CRNS0xUB6C98EV8uAYqqTerLn9xLOckA
-         SFIDd+u54cmCnm9yOeQwUD2ESpWP66dMpy3yO+Fc3jDM0FBSUoCJAqfpG4hJDWpCVpUn
-         mtgj51ByHRxY65/2NAZGePOs8vorHkiJz3MwxheQycUXQrQpHTntU5mNVN53jSs0M4vV
-         u4ZA==
+        d=gmail.com; s=20260707; t=1796006511; x=1796611311; darn=lists.yoctoproject.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=r/TJ4A33TUvWKj2iYB4p735GYjoCNzOFLMLZvZcbMV0=;
+        b=Dn6NDQ7GKBKqh3qd2SQ1IzfA8dfMdJtvvp9SNlGby9VDtdqxlx2kUKF+6kuQwcOfxO
+         csOtigWIcLAeRDbhzDF/OmAWBC2TBYKJdzeWvcJYbeLDgGOG/ZYHKxHFOILSYIH7yKcD
+         RSMfLYNJFdBAOFSDMSxv44m69oAz+JDQmHMxygTaA/iqyC2GYgZFvitJxqgoBggz3yj8
+         JBbKQRA6ep7pCfkrvn5axkxD/DyBi1Z7162Uu2MV0wGIqp+YgZcnerk3yEuKigOoHHLk
+         70uJlYm2wRjuLKoqfBp/2YghdxAYZtqDjzkyZbC5/q1GLKaWNpmNETDmAwtg1Jljpxkh
+         sIuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795988928; x=1796593728;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5nKgPZzDq4iPZ62kj0eW6U9C8FMK3TtqInvhVKFj+UM=;
-        b=iPyNYF0WNSgmA5LJB2qibpOLQvuhUeS6qYlyIdzgMj0K6QDK3UFbm7gDjPUzTIeR6z
-         quLngJ2xYWcJsHqJYam34FMg4K4tkDi4ZY7XNldNS/89xyXILCeF89FHHPSOPcRrEFNJ
-         BLD34SEyVzUfPHeDVgo0C9y1R0MSeLU7nnqRHDmGh908m3EoawD1gqRuZDAsweJ0i1S+
-         2vK3v/MSs5DBz6djPvlZzQ/idg4JbkKa+30dN+Ht8h95T81TRIgM2PqVnL9ko/g4/rQu
-         8/ysoqQFAPqETE9bIWScl1uW9TAXEAjn/M7QmH0y5BNl4cjfkHWo747P6KEYTgvYGGy6
-         2UQA==
-X-Gm-Message-State: APuU4Z95mJ0Kr+W2VeUHF+eCv8mlfGm2Bui3ZlqOJ84Q1UlK5iazk+Ap
-	j8r9Atk23JKzY0+6okj23szZNZTKN31qBQNbxYVdj+wPXf9oDacpEIpsizz3P80yhVc=
-X-Gm-Gg: AZFdTZcWRn/6pkARpo/U8zj8uK2O5yE+A9wADYukF2FjTaG0PTzqh0U/MmrWdP3tClU
-	87EetkfCbwNrHE6+uwZ/aHpvCXQFxpItylj7YYkKau2ilvJ9aoRAg5kHztrj3rwlmb+GJe31WHH
-	44JTtkbEp1MjbufOJTb7ihZMr6HoODtQBEa2SRoOFdaUC+L4gsIGlBAsw24n7hyUaFnfe3m6KSp
-	GJi/hqMzjrwz9r80AXfwq64XcyzQkwiTAh0/B4Qp1tQPl02QwCU52kR7fI8ZabvEIe9QZU6/MQR
-	TGB6pzd/LmEXHbGw9VIAYjJezpk1Wdq3880YU+kgLIIpfiujnm9Pu/ToVfRa9uMYdhL+Uor/SoO
-	RHAlR99KKbYUSMmTh3HdVebq3cGnbKBY7gJ73I9lAMUzUZWi3xCfLSFr455rIKEITM7CWwiYYQQ
-	7pv+HpGlATZXOflvflwFFv1zj7gN3DtTahWTMSUMBGoUzF+4UjjEtuE/S6Yl6qSemo9pBJq/tB7
-	Ir3Fs4in0nIewE24wbHCRpURCYokJgyc7/yYJKgEs2i3/aknT3jnqSFb6JgxKGexoV5zVpJKGCQ
-	bEQjsVfBB5dOCcEfLxggl0DJLMEbXUHGSZjj3wo/d46Ze5UZQvG+NKcA/p54HMlBodn8GBP7NP6
-	ZC55XQq829d73mj0cE68vQ4dnq8QplLs7nHKaUG1GHHI0oRaJBGvRTh1c1kODtFUISe9jSpORbP
-	A2oRoT69okaX5Ux0w=
-X-Received: by 2002:a05:6000:4310:b0:4a9:6c58:178a with SMTP id ffacd0b85a97d-4aa55bfeb43mr71724752f8f.12.1795988928331;
-        Sun, 29 Nov 2026 13:48:48 -0800 (PST)
-Return-Path: <john.madieu@gmail.com>
-Received: from jma-lap (2a02-8440-2604-b026-f9b8-494a-4e8e-28be.rev.sfr.net. [2a02:8440:2604:b026:f9b8:494a:4e8e:28be])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c3csm58065168f8f.36.2026.11.29.13.48.46
+        d=1e100.net; s=20260707; t=1796006511; x=1796611311;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r/TJ4A33TUvWKj2iYB4p735GYjoCNzOFLMLZvZcbMV0=;
+        b=kGANX5Eevl6zPIWLEEkkD0pBQsq/Z8HE+DyH0DOjB2JKHeq2XxfzAnPVx1T7I47wVV
+         gawBAWdbHxRgZZ5hTdWN9wntOYpvzJMpe4/x3vbJPsGJJrmhzAU7GvPanMwTpXTX7gLZ
+         dgKaeb20mAV2gHWTje5fKnMYjC0t+lrgPqYL5XkuIgRXFNwhDlMXk8N/V10zHLxAutyk
+         zwj79ijirqYj2Q5LO0XyrFh96y3+mWOo8RVAXmvNDTYUtZSG25olq+6Cc7S1qtcnugFu
+         TD0v7oKhTBFPub/YdAnOHEKeifbhgd6s2aKDFgiAbOL/iZeXlktHbzglz2dLpd4dpx6h
+         5e3A==
+X-Gm-Message-State: APuU4Z+qjxwZNIEZzZcIiYQCar7wbyNniRhAbnY6R78oGrxZvMPRVWus
+	g7u4F1Dy/H86G8qPwvzF+w7YsAng0xHXzTbkjNFyrFbDwHeWUEtlzg8Z
+X-Gm-Gg: AZFdTZeJULMwSsuKt3mt7cMo6paJVWyj3iEprOsVxGfk7AynwsG2qEQim7yYKxPhNOt
+	PnohPJiP6gvI9sCeXUx/rRKgqHaGR2UPY3TG2Wy7AZoPRHAXp6cXE5ma1LvaQ+7mXrK2YIyTT29
+	QnVqHqcTTA6p38QF9Unb9575zTaGegii8dKQmi+BvpQQFkYFc89ehDpqLSRTBfK9dU1Gxkpmdfq
+	DAfScQcna9GMRAgXoj/SIg1yo5G73qUmd4gX1Ybvg1HLbWI7QFXPiPFKgHT1PST6CIyeo45qIdl
+	UJTbGZ2b5jWFkXtYyoCrbUPetkWpR/dOlxWnnfHiqltPSx3ZCeSyacU5KnhJcxws+w5x3yn45zA
+	oAz952XuXiCC2XW9Hx2T+maySrjTwUyGX+aAj21xTkW9HmypYEal66zSOTc8ocVNbk/hI4H9szZ
+	3pQfhQo8lJ+hKY/vLzlbS+Wxn0V4CtzW6rXDoa/cwDIwcdy7+srmr0HeOmdGY+tVfm6LjqkwyPU
+	ntU4Ht8qXvqVx719nsbgoRV9FBXFZO2mp9nFbfCkhL6TQjen5H4Pnnj0dYTt6nhSOMt02b8uXdZ
+	Gk6nakte41D+YmLuW4BZOhFip0Kq1aHwbotsx8Eosi+W2L5j1hrDcnCw7Gj8KUkglvedMsJEVj3
+	utKAdVO5cy9dD7kT9l/goEqNfLJy7fW6e7T2qQUmTnveGaXEnKg==
+X-Received: by 2002:a05:620a:414c:b0:949:ba12:58e3 with SMTP id af79cd13be357-949bab383e5mr5834219685a.80.1796006510998;
+        Sun, 29 Nov 2026 18:41:50 -0800 (PST)
+Return-Path: <bruce.ashfield@gmail.com>
+Received: from [127.0.1.1] (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a09477acfsm1204018385a.32.2026.11.29.18.41.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 13:48:47 -0800 (PST)
-From: John Madieu <john.madieu@gmail.com>
-To: meta-virtualization@lists.yoctoproject.org
-Cc: bruce.ashfield@gmail.com,
-	John Madieu <john.madieu@gmail.com>
-Subject: [meta-virtualization][PATCH 1/2] docker-moby: drop the check-config patch for MEMCG_SWAP
-Date: Sun, 29 Nov 2026 22:48:18 +0100
-Message-ID: <20261129214819.2587429-2-john.madieu@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129214819.2587429-1-john.madieu@gmail.com>
-References: <20261129214819.2587429-1-john.madieu@gmail.com>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-List-Id: <meta-virtualization.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 21:48:58 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10195
+        Sun, 29 Nov 2026 18:41:50 -0800 (PST)
+Message-ID: <6b0ce26e.88724709.3ba65c.e242@mx.google.com>
+Date: Sun, 29 Nov 2026 18:41:50 -0800 (PST)
+From: Bruce Ashfield <bruce.ashfield@gmail.com>
+To: Deepak Rathore <deeratho@cisco.com>
+Cc: meta-virtualization@lists.yoctoproject.org
+Subject: Re: [meta-virtualization][wrynose][PATCH 1/3] docker-moby: fix CVE-2026-17106
+In-Reply-To: <20261125090033.2807645-1-deeratho@cisco.com>
+References: <20261125090033.2807645-1-deeratho@cisco.com>
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+List-Id: <meta-virtualization.lists.yoctoproject.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 30 Nov 2026 02:41:54 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10197
 
-check-config.sh of docker-v29 only checks MEMCG_SWAP on kernels older
-than 5.8, so the patch that skipped that check on 6.1+ kernels has
-nothing left to do.
+> Vendor go-archive v0.3.3 to fix archive extraction path traversal and
+> preserve valid archive handling. Apply the upstream path-resolution
+> correction so symlinks are resolved before parent traversal. Adapt the
+> archive option setup for the target source tree.
 
-When the patch was refreshed for docker-v29.0.0-rc.1, its hunk moved
-onto the CGROUP_PIDS check, where it opens an if in one { } block and
-closes it with fi in the next. The installed check-config.sh stops
-with a syntax error after the optional features, before the network
-and storage driver checks.
+I've merged the series to wrynose, but this one needs a follow up.
 
-Drop the patch.
+Moving go-archive from v0.2.0 to v0.3.3 is about 100 upstream commits,
+including the os.Root rewrite of tar extraction and the regressions it
+caused that were fixed in v0.3.1 - v0.3.3. That's well past what we
+normally take on a stable branch. I looked, and the fix doesn't
+backport to v0.2.0 on its own, and upstream only ever fixed it by moving
+docker to v0.3.x .. so I'm taking it.
 
-Signed-off-by: John Madieu <john.madieu@gmail.com>
----
- recipes-containers/docker/docker-moby_git.bb  |  1 -
- ...g-make-CONFIG_MEMCG_SWAP-conditional.patch | 55 -------------------
- 2 files changed, 56 deletions(-)
- delete mode 100644 recipes-containers/docker/files/0001-check-config-make-CONFIG_MEMCG_SWAP-conditional.patch
+> +Backport Changes:
+> +- Replace the complete vendored go-archive directory with v0.3.3 because
+> +  the target source starts from v0.2.0.
 
-diff --git a/recipes-containers/docker/docker-moby_git.bb b/recipes-containers/docker/docker-moby_git.bb
-index 271f006e..ed944a69 100644
---- a/recipes-containers/docker/docker-moby_git.bb
-+++ b/recipes-containers/docker/docker-moby_git.bb
-@@ -53,7 +53,6 @@ SRC_URI = "\
- 	file://docker.init \
-         file://0001-cli-use-external-GO111MODULE-and-cross-compiler.patch \
-         file://0001-dynbinary-use-go-cross-compiler.patch;patchdir=src/import \
--        file://0001-check-config-make-CONFIG_MEMCG_SWAP-conditional.patch;patchdir=src/import \
- 	"
- 
- DOCKER_COMMIT = "${SRCREV_moby}"
-diff --git a/recipes-containers/docker/files/0001-check-config-make-CONFIG_MEMCG_SWAP-conditional.patch b/recipes-containers/docker/files/0001-check-config-make-CONFIG_MEMCG_SWAP-conditional.patch
-deleted file mode 100644
-index b7fe5775..00000000
---- a/recipes-containers/docker/files/0001-check-config-make-CONFIG_MEMCG_SWAP-conditional.patch
-+++ /dev/null
-@@ -1,55 +0,0 @@
--From 28c115da3c6c2e6edda08c30a779f1ffaab2fbc7 Mon Sep 17 00:00:00 2001
--From: Bruce Ashfield <bruce.ashfield@gmail.com>
--Date: Fri, 18 Oct 2024 18:27:16 +0000
--Subject: [PATCH] check-config: make CONFIG_MEMCG_SWAP conditional
--
--Kernel's equal to or greater than 6.1 no longer have this
--option. See this kernel commit:
--
--   commit e55b9f96860f6c6026cff97966a740576285e07b
--   Author: Johannes Weiner <hannes@cmpxchg.org>
--   Date:   Mon Sep 26 09:57:04 2022 -0400
--
--       mm: memcontrol: drop dead CONFIG_MEMCG_SWAP config symbol
--
--       Since 2d1c498072de ("mm: memcontrol: make swap tracking an integral part
--       of memory control"), CONFIG_MEMCG_SWAP hasn't been a user-visible config
--       option anymore, it just means CONFIG_MEMCG && CONFIG_SWAP.
--
--       Update the sites accordingly and drop the symbol.
--
--       [ While touching the docs, remove two references to CONFIG_MEMCG_KMEM,
--         which hasn't been a user-visible symbol for over half a decade. ]
--
--       Link: https://lkml.kernel.org/r/20220926135704.400818-5-hannes@cmpxchg.org
--       Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
--       Acked-by: Shakeel Butt <shakeelb@google.com>
--       Cc: Hugh Dickins <hughd@google.com>
--       Cc: Michal Hocko <mhocko@suse.com>
--       Cc: Roman Gushchin <roman.gushchin@linux.dev>
--       Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
--
--Upstream-Status: Inappropriate [embedded specific]
--
--Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
-----
-- contrib/check-config.sh | 4 +++-
-- 1 file changed, 3 insertions(+), 1 deletion(-)
--
--Index: import/contrib/check-config.sh
--===================================================================
----- import.orig/contrib/check-config.sh
--+++ import/contrib/check-config.sh
--@@ -253,9 +253,11 @@ echo 'Optional Features:'
-- 	check_flags SECCOMP_FILTER
-- }
-- {
---	check_flags CGROUP_PIDS
--+	if [ "$kernelMajor" -lt 6 ] || [ "$kernelMajor" -eq 6 -a "$kernelMinor" -le 1 ]; then
--+		check_flags CGROUP_PIDS
-- }
-- {
--+	fi
-- 	# Kernel v5.8+ removes MEMCG_SWAP_ENABLED and deprecates MEMCG_SWAP.
-- 	if [ "$kernelMajor" -lt 5 ] || [ "$kernelMajor" -eq 5 -a "$kernelMinor" -lt 8 ]; then
-- 		CODE=${EXITCODE}
--- 
-2.25.1
+What testing was done with this on wrynose ? Image pulls and loads,
+docker cp in and out of a container, and anything with hardlinks or
+device nodes in the layers would be the things I'd worry about.
 
+In the future, something like this needs to be clearly stated in the
+series itself. A note in the commit message (or a cover letter) saying
+the dependency is being moved across minor versions, why a smaller
+backport isn't possible, and how it was tested. As it was, it was only
+visible in the backport notes of the embedded patch.
+
+Bruce
