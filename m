@@ -1,102 +1,87 @@
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.25162.1796009045441968319
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.25164.1796009047563603688
  for <meta-virtualization@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 19:24:05 -0800
+ Sun, 29 Nov 2026 19:24:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=v6OH4nki;
- spf=pass (domain: gmail.com, ip: 209.85.219.41, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-921318b2eb8so125513926d6.1
-        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 19:24:05 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=oyyNLqXk;
+ spf=pass (domain: gmail.com, ip: 209.85.222.180, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-93f2049ea7aso699433185a.2
+        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 19:24:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796009044; x=1796613844; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1796009046; x=1796613846; darn=lists.yoctoproject.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4Siw3VdT0o8xDyt4YjDYSDssCzi5nhTihI/81SUhX6E=;
-        b=v6OH4nkixxLKE8DVqTwFOKq/KXgM+2FNAL/Q/o3MjcIC/qYyKGHPNp3KUyJbBvaHL2
-         nxKr5ZZe6DIzUtEbUVq7T6sxdVQFQxba4aMEMRjDd7Bf2j1YO1mfumHa31SUpydPyoh6
-         FUvZw4qGX7HOD+TA3ilbH8Y6JnjDza0iTmT0rjTNxlNEfDBG/7V/Ck+km80eZMPVNeJ6
-         p3zK409OF+d7tNf/SjPL2qdZBD34qWmtbpukVic85TerwWt4ybSRtzMxMcb8J1rOE2+a
-         kfXO+dqab50nHZOKZi1yANIQNCeh7sPQNKURfUpnVoZaf3DI602ZexxOggz02eK0oZEL
-         q0NA==
+        bh=MLkZ/QfN7WPCNWmKVCqlMsQFpvU2K6r1oO3KzhJomnc=;
+        b=oyyNLqXkVDXEQYtasONMBSHeeFTbHOsC5Jt88c+ADPqq10oM0PjXtrgzyT5GwT6ExH
+         qXG8OZ+6P3Wf/QFzbeQLYo97UIF6Ch3Y+TpVvQWb6rvQVLnTJJ7tvsew6EpGEkRdNoCW
+         J3e9QYbCUMJxGoORVNdrVIoJJcbx5VH573GhntPz5KKLa5ewLtB+MUVgbF1lpn06bDHR
+         Xz/IgQv+O6Y59w0f3xAyzb7jyeXrywwkeMab7IzSrlK8uGIkaMghh67LWJJ/S1F+CXt5
+         hyCzACXXenLFSbV9frtyZfAdg+ZeXyfdjSR9lSlEfAXaajDSlXAJ3zhGcX/FxSjGcdyG
+         rnig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796009044; x=1796613844;
+        d=1e100.net; s=20260707; t=1796009046; x=1796613846;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4Siw3VdT0o8xDyt4YjDYSDssCzi5nhTihI/81SUhX6E=;
-        b=J8YvcrQMXU5v1DnXdTC7aACO7HjeDGuDv7/ysk1a3i+UR9EdRT5x5MSD/JZphia5Mc
-         VOdnaHGqg1EFygoH8NqSZ3EIAVc7553aTTo5CtQx93QKglq7LL8SGQLhvXZ9uKj1Lu6S
-         2RGuMg8s/uJystJtlzBbiwX0tVI6q5EfeJyEPOvdmuncL8t11XTlOK8kX8zlW5UayWyT
-         taSYcyEnU1kDKr+o6hVhfD6PrMVDFUZmYd4JHsPm6vYwiOmRaLputevxtasCFIUTABqW
-         pwFIq6YUmfNqMdwADWeMqLUrstt1yYer3SA3edPqa5tNKhoBdZ3HMW9enlDNrO+/RFo3
-         qTdg==
-X-Gm-Message-State: APuU4Z97TBvjZTSfUKfcWSx2t5EQDMYiZYiUnD3qEeYuxO1VrQ8RGwJw
-	2r45odE4eNiVll25ybjoCS8cImrHoz6XChSYthELkCe3mvoo3Y6QpXpz
-X-Gm-Gg: AZFdTZe+2HsURRQFNsqOBqs9WZjNuyWXQXQygN+q50ETqnumx7IqeTAD5BeiXziX0iZ
-	TD85QiU06FFajkh1uoozL8VnWv2D91ph6yX4HihPw3ptekWRg7xyvuQlJ2CfZXDiK2kPpe2aSC9
-	Xk/o+WYls1ta7y5NOw4CYbcBhGLfhtZcFiTD+FLjeD/3mPyHRDxEAxUG1uAiR4/JvalEhnFHf7h
-	JpOXiZClAmV9wOjRJ61lbuguU76Ib7o9825ClRNb3/OvGeB0yyfEXlWAvZpHRgXzdJu1hhh6aqt
-	iP69GEVfaRK9+28qlOuVpvFQwF6tEQBOoACsyZuD0rm5zsDwoPHGDAlXpX9ZJvO4gPPn0g+ihNt
-	ExBus6NizNR+la0lCI777dM2TdYMpt5z4vrqraLAkWRrrEuSItcJrnMNwdeCoc/ka6BG5X19cLb
-	huxpU6FVZ1S6EYE/jCT/3LTUQIwHa1aeKc9tupTGKpl+WkU0ZPW1piJ+byFKiEc044C+ufKDSyg
-	RJQYlw1e4pPBInco3IttM84VkQpLMIkj8syuGtdPNjejLSvB/dZaM1NtPqUeNP7ATnhw5aIpkF7
-	77xtSRZmaDFN1cEhj49TdPgvIiCjH9YKnTkKks4rMXilMLYrsgiK9PlkWtjBcTCUZOyxS6a5QvP
-	JB7eybHNzAQQuvhN0rfBUKxOD/6kYFie9Bs9wSeexPlZ3ENizpw==
-X-Received: by 2002:a05:6214:4018:b0:921:1a64:3a84 with SMTP id 6a1803df08f44-92134a8e8d6mr582185676d6.37.1796009044000;
-        Sun, 29 Nov 2026 19:24:04 -0800 (PST)
+        bh=MLkZ/QfN7WPCNWmKVCqlMsQFpvU2K6r1oO3KzhJomnc=;
+        b=DOExKw0wr893MvONUCrhwb0zUigjn739GOv7H9M6Mp3a54LdvpEx5Xaos8XwsCPz6g
+         CtwiNqdmRNBSmOY0dhO2+ApcMrroQmx1pxwjBx1yKKHgIi3baGIpQTVM8Mh/hzPNJ0vA
+         IzX7FBO9C9efTTDyPrm05DEuvxDb1mHZ/57sMFUNrvLgY3wpBq4ucpBU4W5y9nH2A81h
+         ThoExvg2bjbkBycDP3Qrjl6zsz/pNISgxLJQ3XQ24nc/4c8n9CjwCojbylA6Bfs6x1LO
+         0KASzHIMMvOXC37D36jA6co/I95LUdCGW5vucsCXcLArWCj1AlwCKHW5WQo4uPKetZBN
+         WPQQ==
+X-Gm-Message-State: APuU4Z/oAZUj+jvmibrvQluzLlOR9kfrD5cxOwiKUBPq8++KNiPar5lZ
+	c79HNyi8EozJjvAEQJ+hLGGvRjPeZV24/aIW9xwkqnNH1PTCopxcPtsMxNoRpN1VAuM=
+X-Gm-Gg: AZFdTZd3qWjzgf4L4W9W1lLZhPWo8waS4q3qbpleM75DwQgb45lHrfaSFnIk34jNOAq
+	ezzUecbo7zaXDMZhKwcOhbvU9GBL+SXh3bhJlX/8cvEvcAGMY6IKWkFJazm365+IVYa8852vLk6
+	l3C/QwpkkS4r/iFmRCYl7vnrfG/xZ9i8rysCPdMvRCoFl8Y73bOzUvAMY0MuyHbzvUMVq5Gzfm8
+	QJHYDN4eg0/QX0SnVqNbMwx69zqAhioKu9NHpLfIkhV+m+pXh0iq0r2jOBvE6W/aXX6ijKdOALS
+	vEcxuMkT/0HHbsrzFpy6dV5iR/NxuZocGA5ONaNyLYLAOay+xKFusIZ7Drr1JcTG90NRCBT3+/E
+	2Ido7tq5OBiIpkBJf175AJ2q4fQiG0hrJ+wsCDdQLxXKu1FiS+mqWfX1Rh4hCRzZOohDC5jG4Tk
+	9KsxZARBcGylBEE1P8dxNnX0yNO9IkSVz7HRPrNKXIkB/X+AIXrxUKmHJnKXWjQLxRq7X+ngSr6
+	ra5bSydoaG9BqPmgbKU2wmwOfb1qCbOVlfRtBtCEHC1ubWopkFW01TKkdFtdqLiHxPFQ68btFPM
+	4IlsqRwo5FU5dGWn1kz/z/UR4het6D8Zi67eaVB4AUOXMgbnsgbi1lfsrE6jvLQxM2lhC2G95gr
+	uDGDK+zCOQ/74k+ysrMun0jHhLygFeK9FHC5Vdn2Fg3dWOjj+qQ==
+X-Received: by 2002:a05:620a:6c1a:b0:93f:57a3:ed4e with SMTP id af79cd13be357-949ba9fd6e0mr5059609685a.40.1796009046357;
+        Sun, 29 Nov 2026 19:24:06 -0800 (PST)
 Return-Path: <bruce.ashfield@gmail.com>
 Received: from [127.0.1.1] (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d2322sm287893126d6.19.2026.11.29.19.24.03
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb0354a9sm2454593485a.5.2026.11.29.19.24.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:24:03 -0800 (PST)
-Message-ID: <6b0cec53.bef3c80f.218fba.5e25@mx.google.com>
-Date: Sun, 29 Nov 2026 19:24:03 -0800 (PST)
+        Sun, 29 Nov 2026 19:24:05 -0800 (PST)
+Message-ID: <6b0cec55.a37de931.15b612.3692@mx.google.com>
+Date: Sun, 29 Nov 2026 19:24:05 -0800 (PST)
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
-To: Tanguy Raufflet <tanguy.raufflet@savoirfairelinux.com>
+To: Tim Orling <tim.orling@konsulko.com>
 Cc: meta-virtualization@lists.yoctoproject.org
-Subject: Re: [meta-virtualization][PATCH 1/2] image-oci: add OCI runtime bundle output
-In-Reply-To: <1294544681.753540.1795102531174.JavaMail.zimbra@savoirfairelinux.com>
-References: <20260930144705.64792-1-tanguy.raufflet@savoirfairelinux.com>
- <6abd3113.e51cd04b.1fe4c8.0684@mx.google.com>
- <1760387508.1766093.1791807841997.JavaMail.zimbra@savoirfairelinux.com>
- <6ada5b42.4bcc4235.70a25.8048@mx.google.com>
- <1074218742.1918618.1793711762503.JavaMail.zimbra@savoirfairelinux.com>
- <6afa820c.01036f89.11cd8a.6ff7@mx.google.com>
- <1294544681.753540.1795102531174.JavaMail.zimbra@savoirfairelinux.com>
+Subject: Re: [meta-virtualization][PATCH v2 2/2] xen-rpi-u-boot-scr: replace
+ UBOOT_ARCH
+In-Reply-To: <20261125225836.83743-2-tim.orling@konsulko.com>
+References: <20261125225836.83743-1-tim.orling@konsulko.com>
+ <20261125225836.83743-2-tim.orling@konsulko.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
 List-Id: <meta-virtualization.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 30 Nov 2026 03:24:14 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10201
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10203
 
-> I've tested the OCI runtime bundle support on master-next with our ISMS
-> container. This is really nice! I was able to reproduce our existing
-> runtime configuration easily using the new variables.
-
-Great to hear, thanks for testing it.
-
-> The only issue I've found so far concerns rootfs ownership when using
-> UID/GID mappings. For example, with:
->
-> OCI_RUNTIME_UID_MAPPINGS = "0:231072:65536"
-> OCI_RUNTIME_GID_MAPPINGS = "0:231072:65536"
->
-> The generated config.json contains the correct mappings, but files such
-> as rootfs/etc/passwd are archived with ownership 0:0, whereas I would
-> expect 231072:231072 to match the configured mappings.
-
-Agreed, that's a bug. The runtime doesn't change the rootfs owners, so
-with the mappings set the files have to be owned by the host ids. The
-fix shifts the owners through the mappings in config.json when the
-bundle is archived, so with your values root's files are 231072:231072
-and a uid 1000 file is 232072. A file owned by an id outside the
-mappings is now a build error rather than a file the container can't
-use.
-
-It's on master-next now as "image-oci: own the bundle rootfs by the
-mapped host ids" .. let me know if it works with the ISMS container.
+merged
 
 Bruce
+
+> Since oe-core:
+> bdcd04bbc5 "kernel-arch: Drop UBOOT_ARCH", we should just use the
+> oe.kernel.map_uboot_arch(d) call directly. This was the only
+> reason for inheriting kernel-arch, so we can drop it.
+>
+> Signed-off-by: Tim Orling <tim.orling@konsulko.com>
+> ---
+> v2: resend so the author is tim.orling@konsulko.com (v1 arrived as ticotimo=
+@gmail.com)
+>
+>  .../recipes-bsp/xen-rpi-u-boot-scr/xen-rpi-u-boot-scr.bb      | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
