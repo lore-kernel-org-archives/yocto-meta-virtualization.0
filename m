@@ -1,137 +1,166 @@
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.25405.1796009335169315937
+Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.25431.1796009395183282410
  for <meta-virtualization@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 19:28:55 -0800
+ Sun, 29 Nov 2026 19:29:55 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=IzniPvrv;
- spf=pass (domain: gmail.com, ip: 209.85.208.177, mailfrom: ticotimo@gmail.com)
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ad5529ae64so78853641fa.2
-        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 19:28:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796009332; cv=none;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=kPXoK2NG;
+ spf=pass (domain: gmail.com, ip: 209.85.222.50, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-996eeadfbeaso5688952241.3
+        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 19:29:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796009394; cv=none;
         d=google.com; s=arc-20260327;
-        b=Aj8A398/5nhScghYLT4umAxJSnD1CiGba8ecqCdUlC6og6AqeHCzyu+vLmXRHmGLyW
-         POXAXaQK7iZcgRVvECX4B1PvvmWWYHny+WmzHavD2npvE4pKbqzdjJ/2mEXp1IKlcfoH
-         dIBcEoxY9Zz92LZ6ScLBxrMNmaKKUYzb9xwJNGa1rP62VJNcySus+GhyFLm5tS+8ZAJ6
-         2ZQHtH2X41jgYm/i4Wg7xAk2WE+G+2HltNL6QxqPYT2kcEMRrKw+6/ueBAquVfP/jw4S
-         M83gJn0TDuarVpAmkhlgeKc2uRK9iBdVaCbm8vIQU2T1j0wTbink374oFDbo1/OzY5cr
-         7irg==
+        b=DnVSywlcLOGOMvK2ZsqbLQoTzKqaFMZcxl54mM7lMHcfnLgjExY+f04Op/eY+fawln
+         tPFimxCieAxJMypINyfK4452+wd4W8sXVu9tkfCFBYiOuXO4z23QlSSmbTXIILJyp/X5
+         0tS5/KDRcaSO5KAvPHsfpGotiuclkxSmXmsQaFA+UfMGkSTUPdTCewv5fQjnmVZ8aeI6
+         0BhPkQjslpgg1Wd6JeAYZZV9UIUTAiAhch4uPWkz0AgRY8ib2Dnlb8QDrFPbmLJr4xXU
+         Sodf9AUz8E8fBV70WavyKk/Tm6ePrhHTtzK1r3uHorWslxB47Suo6GzWMsWWgE6efH8N
+         KxqQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=Bo2DMOz/w0iPKQe+6H8xGSEBStzLjyjcRWfe9dIZtNQ=;
-        fh=mkEOA5mZPoLMNn2StiCsbF/0CoM6PYKGJJ4xAoaVN84=;
-        b=ntLNmcl4VzveLfzrADx7ZkBCHhToTxZBRW6EjNqwZYhRIFAjVShpz2ILJALOaVWOyy
-         zfpkZNi1j7OwMBq8VOR6p/6lawgT4Upi7+pk6+DTN0fhPJ4YNA2v/1LIdlKPY397gvwJ
-         GXoAxKCjvEReVTMM7If5mPfRHRrn2vufDDNBdVpdnQGr2iyW5W6Ovn57AuJi5Wx0xubU
-         AChwhFO2C6Eb2ZiVtsfeMFznm1EzDy1vl1rlInnxSGp01wDF7VuDPn2F9MFvBF24axi6
-         BySS7sgeNTXmwldeoY/Nb9ESirp1xDZ7G6gGyq9TnRLg2wFqrEpGYxssOL3TtKWj7Sck
-         VMrQ==;
+        bh=A+Ys/u4alNtFqtMPXQQpOBCs7Jx+nrJA60jnDJO58A0=;
+        fh=cbXMpBCiCJRG2YTIBYuacuROHLKJbptCtZdOoXK6NSU=;
+        b=dnpEZkqxmVoapUR70J1B4DbVxNDs1StxWoulPl6TzZnUc0BCNQUeO8ppAw7f2Uraz2
+         dV+S/0pEEBNX/An7zaYwgMsG5sHyNL6pA33zZktvVGIXWVr2zxoThH5OtywBeUvgiNzr
+         wGqzobcHIGVC4wiQuzRDSib1vFXZ5VZAMwUd0nd8sqv5z+LH//JvZX+KvqlVngSVur5b
+         NTGP0O97afd56cvf/Lu3d1vKtt10R4UAIiZ5q1HTb0Q3OtaKbydN7vUr80RNOOl78ltg
+         KmfTO/UNxNH9DbDPeWspt6QOhL+ytkLLNZ4CBYJHcI6tCZf2yNfv3ZtIhOTm5r/mYaAe
+         VXmQ==;
         darn=lists.yoctoproject.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796009332; x=1796614132; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1796009394; x=1796614194; darn=lists.yoctoproject.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Bo2DMOz/w0iPKQe+6H8xGSEBStzLjyjcRWfe9dIZtNQ=;
-        b=IzniPvrv3/RbhC/ENMKGRtQ8wxwDOak0gPUmOG/s/PY9l4foMNvX23t73aXbjAUwFF
-         NFNnOeMMfiDECNhhxVEiOAR8DzWRucVdvXnaOndNQyIMVHIeZNVJpKoDDFqXI95+B0tm
-         Ev07by5ZN6muqLfAYEMJysPPkW01VObHXmvJuMQirQ9HGHjcVrJAonrl94oMX2q2pdeZ
-         5G5M+YR21o/wUVvRQt8rwpJE2IxjRRhYLtdIJbn/xbaLGrdXdNXAsEz10uhJJXPAG54h
-         DAClTRGoY8jcm2Vmf90TK+SOJSfCUL5qttIQq4sglzoZBpeU3jBgrwaMu8CD93xCvbib
-         8OLw==
+        bh=A+Ys/u4alNtFqtMPXQQpOBCs7Jx+nrJA60jnDJO58A0=;
+        b=kPXoK2NGAkcWTWA2y5iJycH3MbYTDrYIJn/nXMF2JJgKxA79zpQiL4km69qyee4xBL
+         XEFB3ju0NXTDUHdsvfaRbstQyxujUQcpPoQPUhR5RKrgb8UxDPf4TvUcwi6AvgpPs+jT
+         XQyVNuPOlQV6xcf+gjEEs5Jt7mNqt0JmXlqE24QCeoBzm3URm+Q/PG5LqcxSKKRh+ilH
+         r7XMFDl7t0IjLEqIAQ4Gdf3EdORYUTSRInC7ETzY0bn2YIHeSUnQQUWwq5Jc5cvzOkf0
+         Pop2PjkI4muIPetqzqNA6dS+xzE2ZfgGzvxNeCe4rcfwmpkixqS67ddq9h0iWkGj/drT
+         qT8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796009332; x=1796614132;
+        d=1e100.net; s=20260707; t=1796009394; x=1796614194;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=Bo2DMOz/w0iPKQe+6H8xGSEBStzLjyjcRWfe9dIZtNQ=;
-        b=n6zzbRaztXvzHEIU8J5/T0bSm1ILwCuj1THBQAicxKQC4UyyA0DU8KFEHHgim7Sdee
-         c1ZukvRhyYlm12NHmKdLJUCr1MFcjbyXRXkQQcQ4nmN/Hm7XTBwn1C4+emb9GTLAbkEO
-         YrMgIv9wWakSu8CY6xBK54rD2mBYdOWYkzjnAETlwjZY7as2r0gevypthSLsfk+Hu36G
-         FbAsCLtcyn5SojqVZmnEDr7Id3P19QTAWnsI626IylhMDoE8K3yCupDKyMyl6bkSpqH3
-         GQNgDOrU1L43MXFnv+KCf358aUxJeuWpv1LVsdT+E2a4ML5AvSGH8jyfGCpRMpkPXssB
-         2wTw==
-X-Forwarded-Encrypted: i=1; AL+hErHzM8Dw4lK9hqQZeFZoZn6HKBcB77pJHASgllYZhq8g3Whn+uUghH6sJrLWvZiWj4fMVNzPgpdufRDjoyG4M1CxVZhW@lists.yoctoproject.org
-X-Gm-Message-State: APuU4Z9JkgCRdT15S99oDyOLe7O/1nI+nIPnHk7dMgj7+zT2cg5xaih0
-	sB8dBZchrMsEs7eR+m1yHy8gfnkf5j5zyWTdXA4cnfY1cbwYpCBq7EFvLtJO6Ynxzk1B//HEbNV
-	zjMbkJnzDzsC9z7zXmpat2G3a/EC8Vsc=
-X-Gm-Gg: AZFdTZcoipgo/XYQ0HNBp7WX8ksoLLDkTX3bjR3nN5PXne9PWs2CHYkJpifrqyy/lVR
-	4SlDr0qsGBlSC5pn1GqaEjU5jcJyCVB6WhhKQK5pJ+sJhXsM6HJAiu7FsFNeoUHDxxGXelkZwzg
-	Us6IrLCOuCa5zEIQkyjuuEDmEXx/mGPhCYU5RSbVqCzf2KZi+DpEKZIb71dsW4EEdrGEqcIxQBj
-	6F63quDBJPMa00tiRG7VyZPaub9aDSgsIsQPl9U2ePksmxQFj34Pkb0PCgB/+mLDB0ucA0jrp5p
-	7Eg8F9W2+Orx+0GOJdWwmmDZPg5cwMnQPaeAfFHK4TQYQqbqdbW9F7uF89HW0A61LUGa/Ii0WDo
-	iZMicucajY40p1Fc6CJ1nyrdYTLAhKzr9AMWyoB6MdCAzlKzVd+chniwYgpfBnRsFGUQgug==
-X-Received: by 2002:a05:6512:3f0a:b0:5bf:dc07:3c10 with SMTP id
- 2adb3069b0e04-5c1bc7bc316mr9074992e87.19.1796009332241; Sun, 29 Nov 2026
- 19:28:52 -0800 (PST)
+        bh=A+Ys/u4alNtFqtMPXQQpOBCs7Jx+nrJA60jnDJO58A0=;
+        b=e18jSCa4I1Vjz+rmk5bK0ypUWv+tYDKZSSr9xzNDwfvTamF8EH4CZYG370vvR9iOyD
+         30nQg2qbhSH/RAPZpITAc36FQ8gfDwqQPBrp2gjT4F+CxeMtOZzeCIntqKPYp/oNTYJy
+         cVDfu2AL2jwaQ35sNvq6Sdv0rWC9SwIYzECnMtPSZ4ofWzN/iTL7U6IfnhVB6gy1r4II
+         foenjQL7hu/8iG0GCQ1fIJ65BqtHNoIz5vckX98h/msFFRSZuM27eubIeI+zOMrFe3jI
+         qPAtkTMYQjWgPlUbasLdyr5vHQVrnXVCoDzuFdUg1eiQuWzc7f14qHMLQxKHiJ8N/HSH
+         b0rQ==
+X-Forwarded-Encrypted: i=1; AL+hErHcy2hx3kS0yAprF9UtX6ztn2ojhVjkbme0rzvCnIAfUD3dcw1uc39KEitzaKMa/oqf4WF1ciQTuFnMfuAQKDoVvAyZ@lists.yoctoproject.org
+X-Gm-Message-State: APuU4Z/Am7Is81beCeFc74C7Z47YJ5TpeoPzF5JNsMOosGlB5GGGc6iq
+	2IF6+4crVZJ+HXYWK8kMrHBw38t8k6DHglYaCwvH5mxlyraU70vcjYg3i94YfFu17me/hlr78/f
+	jeVX83X+q8yTCZlf8BzlkOsmI/bTCH80=
+X-Gm-Gg: AZFdTZesFH+zTPV4dohGOUKECxrHuBVxLaViUB8+X67hw3DVw7dC5wyS//UD4LjVcZP
+	jPOP3x5f/JXP0h8QpNyGf3M2ZaIWBDZev1QhpAHrOlSnXjONzW2L4JpP+SalsDLeELb6AsqUwQ2
+	Xenz8vIJlUSIulKt1azSLLJ/XO8zHKQti4OIOY/781RxA8ven6FUSn7dpxt9EF2MC2i+hBZAg92
+	zgf+gAoF+6fxZun4RhNAprRknAIrrVm9odl2S2TNdBQRiNBSavJoIDVA3oY3tgWofPY4xCHrUh3
+	tAM51Gc0Ty7bP+L/JGjVSxk4PTugwyp+Snab9ngvnbdTNpz/tjntMFJ1hggNOj/h5E59VBTwT3N
+	1LF8C5UGrnLLVbrc1+ZM+5T1h5LVgbrNczqOH4L0zMDMbEdpxgyaKkC3jI3XckWT9E+JddyEacb
+	8jo0XLslP/9RZf0YYdDYOPzUrbq4+mrcNx7vKqBBcpLQxQPKhWU1fAsg==
+X-Received: by 2002:a05:6102:50a4:b0:7cc:2bb7:1335 with SMTP id
+ ada2fe7eead31-7d7395e01b0mr18846204137.33.1796009393793; Sun, 29 Nov 2026
+ 19:29:53 -0800 (PST)
 MIME-Version: 1.0
-References: <20261125225836.83743-1-tim.orling@konsulko.com> <6b0cec54.9583f403.1e4299.67b4@mx.google.com>
-In-Reply-To: <6b0cec54.9583f403.1e4299.67b4@mx.google.com>
-From: Tim Orling <ticotimo@gmail.com>
-Date: Sun, 29 Nov 2026 19:28:39 -0800
-X-Gm-Features: Aa3M54oFiK3O9YQdGFfYg8181AsVAQ4Gd5dFr4-woFAXdmFulU97-fx5y548aEM
-Message-ID: <CANx9H-DuHX1urQcu+r_RbFDBrwCeUK7QEdemCtasPdbz-wDxgA@mail.gmail.com>
+References: <20261125225836.83743-1-tim.orling@konsulko.com>
+ <6b0cec54.9583f403.1e4299.67b4@mx.google.com> <CANx9H-DuHX1urQcu+r_RbFDBrwCeUK7QEdemCtasPdbz-wDxgA@mail.gmail.com>
+In-Reply-To: <CANx9H-DuHX1urQcu+r_RbFDBrwCeUK7QEdemCtasPdbz-wDxgA@mail.gmail.com>
+From: Bruce Ashfield <bruce.ashfield@gmail.com>
+Date: Sun, 29 Nov 2026 22:29:42 -0500
+X-Gm-Features: Aa3M54qklJazB2Y7kjpauGDMWxp3d2UUWEoRdjKx_zw02UUmdzNtjun8SVJhIFk
+Message-ID: <CADkTA4P36pn1YURwJLqp1QCunE-Vari40e97C1eDhodC6B9GRA@mail.gmail.com>
 Subject: Re: [meta-virtualization][PATCH v2 1/2] xen-rpi-u-boot-scr: fix UNPACKDIR
-To: bruce.ashfield@gmail.com
+To: Tim Orling <ticotimo@gmail.com>
 Cc: Tim Orling <tim.orling@konsulko.com>, meta-virtualization@lists.yoctoproject.org
-Content-Type: multipart/alternative; boundary="00000000000042fbf40661760259"
+Content-Type: multipart/alternative; boundary="000000000000ee2d81066176051b"
 List-Id: <meta-virtualization.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 30 Nov 2026 03:29:04 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10204
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 30 Nov 2026 03:30:04 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10205
 
---00000000000042fbf40661760259
+--000000000000ee2d81066176051b
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Nov 29, 2026 at 19:24 Bruce Ashfield via meta-virtualization
-<bruce.ashfield=gmail.com@lists.yoctoproject.org> wrote:
-
-> > Since oe-core:
-> > 46480a5e66 "insane/do_qa_unpack: add checks that ensure S is set
-> correctly"
-> > S = "${UNPACKDIR}" is needed.
->
-> merged.
->
-> That check went into oe-core in June 2025, so this recipe has been
-> failing do_unpack on master since then and nobody noticed. Are you
-> actually using it, i.e. booting Xen on an rpi4 ? If no one is, I'm
-> inclined to drop it rather than keep fixing it on oe-core changes.
-
-
-i just revived up-dev-day_virtualization, which uses it [1]. However, I can
-carry it there if you prefer to drop it.
-
-[1] https://gitlab.com/moto-timo/yp-dev-day_virtualization
-
-
+On Sun, Nov 29, 2026 at 10:28=E2=80=AFPM Tim Orling <ticotimo@gmail.com> wr=
+ote:
 
 >
-> Bruce
 >
-> -=-=-=-=-=-=-=-=-=-=-=-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#10202):
-> https://lists.yoctoproject.org/g/meta-virtualization/message/10202
-> Mute This Topic: https://lists.yoctoproject.org/mt/122454521/924729
-> Group Owner: meta-virtualization+owner@lists.yoctoproject.org
-> Unsubscribe: https://lists.yoctoproject.org/g/meta-virtualization/unsub [
-> ticotimo@gmail.com]
-> -=-=-=-=-=-=-=-=-=-=-=-
+> On Sun, Nov 29, 2026 at 19:24 Bruce Ashfield via meta-virtualization
+> <bruce.ashfield=3Dgmail.com@lists.yoctoproject.org> wrote:
 >
+>> > Since oe-core:
+>> > 46480a5e66 "insane/do_qa_unpack: add checks that ensure S is set
+>> correctly"
+>> > S =3D "${UNPACKDIR}" is needed.
+>>
+>> merged.
+>>
+>> That check went into oe-core in June 2025, so this recipe has been
+>> failing do_unpack on master since then and nobody noticed. Are you
+>> actually using it, i.e. booting Xen on an rpi4 ? If no one is, I'm
+>> inclined to drop it rather than keep fixing it on oe-core changes.
+>
+>
+> i just revived up-dev-day_virtualization, which uses it [1]. However, I
+> can carry it there if you prefer to drop it.
+>
+> [1] https://gitlab.com/moto-timo/yp-dev-day_virtualization
 >
 
---00000000000042fbf40661760259
+Nope. Happy to carry it. I just wanted to see a user. Hopefully I'l
+remember this time :)
+
+Bruce
+
+
+
+>
+>
+>
+>>
+>> Bruce
+>>
+>> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+>> Links: You receive all messages sent to this group.
+>> View/Reply Online (#10202):
+>> https://lists.yoctoproject.org/g/meta-virtualization/message/10202
+>> Mute This Topic: https://lists.yoctoproject.org/mt/122454521/924729
+>> Group Owner: meta-virtualization+owner@lists.yoctoproject.org
+>> Unsubscribe: https://lists.yoctoproject.org/g/meta-virtualization/unsub =
+[
+>> ticotimo@gmail.com]
+>> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+>>
+>>
+
+--=20
+- Thou shalt not follow the NULL pointer, for chaos and madness await thee
+at its end
+- "Use the force Harry" - Gandalf, Star Trek II
+
+--000000000000ee2d81066176051b
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div><br></div><div><br><div class=3D"gmail_quote gmail_quote_container"><d=
-iv dir=3D"ltr" class=3D"gmail_attr">On Sun, Nov 29, 2026 at 19:24 Bruce Ash=
-field via meta-virtualization &lt;bruce.ashfield=3D<a href=3D"mailto:gmail.=
-com@lists.yoctoproject.org">gmail.com@lists.yoctoproject.org</a>&gt; wrote:=
-<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8=
-ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">&gt; Since oe-c=
-ore:<br>
+<div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_default" style=3D"fon=
+t-size:small"><br></div></div><br><div class=3D"gmail_quote gmail_quote_con=
+tainer"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, Nov 29, 2026 at 10:28=
+=E2=80=AFPM Tim Orling &lt;<a href=3D"mailto:ticotimo@gmail.com">ticotimo@g=
+mail.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D=
+"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-le=
+ft:1ex"><div><br></div><div><br><div class=3D"gmail_quote"><div dir=3D"ltr"=
+ class=3D"gmail_attr">On Sun, Nov 29, 2026 at 19:24 Bruce Ashfield via meta=
+-virtualization &lt;bruce.ashfield=3D<a href=3D"mailto:gmail.com@lists.yoct=
+oproject.org" target=3D"_blank">gmail.com@lists.yoctoproject.org</a>&gt; wr=
+ote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px=
+ 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">&gt; Since =
+oe-core:<br>
 &gt; 46480a5e66 &quot;insane/do_qa_unpack: add checks that ensure S is set =
 correctly&quot;<br>
 &gt; S =3D &quot;${UNPACKDIR}&quot; is needed.<br>
@@ -146,10 +175,17 @@ ote><div dir=3D"auto"><br>i just revived up-dev-day_virtualization, which u=
 ses it [1]. However, I can carry it there if you prefer to drop it.</div><d=
 iv dir=3D"auto"><br></div><div dir=3D"auto">[1]=C2=A0<span style=3D"font-si=
 ze:inherit"><a href=3D"https://gitlab.com/moto-timo/yp-dev-day_virtualizati=
-on">https://gitlab.com/moto-timo/yp-dev-day_virtualization</a></span></div>=
-<div dir=3D"auto"><br></div><div dir=3D"auto"><br></div><blockquote class=
-=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rg=
-b(204,204,204);padding-left:1ex" dir=3D"auto"><br>
+on" target=3D"_blank">https://gitlab.com/moto-timo/yp-dev-day_virtualizatio=
+n</a></span></div></div></div></blockquote><div><br></div><div><div class=
+=3D"gmail_default" style=3D"font-size:small">Nope. Happy to carry it. I jus=
+t wanted to see a user. Hopefully=C2=A0I&#39;l remember=C2=A0this time :)</=
+div><div class=3D"gmail_default" style=3D"font-size:small"><br></div><div c=
+lass=3D"gmail_default" style=3D"font-size:small">Bruce</div><br></div><div>=
+=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0=
+.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div><div cla=
+ss=3D"gmail_quote"><div dir=3D"auto"><br></div><div dir=3D"auto"><br></div>=
+<blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-=
+left:1px solid rgb(204,204,204);padding-left:1ex" dir=3D"auto"><br>
 <br>
 Bruce<br>
 <br>
@@ -171,5 +207,10 @@ rget=3D"_blank">ticotimo@gmail.com</a>]<br>
 -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
 <br>
 </blockquote></div></div>
+</blockquote></div><div><br clear=3D"all"></div><div><br></div><span class=
+=3D"gmail_signature_prefix">-- </span><br><div dir=3D"ltr" class=3D"gmail_s=
+ignature">- Thou shalt not follow the NULL pointer, for chaos and madness a=
+wait thee at its end<br>- &quot;Use the force Harry&quot; - Gandalf, Star T=
+rek II<br><br></div></div>
 
---00000000000042fbf40661760259--
+--000000000000ee2d81066176051b--
