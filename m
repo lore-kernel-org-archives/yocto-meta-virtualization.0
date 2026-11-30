@@ -1,88 +1,102 @@
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.24964.1796007071402472514
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.25162.1796009045441968319
  for <meta-virtualization@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 18:51:11 -0800
+ Sun, 29 Nov 2026 19:24:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=zYyM7qdZ;
- spf=pass (domain: gmail.com, ip: 209.85.160.173, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55b8cd4e2abso102948491cf.1
-        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 18:51:11 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=v6OH4nki;
+ spf=pass (domain: gmail.com, ip: 209.85.219.41, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-921318b2eb8so125513926d6.1
+        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 19:24:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796007070; x=1796611870; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1796009044; x=1796613844; darn=lists.yoctoproject.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=EwJeYIIToyzCVH831Xe+qONKEPw2VUE7o2wLrmS2KLM=;
-        b=zYyM7qdZSQgZRiF27yjl3HKFr/jj+0PV63/u00iv5xWx3zGfFW5Q3wdbnSVnhTuqo9
-         04rprLKZuxJ1hqAg8oKD82L5Q9Bp5Afp/3qFoh6+Qn671wJTS+AGMrbGdmF3DjQJhNeh
-         qb2ntyxJw8ySc+g7rb+wXO9zTvn9MYmJkz9S72avYN1qK/OL+Sk8YDXWk7OuwEucQvHA
-         8Zjz78Ge/3XA74/GZ3HOOY8PvN2dbN6WwXMYbl78ItLpH+us23tp0b4cxCHhaGBlwaov
-         Q7BH6wEzHpAm4e7iw56UdTN6Ciz+Hl3iMgWXCDIOBrxGpKveFyQJbggqGGgBDlGvIVAl
-         iq5g==
+        bh=4Siw3VdT0o8xDyt4YjDYSDssCzi5nhTihI/81SUhX6E=;
+        b=v6OH4nkixxLKE8DVqTwFOKq/KXgM+2FNAL/Q/o3MjcIC/qYyKGHPNp3KUyJbBvaHL2
+         nxKr5ZZe6DIzUtEbUVq7T6sxdVQFQxba4aMEMRjDd7Bf2j1YO1mfumHa31SUpydPyoh6
+         FUvZw4qGX7HOD+TA3ilbH8Y6JnjDza0iTmT0rjTNxlNEfDBG/7V/Ck+km80eZMPVNeJ6
+         p3zK409OF+d7tNf/SjPL2qdZBD34qWmtbpukVic85TerwWt4ybSRtzMxMcb8J1rOE2+a
+         kfXO+dqab50nHZOKZi1yANIQNCeh7sPQNKURfUpnVoZaf3DI602ZexxOggz02eK0oZEL
+         q0NA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796007070; x=1796611870;
+        d=1e100.net; s=20260707; t=1796009044; x=1796613844;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EwJeYIIToyzCVH831Xe+qONKEPw2VUE7o2wLrmS2KLM=;
-        b=VU3rZbiXspGuT2hzDU1J2j4Bk+V6Z+f6S0rbRQu9giAWaGi02+304Ebma4WmYj7K6j
-         /bQrkbV9xYQwKzRCHJLEQ/BfHLeHxKmu8Iw00PBqcn5jg9Vo0h6k2wENldReCJAikOiZ
-         c9gBMPrNi+0fl8xbVqSdhqniaExiZmPuLXsx/HMlGZvpFemPAfUkV5dIzoPMqNIedyZe
-         HR7cxP5p1PJlKIer6pQV20NrcLPG4uikyD4zcYl+YvXkB3HcWWQ404/NugjdLSKfyyio
-         X+c/H+pSrBXmuq5emAyjYz/VOPxwy3iJggfEhV3v4LQZo45d6+FzmjOCdJ9Y/F1KABeP
-         vYGA==
-X-Gm-Message-State: APuU4Z/5mOds1S4cvX9i2/83HoCFw7FEW/mmel2Oywh4g67Adjaz2ZkV
-	rcM8TDNHauliA2FUoXLu2U4jMw86uZRS1E1AxhM+XkiPwUEdz+JQ72x7
-X-Gm-Gg: AZFdTZc4jwgv5aYnBZP8lLOwXGGhy0PllcmKc0T86YftpJcVCw02WCWlbaZ7zu3H5yn
-	5kpdOElaXGyvYtkiBaXHGr7yt+hkIrsozil99M0XxG4o/sV7b2nXBHfFTICslYIbtpESpuXVUGM
-	fqsN+gXVj/x88tiHx9PCRtfSUPkTil7nk7ubbrwSeJjsVev5Cif4Rj+iB//1IRUm4/BceH1qvS7
-	afrv2dyPGGhgjgEKohP9EVfJCXFlCEICbnZ+Y3iX+FT/N6gNQ99Rhd7VFIIS0hR66nUuVda8+a3
-	3j95Mcowryisq1aTWMrbv03Ret9xP7sm/+4W5TuDXUG61cqt7PxV24RD5SGwnaWd2TufiLHtJ4E
-	t7Hgk2p9giGkK8n4z4CooRL4mAEcFNyq/7JwGGtubqYxUVmxQiqGiK5LxB8CyUGNrqfDfwYAENg
-	3jO6Ec6aPWwlWcK+bAkv5ZnVL7gw37eWGpWxIY88IHSS4GMKq2qYFfMEVObSxXf8yQ05MnCDXM1
-	QopGxoK8kZpaQBGFwmkLkXRK5JrPH2KIgCIG7znSFYcfsmYik1cKt1JBphyjfIHYtlGMiYxDT0e
-	MCIXcoIy8ckEYusapYycuQ1IFJPvUzCyCNBXtOFtfyoA9lQgMOBJpyzAvyWNt7bsiS7P7gH8PcY
-	AabGnPY41T8pC+MYPJyIQl+D6rNnnfocrE0ACBI6z1MYnj+15HQ==
-X-Received: by 2002:a05:622a:2b49:b0:537:c478:70e6 with SMTP id d75a77b69052e-55d76ac210dmr604301491cf.36.1796007070170;
-        Sun, 29 Nov 2026 18:51:10 -0800 (PST)
+        bh=4Siw3VdT0o8xDyt4YjDYSDssCzi5nhTihI/81SUhX6E=;
+        b=J8YvcrQMXU5v1DnXdTC7aACO7HjeDGuDv7/ysk1a3i+UR9EdRT5x5MSD/JZphia5Mc
+         VOdnaHGqg1EFygoH8NqSZ3EIAVc7553aTTo5CtQx93QKglq7LL8SGQLhvXZ9uKj1Lu6S
+         2RGuMg8s/uJystJtlzBbiwX0tVI6q5EfeJyEPOvdmuncL8t11XTlOK8kX8zlW5UayWyT
+         taSYcyEnU1kDKr+o6hVhfD6PrMVDFUZmYd4JHsPm6vYwiOmRaLputevxtasCFIUTABqW
+         pwFIq6YUmfNqMdwADWeMqLUrstt1yYer3SA3edPqa5tNKhoBdZ3HMW9enlDNrO+/RFo3
+         qTdg==
+X-Gm-Message-State: APuU4Z97TBvjZTSfUKfcWSx2t5EQDMYiZYiUnD3qEeYuxO1VrQ8RGwJw
+	2r45odE4eNiVll25ybjoCS8cImrHoz6XChSYthELkCe3mvoo3Y6QpXpz
+X-Gm-Gg: AZFdTZe+2HsURRQFNsqOBqs9WZjNuyWXQXQygN+q50ETqnumx7IqeTAD5BeiXziX0iZ
+	TD85QiU06FFajkh1uoozL8VnWv2D91ph6yX4HihPw3ptekWRg7xyvuQlJ2CfZXDiK2kPpe2aSC9
+	Xk/o+WYls1ta7y5NOw4CYbcBhGLfhtZcFiTD+FLjeD/3mPyHRDxEAxUG1uAiR4/JvalEhnFHf7h
+	JpOXiZClAmV9wOjRJ61lbuguU76Ib7o9825ClRNb3/OvGeB0yyfEXlWAvZpHRgXzdJu1hhh6aqt
+	iP69GEVfaRK9+28qlOuVpvFQwF6tEQBOoACsyZuD0rm5zsDwoPHGDAlXpX9ZJvO4gPPn0g+ihNt
+	ExBus6NizNR+la0lCI777dM2TdYMpt5z4vrqraLAkWRrrEuSItcJrnMNwdeCoc/ka6BG5X19cLb
+	huxpU6FVZ1S6EYE/jCT/3LTUQIwHa1aeKc9tupTGKpl+WkU0ZPW1piJ+byFKiEc044C+ufKDSyg
+	RJQYlw1e4pPBInco3IttM84VkQpLMIkj8syuGtdPNjejLSvB/dZaM1NtPqUeNP7ATnhw5aIpkF7
+	77xtSRZmaDFN1cEhj49TdPgvIiCjH9YKnTkKks4rMXilMLYrsgiK9PlkWtjBcTCUZOyxS6a5QvP
+	JB7eybHNzAQQuvhN0rfBUKxOD/6kYFie9Bs9wSeexPlZ3ENizpw==
+X-Received: by 2002:a05:6214:4018:b0:921:1a64:3a84 with SMTP id 6a1803df08f44-92134a8e8d6mr582185676d6.37.1796009044000;
+        Sun, 29 Nov 2026 19:24:04 -0800 (PST)
 Return-Path: <bruce.ashfield@gmail.com>
 Received: from [127.0.1.1] (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7889f8absm265734651cf.27.2026.11.29.18.51.09
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d2322sm287893126d6.19.2026.11.29.19.24.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 18:51:09 -0800 (PST)
-Message-ID: <6b0ce49d.a9a8a742.8458b.8120@mx.google.com>
-Date: Sun, 29 Nov 2026 18:51:09 -0800 (PST)
+        Sun, 29 Nov 2026 19:24:03 -0800 (PST)
+Message-ID: <6b0cec53.bef3c80f.218fba.5e25@mx.google.com>
+Date: Sun, 29 Nov 2026 19:24:03 -0800 (PST)
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
-To: Patrick Vogelaar <patrick.vogelaar@belden.com>
+To: Tanguy Raufflet <tanguy.raufflet@savoirfairelinux.com>
 Cc: meta-virtualization@lists.yoctoproject.org
-Subject: Re: [meta-virtualization][scarthgap][PATCH] podman: fix CVE-2026-94603
-In-Reply-To: <20261119-fix-cve-2026-94603-v1-1-39caa8013648@belden.com>
-References: <20261119-fix-cve-2026-94603-v1-1-39caa8013648@belden.com>
+Subject: Re: [meta-virtualization][PATCH 1/2] image-oci: add OCI runtime bundle output
+In-Reply-To: <1294544681.753540.1795102531174.JavaMail.zimbra@savoirfairelinux.com>
+References: <20260930144705.64792-1-tanguy.raufflet@savoirfairelinux.com>
+ <6abd3113.e51cd04b.1fe4c8.0684@mx.google.com>
+ <1760387508.1766093.1791807841997.JavaMail.zimbra@savoirfairelinux.com>
+ <6ada5b42.4bcc4235.70a25.8048@mx.google.com>
+ <1074218742.1918618.1793711762503.JavaMail.zimbra@savoirfairelinux.com>
+ <6afa820c.01036f89.11cd8a.6ff7@mx.google.com>
+ <1294544681.753540.1795102531174.JavaMail.zimbra@savoirfairelinux.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
 List-Id: <meta-virtualization.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 30 Nov 2026 02:51:14 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10200
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 30 Nov 2026 03:24:14 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10201
 
-merged to scarthgap, with two small fixups on my side.
+> I've tested the OCI runtime bundle support on master-next with our ISMS
+> container. This is really nice! I was able to reproduce our existing
+> runtime configuration easily using the new variables.
 
-> [2] https://github.com/podman-container-tools/podman/commit/24706290d5c974f=
-078d8ca284026802515f28e92
+Great to hear, thanks for testing it.
+
+> The only issue I've found so far concerns rootfs ownership when using
+> UID/GID mappings. For example, with:
 >
-> ---
-> Signed-off-by: Patrick Vogelaar <patrick.vogelaar@belden.com>
-> ---
+> OCI_RUNTIME_UID_MAPPINGS = "0:231072:65536"
+> OCI_RUNTIME_GID_MAPPINGS = "0:231072:65536"
+>
+> The generated config.json contains the correct mappings, but files such
+> as rootfs/etc/passwd are archived with ownership 0:0, whereas I would
+> expect 231072:231072 to match the configured mappings.
 
-Your Signed-off-by was below the --- line, so git am dropped it and the
-commit had no sign-off. I put it back in the commit message.
+Agreed, that's a bug. The runtime doesn't change the rootfs owners, so
+with the mappings set the files have to be owned by the host ids. The
+fix shifts the owners through the mappings in config.json when the
+bundle is archived, so with your values root's files are 231072:231072
+and a uid 1000 file is 232072. A file owned by an id outside the
+mappings is now a build error rather than a file the container can't
+use.
 
-> +Upstream-Status: Backport [https://github.com/podman-container-tools/podma=
-n/commit/7728ba0a90094408ad9078e36c3622a651d49616]
-> +CVE: CVE-2015-94603
-
-That should be CVE-2026-94603, otherwise cve-check won't see it as
-patched. I fixed that in CVE-2026-94603-01.patch.
+It's on master-next now as "image-oci: own the bundle rootfs by the
+mapped host ids" .. let me know if it works with the ISMS container.
 
 Bruce
