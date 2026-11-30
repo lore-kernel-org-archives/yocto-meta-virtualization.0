@@ -1,216 +1,150 @@
-Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.25431.1796009395183282410
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.25673.1796010483366191202
  for <meta-virtualization@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 19:29:55 -0800
+ Sun, 29 Nov 2026 19:48:03 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=kPXoK2NG;
- spf=pass (domain: gmail.com, ip: 209.85.222.50, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-996eeadfbeaso5688952241.3
-        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 19:29:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796009394; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DnVSywlcLOGOMvK2ZsqbLQoTzKqaFMZcxl54mM7lMHcfnLgjExY+f04Op/eY+fawln
-         tPFimxCieAxJMypINyfK4452+wd4W8sXVu9tkfCFBYiOuXO4z23QlSSmbTXIILJyp/X5
-         0tS5/KDRcaSO5KAvPHsfpGotiuclkxSmXmsQaFA+UfMGkSTUPdTCewv5fQjnmVZ8aeI6
-         0BhPkQjslpgg1Wd6JeAYZZV9UIUTAiAhch4uPWkz0AgRY8ib2Dnlb8QDrFPbmLJr4xXU
-         Sodf9AUz8E8fBV70WavyKk/Tm6ePrhHTtzK1r3uHorWslxB47Suo6GzWMsWWgE6efH8N
-         KxqQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=A+Ys/u4alNtFqtMPXQQpOBCs7Jx+nrJA60jnDJO58A0=;
-        fh=cbXMpBCiCJRG2YTIBYuacuROHLKJbptCtZdOoXK6NSU=;
-        b=dnpEZkqxmVoapUR70J1B4DbVxNDs1StxWoulPl6TzZnUc0BCNQUeO8ppAw7f2Uraz2
-         dV+S/0pEEBNX/An7zaYwgMsG5sHyNL6pA33zZktvVGIXWVr2zxoThH5OtywBeUvgiNzr
-         wGqzobcHIGVC4wiQuzRDSib1vFXZ5VZAMwUd0nd8sqv5z+LH//JvZX+KvqlVngSVur5b
-         NTGP0O97afd56cvf/Lu3d1vKtt10R4UAIiZ5q1HTb0Q3OtaKbydN7vUr80RNOOl78ltg
-         KmfTO/UNxNH9DbDPeWspt6QOhL+ytkLLNZ4CBYJHcI6tCZf2yNfv3ZtIhOTm5r/mYaAe
-         VXmQ==;
-        darn=lists.yoctoproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Aftmb7cS;
+ spf=pass (domain: gmail.com, ip: 209.85.160.173, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5364d86f7f0so108155771cf.1
+        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 19:48:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796009394; x=1796614194; darn=lists.yoctoproject.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A+Ys/u4alNtFqtMPXQQpOBCs7Jx+nrJA60jnDJO58A0=;
-        b=kPXoK2NGAkcWTWA2y5iJycH3MbYTDrYIJn/nXMF2JJgKxA79zpQiL4km69qyee4xBL
-         XEFB3ju0NXTDUHdsvfaRbstQyxujUQcpPoQPUhR5RKrgb8UxDPf4TvUcwi6AvgpPs+jT
-         XQyVNuPOlQV6xcf+gjEEs5Jt7mNqt0JmXlqE24QCeoBzm3URm+Q/PG5LqcxSKKRh+ilH
-         r7XMFDl7t0IjLEqIAQ4Gdf3EdORYUTSRInC7ETzY0bn2YIHeSUnQQUWwq5Jc5cvzOkf0
-         Pop2PjkI4muIPetqzqNA6dS+xzE2ZfgGzvxNeCe4rcfwmpkixqS67ddq9h0iWkGj/drT
-         qT8Q==
+        d=gmail.com; s=20260707; t=1796010482; x=1796615282; darn=lists.yoctoproject.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GDbi9y2YYV+KVNL3CYEDbWqKtl3rN+ZyZpVQRalMWG4=;
+        b=Aftmb7cS6CkaYFVb02zvyE04KKR2jV4IDuv2CWTJ1n76IxjL3wME/HnlURUBtUy6Dd
+         XVLFwVOyuSesO3yPNmmVKsF1HQBbjVD/0gqsggirVL13UxFNpjn9vaSsEcb8is2JNnvu
+         Pq7BNQoK0Dn9ALxzGylxAgVnAN6OImJYIfBo4HIkspudtzB5WIevoMzRAsuTtov6hCIg
+         KkIwAGlEKglgSyPhV1NF/e6ESV/pRNZmyYluoElGhj/OXPoPoWFQuImU2i9UXdtWn2ZF
+         9GzKLotrgfZ5fedRDvWQmGlsdo7Gura9MaW6AsTCK7o85f4s408SyAqfV13l+u02rzff
+         6p5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796009394; x=1796614194;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=A+Ys/u4alNtFqtMPXQQpOBCs7Jx+nrJA60jnDJO58A0=;
-        b=e18jSCa4I1Vjz+rmk5bK0ypUWv+tYDKZSSr9xzNDwfvTamF8EH4CZYG370vvR9iOyD
-         30nQg2qbhSH/RAPZpITAc36FQ8gfDwqQPBrp2gjT4F+CxeMtOZzeCIntqKPYp/oNTYJy
-         cVDfu2AL2jwaQ35sNvq6Sdv0rWC9SwIYzECnMtPSZ4ofWzN/iTL7U6IfnhVB6gy1r4II
-         foenjQL7hu/8iG0GCQ1fIJ65BqtHNoIz5vckX98h/msFFRSZuM27eubIeI+zOMrFe3jI
-         qPAtkTMYQjWgPlUbasLdyr5vHQVrnXVCoDzuFdUg1eiQuWzc7f14qHMLQxKHiJ8N/HSH
-         b0rQ==
-X-Forwarded-Encrypted: i=1; AL+hErHcy2hx3kS0yAprF9UtX6ztn2ojhVjkbme0rzvCnIAfUD3dcw1uc39KEitzaKMa/oqf4WF1ciQTuFnMfuAQKDoVvAyZ@lists.yoctoproject.org
-X-Gm-Message-State: APuU4Z/Am7Is81beCeFc74C7Z47YJ5TpeoPzF5JNsMOosGlB5GGGc6iq
-	2IF6+4crVZJ+HXYWK8kMrHBw38t8k6DHglYaCwvH5mxlyraU70vcjYg3i94YfFu17me/hlr78/f
-	jeVX83X+q8yTCZlf8BzlkOsmI/bTCH80=
-X-Gm-Gg: AZFdTZesFH+zTPV4dohGOUKECxrHuBVxLaViUB8+X67hw3DVw7dC5wyS//UD4LjVcZP
-	jPOP3x5f/JXP0h8QpNyGf3M2ZaIWBDZev1QhpAHrOlSnXjONzW2L4JpP+SalsDLeELb6AsqUwQ2
-	Xenz8vIJlUSIulKt1azSLLJ/XO8zHKQti4OIOY/781RxA8ven6FUSn7dpxt9EF2MC2i+hBZAg92
-	zgf+gAoF+6fxZun4RhNAprRknAIrrVm9odl2S2TNdBQRiNBSavJoIDVA3oY3tgWofPY4xCHrUh3
-	tAM51Gc0Ty7bP+L/JGjVSxk4PTugwyp+Snab9ngvnbdTNpz/tjntMFJ1hggNOj/h5E59VBTwT3N
-	1LF8C5UGrnLLVbrc1+ZM+5T1h5LVgbrNczqOH4L0zMDMbEdpxgyaKkC3jI3XckWT9E+JddyEacb
-	8jo0XLslP/9RZf0YYdDYOPzUrbq4+mrcNx7vKqBBcpLQxQPKhWU1fAsg==
-X-Received: by 2002:a05:6102:50a4:b0:7cc:2bb7:1335 with SMTP id
- ada2fe7eead31-7d7395e01b0mr18846204137.33.1796009393793; Sun, 29 Nov 2026
- 19:29:53 -0800 (PST)
-MIME-Version: 1.0
-References: <20261125225836.83743-1-tim.orling@konsulko.com>
- <6b0cec54.9583f403.1e4299.67b4@mx.google.com> <CANx9H-DuHX1urQcu+r_RbFDBrwCeUK7QEdemCtasPdbz-wDxgA@mail.gmail.com>
-In-Reply-To: <CANx9H-DuHX1urQcu+r_RbFDBrwCeUK7QEdemCtasPdbz-wDxgA@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1796010482; x=1796615282;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GDbi9y2YYV+KVNL3CYEDbWqKtl3rN+ZyZpVQRalMWG4=;
+        b=NL6RzcCon3WOR/Ygvu5ETycMXy0KdkNnFY39zAnEn3wb47A84MajVs2M+lX7dm2qPN
+         GHEpMCJneYqP1Os07W3dz5wFRhiN/d+jkU/ZpMaGD2/lybRSGcAgvJRrJiUKfmleSCm1
+         /JND66jB6sS+4Dbept6GOQRk9MUDegbV0y1ErgjwJURl5dcWkoGbUaVp22fjga9fbNqM
+         3uqwgWUnhsBc8VdmuvjAfP5TDlQYJLF1tRudUU+rBBmLYCTKKG/rDDU4BllhpAlCx5Cm
+         mIEePQGLzDzYtNd7ir+ny2IA+qRkTYmRH9Mb2ADCd5wnZld0ptjQPYOKgn4a2NXnxqvn
+         j8EQ==
+X-Gm-Message-State: APuU4Z96fKImHytHQv8QaGl67JMbqqWjzg2kPPtOCtltMiMySO6KvRmI
+	FXWRLStuiXa5E8Stli1br4YgmL9nbh0IJfx4I2qQMqb1dXON2FeGDQUX
+X-Gm-Gg: AZFdTZdhP+a60LMvPNPVVJhX/JHJ/dZhNgimsGI0z3vx8d7FEH9KT18Qqa7407xfgtp
+	qu7WC7WS0TE/QtGOj0JjNe2D6D3sNKdr+lSOI0tTiaRhmK/hp4fftdIz+CRbmFQhLIOC1Xmthh/
+	VSn8Zh+WIj8rx24Xj8tSyGHe0JZa9POfoXKRasOBieiRp0OvoIjJHvXfYL2R1PF0aNjWQEFrhv7
+	XXcZqEswuTVa4MGjS4cYWUBTuvGWVvbXMnibZPFdhDpJtLWo0YG4ew7qywnCroKVPShlE9s9AlA
+	1AWcEcaoo5teYBqujtdaE5INbNP1l1DbVy4SMdElphBncPJYWeFL1c/A+wyyrX8ENVD6FKY6zG1
+	Gtw3cEDUijKJPKoTYZ2r+ItHahrVvf1V4Yd/PqFwYqg8LCG29RUReJjfhmnpUjh4vS6O8S7Lwm9
+	SIj2xlOjeJcBnIt7dCRySN2KEjKCINmy68DLeOv2XrXNDCTA8ybjkshIhyVh9kz1fVc21b7k821
+	DW6Y+LRp9Zk52j3sra8DFMrTRymWJg1x3ybGh5lg6d9flfenmwTRtT9BCYLAB6Ir9yvMMwlj7Cr
+	CJN/CJSFrlVB/CPxpkCJebiy8Z46t2tLt90ZFkfb7F9Ny99k3jfhImUohq8+EmgIxgbWD0kOU0E
+	OvoyfNkNi+nD8gm+bfGu2XaORSBnaPDJH8bV3yHeatt4n9o6MCHeiYqsDe8lCZLiokH8wHCY=
+X-Received: by 2002:ac8:5d8f:0:b0:537:83ea:2fc6 with SMTP id d75a77b69052e-55d76a5e019mr660998971cf.58.1796010482157;
+        Sun, 29 Nov 2026 19:48:02 -0800 (PST)
+Return-Path: <bruce.ashfield@gmail.com>
+Received: from [127.0.1.1] (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b3a0csm283427306d6.14.2026.11.29.19.48.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 19:48:01 -0800 (PST)
+Message-ID: <6b0cf1f1.e869fc0f.21328c.78cf@mx.google.com>
+Date: Sun, 29 Nov 2026 19:48:01 -0800 (PST)
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
-Date: Sun, 29 Nov 2026 22:29:42 -0500
-X-Gm-Features: Aa3M54qklJazB2Y7kjpauGDMWxp3d2UUWEoRdjKx_zw02UUmdzNtjun8SVJhIFk
-Message-ID: <CADkTA4P36pn1YURwJLqp1QCunE-Vari40e97C1eDhodC6B9GRA@mail.gmail.com>
-Subject: Re: [meta-virtualization][PATCH v2 1/2] xen-rpi-u-boot-scr: fix UNPACKDIR
-To: Tim Orling <ticotimo@gmail.com>
-Cc: Tim Orling <tim.orling@konsulko.com>, meta-virtualization@lists.yoctoproject.org
-Content-Type: multipart/alternative; boundary="000000000000ee2d81066176051b"
+To: Tim Orling <tim.orling@konsulko.com>
+Cc: meta-virtualization@lists.yoctoproject.org
+Subject: Re: [meta-virtualization][PATCH v2 1/3] image-oci: track multi-layer
+ rootfs directories with pseudo
+In-Reply-To: <20261126004756.89781-2-tim.orling@konsulko.com>
+References: <20261126004756.89781-1-tim.orling@konsulko.com>
+ <20261126004756.89781-2-tim.orling@konsulko.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
 List-Id: <meta-virtualization.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 30 Nov 2026 03:30:04 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10205
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 30 Nov 2026 03:48:04 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10206
 
---000000000000ee2d81066176051b
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+merged, with some edits on my side.
 
-On Sun, Nov 29, 2026 at 10:28=E2=80=AFPM Tim Orling <ticotimo@gmail.com> wr=
-ote:
+Thanks for tracking down the root cause. I trimmed the commit message
+and moved the part about why rpm needs pseudo in the layer rootfs into
+a comment above PSEUDO_INCLUDE_PATHS, so it's there when someone reads
+the class. The rpm function level detail and the unshare example are
+dropped from the commit.
 
->
->
-> On Sun, Nov 29, 2026 at 19:24 Bruce Ashfield via meta-virtualization
-> <bruce.ashfield=3Dgmail.com@lists.yoctoproject.org> wrote:
->
->> > Since oe-core:
->> > 46480a5e66 "insane/do_qa_unpack: add checks that ensure S is set
->> correctly"
->> > S =3D "${UNPACKDIR}" is needed.
->>
->> merged.
->>
->> That check went into oe-core in June 2025, so this recipe has been
->> failing do_unpack on master since then and nobody noticed. Are you
->> actually using it, i.e. booting Xen on an rpi4 ? If no one is, I'm
->> inclined to drop it rather than keep fixing it on oe-core changes.
->
->
-> i just revived up-dev-day_virtualization, which uses it [1]. However, I
-> can carry it there if you prefer to drop it.
->
-> [1] https://gitlab.com/moto-timo/yp-dev-day_virtualization
->
-
-Nope. Happy to carry it. I just wanted to see a user. Hopefully I'l
-remember this time :)
+The author still came through the list as
+tim.orling=konsulko.com@lists.yoctoproject.org, so I fixed that as
+well .. no need to resend.
 
 Bruce
 
-
-
+> oci_install_layer_packages() installs each packages: layer into
+> ${WORKDIR}/oci-layer-rootfs/layer-N-<name> from do_image_oci. Since
+> oe-core moved to dnf 5.4.7.0, every rpm layer install fails:
 >
+>   error: cannot open Packages database in
+>   Failed to load system repo from root ".../oci-layer-rootfs/layer-1-base":
+>   rpmtsOpenDB failed: Invalid argument
 >
+> do_image_oci runs under pseudo, so getuid() returns 0 in dnf and rpm,
+> but the layer rootfs is not in PSEUDO_INCLUDE_PATHS, so pseudo passes
+> their syscalls through unchanged. When dnf5 loads the system repo,
+> libsolv calls rpmtsOpenDB(), and rpm's openDatabase() runs
+> rpmioMkpath(dbhome, 0755, getuid(), getgid()). That creates var/lib/rpm
+> and then chowns it to 0:0 for real. bitbake runs the task in a user
+> namespace that maps only the build user's uid (bb.utils.disable_network),
+> so the kernel rejects a chown to the unmapped uid 0 with EINVAL. rpm
+> returns before the sqlite rpmdb is created.
 >
->>
->> Bruce
->>
->> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->> Links: You receive all messages sent to this group.
->> View/Reply Online (#10202):
->> https://lists.yoctoproject.org/g/meta-virtualization/message/10202
->> Mute This Topic: https://lists.yoctoproject.org/mt/122454521/924729
->> Group Owner: meta-virtualization+owner@lists.yoctoproject.org
->> Unsubscribe: https://lists.yoctoproject.org/g/meta-virtualization/unsub =
-[
->> ticotimo@gmail.com]
->> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->>
->>
-
---=20
-- Thou shalt not follow the NULL pointer, for chaos and madness await thee
-at its end
-- "Use the force Harry" - Gandalf, Star Trek II
-
---000000000000ee2d81066176051b
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_default" style=3D"fon=
-t-size:small"><br></div></div><br><div class=3D"gmail_quote gmail_quote_con=
-tainer"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, Nov 29, 2026 at 10:28=
-=E2=80=AFPM Tim Orling &lt;<a href=3D"mailto:ticotimo@gmail.com">ticotimo@g=
-mail.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D=
-"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-le=
-ft:1ex"><div><br></div><div><br><div class=3D"gmail_quote"><div dir=3D"ltr"=
- class=3D"gmail_attr">On Sun, Nov 29, 2026 at 19:24 Bruce Ashfield via meta=
--virtualization &lt;bruce.ashfield=3D<a href=3D"mailto:gmail.com@lists.yoct=
-oproject.org" target=3D"_blank">gmail.com@lists.yoctoproject.org</a>&gt; wr=
-ote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px=
- 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">&gt; Since =
-oe-core:<br>
-&gt; 46480a5e66 &quot;insane/do_qa_unpack: add checks that ensure S is set =
-correctly&quot;<br>
-&gt; S =3D &quot;${UNPACKDIR}&quot; is needed.<br>
-<br>
-merged.<br>
-<br>
-That check went into oe-core in June 2025, so this recipe has been<br>
-failing do_unpack on master since then and nobody noticed. Are you<br>
-actually using it, i.e. booting Xen on an rpi4 ? If no one is, I&#39;m<br>
-inclined to drop it rather than keep fixing it on oe-core changes.</blockqu=
-ote><div dir=3D"auto"><br>i just revived up-dev-day_virtualization, which u=
-ses it [1]. However, I can carry it there if you prefer to drop it.</div><d=
-iv dir=3D"auto"><br></div><div dir=3D"auto">[1]=C2=A0<span style=3D"font-si=
-ze:inherit"><a href=3D"https://gitlab.com/moto-timo/yp-dev-day_virtualizati=
-on" target=3D"_blank">https://gitlab.com/moto-timo/yp-dev-day_virtualizatio=
-n</a></span></div></div></div></blockquote><div><br></div><div><div class=
-=3D"gmail_default" style=3D"font-size:small">Nope. Happy to carry it. I jus=
-t wanted to see a user. Hopefully=C2=A0I&#39;l remember=C2=A0this time :)</=
-div><div class=3D"gmail_default" style=3D"font-size:small"><br></div><div c=
-lass=3D"gmail_default" style=3D"font-size:small">Bruce</div><br></div><div>=
-=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0=
-.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div><div cla=
-ss=3D"gmail_quote"><div dir=3D"auto"><br></div><div dir=3D"auto"><br></div>=
-<blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-=
-left:1px solid rgb(204,204,204);padding-left:1ex" dir=3D"auto"><br>
-<br>
-Bruce<br>
-<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-Links: You receive all messages sent to this group.<br>
-View/Reply Online (#10202): <a href=3D"https://lists.yoctoproject.org/g/met=
-a-virtualization/message/10202" rel=3D"noreferrer" target=3D"_blank">https:=
-//lists.yoctoproject.org/g/meta-virtualization/message/10202</a><br>
-Mute This Topic: <a href=3D"https://lists.yoctoproject.org/mt/122454521/924=
-729" rel=3D"noreferrer" target=3D"_blank">https://lists.yoctoproject.org/mt=
-/122454521/924729</a><br>
-Group Owner: <a href=3D"mailto:meta-virtualization%2Bowner@lists.yoctoproje=
-ct.org" target=3D"_blank">meta-virtualization+owner@lists.yoctoproject.org<=
-/a><br>
-Unsubscribe: <a href=3D"https://lists.yoctoproject.org/g/meta-virtualizatio=
-n/unsub" rel=3D"noreferrer" target=3D"_blank">https://lists.yoctoproject.or=
-g/g/meta-virtualization/unsub</a> [<a href=3D"mailto:ticotimo@gmail.com" ta=
-rget=3D"_blank">ticotimo@gmail.com</a>]<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-<br>
-</blockquote></div></div>
-</blockquote></div><div><br clear=3D"all"></div><div><br></div><span class=
-=3D"gmail_signature_prefix">-- </span><br><div dir=3D"ltr" class=3D"gmail_s=
-ignature">- Thou shalt not follow the NULL pointer, for chaos and madness a=
-wait thee at its end<br>- &quot;Use the force Harry&quot; - Gandalf, Star T=
-rek II<br><br></div></div>
-
---000000000000ee2d81066176051b--
+> dnf4 never showed this: its CLI loads the system repo with
+> load_system_repo='auto' and ignores the failure, and the next open finds
+> the directories already present and skips the chown. dnf5 makes the
+> failure fatal.
+>
+> Opening the rpmdb is only the first place rpm needs root. With
+> getuid() == 0 it chowns every file it installs (fsmChown() in
+> lib/fsm.cc), and every transaction chroots into the install root
+> (rpmChrootIn() in lib/transaction.cc), as do scriptlets. Both fail
+> outside pseudo.
+>
+> Running dnf with PSEUDO_DISABLED=1 instead avoids the chowns, but the
+> chroot then fails with EPERM and every transaction aborts with "Rpm
+> transaction failed", leaving all package layers empty (tried on the
+> containers-library autobuilder target).
+>
+> So the layer rootfs needs pseudo for the same reason ${WORKDIR}/rootfs
+> does for do_rootfs. Add it to PSEUDO_INCLUDE_PATHS, as image.bbclass
+> does for MULTILIB_TEMP_ROOTFS. The ownership pseudo records there does
+> not reach the image: the layer is copied into the bundle with
+> --no-owner --no-group, and umoci records ownership itself.
+>
+> To reproduce, build a multi-layer rpm image, for example:
+>
+>   inherit image image-oci
+>   IMAGE_INSTALL = "base-files"
+>   IMAGE_PKGTYPE = "rpm"
+>   OCI_LAYER_MODE = "multi"
+>   OCI_LAYERS = "base:packages:base-files+coreutils"
+>
+> Without this change, log.do_image_oci shows the error above, demoted to
+> "OCI: Package installation had issues", and the layer is empty.
+>
+> The EINVAL can be shown on its own with:
+>
+>   unshare --user --net --map-current-user sh -c 'touch f && chown 0:0 f'
+>
+> Tested with the containers-library autobuilder target (aarch64 and
+> x86-64).
+>
+> [YOCTO #16531]
+>
+> AI-Generated: Uses Claude Code (Claude Opus 5.5)
+> Signed-off-by: Tim Orling <tim.orling@konsulko.com>
+> ---
+>  classes/image-oci.bbclass | 2 ++
+>  1 file changed, 2 insertions(+)
+>
