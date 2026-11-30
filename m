@@ -1,150 +1,100 @@
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.25673.1796010483366191202
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.25474.1796010484692869000
  for <meta-virtualization@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 19:48:03 -0800
+ Sun, 29 Nov 2026 19:48:04 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Aftmb7cS;
- spf=pass (domain: gmail.com, ip: 209.85.160.173, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5364d86f7f0so108155771cf.1
-        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 19:48:03 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Dq+hQvLI;
+ spf=pass (domain: gmail.com, ip: 209.85.222.169, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-930c0f9c1b1so1060001785a.1
+        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 19:48:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796010482; x=1796615282; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1796010483; x=1796615283; darn=lists.yoctoproject.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=GDbi9y2YYV+KVNL3CYEDbWqKtl3rN+ZyZpVQRalMWG4=;
-        b=Aftmb7cS6CkaYFVb02zvyE04KKR2jV4IDuv2CWTJ1n76IxjL3wME/HnlURUBtUy6Dd
-         XVLFwVOyuSesO3yPNmmVKsF1HQBbjVD/0gqsggirVL13UxFNpjn9vaSsEcb8is2JNnvu
-         Pq7BNQoK0Dn9ALxzGylxAgVnAN6OImJYIfBo4HIkspudtzB5WIevoMzRAsuTtov6hCIg
-         KkIwAGlEKglgSyPhV1NF/e6ESV/pRNZmyYluoElGhj/OXPoPoWFQuImU2i9UXdtWn2ZF
-         9GzKLotrgfZ5fedRDvWQmGlsdo7Gura9MaW6AsTCK7o85f4s408SyAqfV13l+u02rzff
-         6p5Q==
+        bh=57bKg9697cDL+M6/JWLoNJr0WbjCYp6Ex4/c2MBOseM=;
+        b=Dq+hQvLIZsOTBXK28AM6Aj0SJGH8rBDWt2y3WqQC1N5pjxHrniHUwpShvDrWwvf+/A
+         J+GOmKuPLeGIHWQOjPyPCh+8ZSKG4AM46QoPVvF9Vs42avhCsOium1OI+ehmPaK3O98v
+         AD6luvEU4ikXcf862rXKyrBMVdwKhH7loFLq7jcNNcXEQTLj0QvtqH3l4A4OAqoCAfSC
+         1cpYjNpi/VAS59gCoaht2S2qD1LWNZgvUDcySyUX51mAYiVNqKQRlLk5JhYYMqgLTinM
+         6T4yMV2nw5PrwSf3gNN3Q3rtAbICoFitnYXL0MYT/XpKXpcBMd1sf1Q4zaKrHmrijLgH
+         oLhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796010482; x=1796615282;
+        d=1e100.net; s=20260707; t=1796010483; x=1796615283;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GDbi9y2YYV+KVNL3CYEDbWqKtl3rN+ZyZpVQRalMWG4=;
-        b=NL6RzcCon3WOR/Ygvu5ETycMXy0KdkNnFY39zAnEn3wb47A84MajVs2M+lX7dm2qPN
-         GHEpMCJneYqP1Os07W3dz5wFRhiN/d+jkU/ZpMaGD2/lybRSGcAgvJRrJiUKfmleSCm1
-         /JND66jB6sS+4Dbept6GOQRk9MUDegbV0y1ErgjwJURl5dcWkoGbUaVp22fjga9fbNqM
-         3uqwgWUnhsBc8VdmuvjAfP5TDlQYJLF1tRudUU+rBBmLYCTKKG/rDDU4BllhpAlCx5Cm
-         mIEePQGLzDzYtNd7ir+ny2IA+qRkTYmRH9Mb2ADCd5wnZld0ptjQPYOKgn4a2NXnxqvn
-         j8EQ==
-X-Gm-Message-State: APuU4Z96fKImHytHQv8QaGl67JMbqqWjzg2kPPtOCtltMiMySO6KvRmI
-	FXWRLStuiXa5E8Stli1br4YgmL9nbh0IJfx4I2qQMqb1dXON2FeGDQUX
-X-Gm-Gg: AZFdTZdhP+a60LMvPNPVVJhX/JHJ/dZhNgimsGI0z3vx8d7FEH9KT18Qqa7407xfgtp
-	qu7WC7WS0TE/QtGOj0JjNe2D6D3sNKdr+lSOI0tTiaRhmK/hp4fftdIz+CRbmFQhLIOC1Xmthh/
-	VSn8Zh+WIj8rx24Xj8tSyGHe0JZa9POfoXKRasOBieiRp0OvoIjJHvXfYL2R1PF0aNjWQEFrhv7
-	XXcZqEswuTVa4MGjS4cYWUBTuvGWVvbXMnibZPFdhDpJtLWo0YG4ew7qywnCroKVPShlE9s9AlA
-	1AWcEcaoo5teYBqujtdaE5INbNP1l1DbVy4SMdElphBncPJYWeFL1c/A+wyyrX8ENVD6FKY6zG1
-	Gtw3cEDUijKJPKoTYZ2r+ItHahrVvf1V4Yd/PqFwYqg8LCG29RUReJjfhmnpUjh4vS6O8S7Lwm9
-	SIj2xlOjeJcBnIt7dCRySN2KEjKCINmy68DLeOv2XrXNDCTA8ybjkshIhyVh9kz1fVc21b7k821
-	DW6Y+LRp9Zk52j3sra8DFMrTRymWJg1x3ybGh5lg6d9flfenmwTRtT9BCYLAB6Ir9yvMMwlj7Cr
-	CJN/CJSFrlVB/CPxpkCJebiy8Z46t2tLt90ZFkfb7F9Ny99k3jfhImUohq8+EmgIxgbWD0kOU0E
-	OvoyfNkNi+nD8gm+bfGu2XaORSBnaPDJH8bV3yHeatt4n9o6MCHeiYqsDe8lCZLiokH8wHCY=
-X-Received: by 2002:ac8:5d8f:0:b0:537:83ea:2fc6 with SMTP id d75a77b69052e-55d76a5e019mr660998971cf.58.1796010482157;
-        Sun, 29 Nov 2026 19:48:02 -0800 (PST)
+        bh=57bKg9697cDL+M6/JWLoNJr0WbjCYp6Ex4/c2MBOseM=;
+        b=1EfWsbgisbaqId+PSiojFiXykwTrP5Il36Ht1UngyjHZE8UqmCxj7hiXsGDp/1ChBi
+         2qG66vKM7fy0kwfB47h84sGHK4Kv82B3BJp74hL82F7SayFyzyfujZrw+FdqL3/ofzH/
+         urre1Qsc7nnFIcSoku5USUEwmRs4XTa4dKEvRbxNYu2L70153Qy9BN1g78Gh7F4z7tc3
+         wpHOqPOfw5FA16p6f3iElOUbh23zqmcPsi/QuBekVPnihXsalunTbeaU+fWS1pdngCj8
+         DeYplEyQJx1nb5MEbvaESq7g3enBHa+lFxwDlDbnnKiEe1VMcWc4a9cYm640/C2XZLKI
+         8sLg==
+X-Gm-Message-State: APuU4Z9iqHotyGo0L7rNHMFpGE+V0N1KtvcWis449/g4i/zB6rhwhrkp
+	6IN2tnR0hLuA2nRcRIuD9e0okDr4W6LjTMmgC/ChtLc4KxaJjAWV92lm
+X-Gm-Gg: AZFdTZfuIisEMKSiLmVHE2fG9eqgJhpXBr+mJhjhalzIoSx9axJbGZ9M3MD+7hQCZEE
+	G4Dxh8j7/EiI8erh4/eXnG7d6OrHtoMe+QRG1kbfk/Vpto5v9BMKG+USZbdqQiFjjlHZNvfoEsc
+	6G9ijvW7QkhVCt5TyUUt/lJsofvbLx47CcNJPizrdlk65jr5q6NQIZApRtIEvmVyFHUOH7/WEBS
+	D5B/KPmUq160WNhbItqZOA5Xx6qVc8aCQwvDYXfyMoP791WXEUnFvWMwLAf80GsVzZ/MzC7SmmY
+	TjGoUkFTORZMfJ25djyqnGm1GNgJTn/Ng3hvURH/hTFckQ4tIIhK16V9ZKIOUn5ljt+PY89EdMh
+	M+f4ZT8PQEg52uU2qCVzPi9UjZa6qbcjvT0KAoNBOPoANHh+nAmbCCj7dJ/EO9O7jAfjPRq2L1W
+	nxhCxOMbg6UOUU+ZqTgtsXHBbG2SBqwf882DFzNeSNfW3Yc2ABqbybtkhBt+kKhKX1YnCuXytmh
+	zoDT+9MrArUdzYBWoCUmBHfnnqA8tPz4uveaEVvV1FEtNqQ+5LbdbbgoN6kdkeZqFqYpbBmPmJP
+	lI9nIM/a0XZbkCT0Dg+wOSqCtT6ul9t/81aprHuSj7RQ52kP4KVX7C28bjY1nGb7MgXVAKwje9I
+	qfeNjJB+SRPigdgulCcccdvHOV/ue9qpEsvxckIaiySCpOR9w9g==
+X-Received: by 2002:a05:620a:628b:b0:948:e2fb:8ffd with SMTP id af79cd13be357-949bac7fb13mr5258763985a.75.1796010483412;
+        Sun, 29 Nov 2026 19:48:03 -0800 (PST)
 Return-Path: <bruce.ashfield@gmail.com>
 Received: from [127.0.1.1] (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b3a0csm283427306d6.14.2026.11.29.19.48.01
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3a646fsm2463005385a.22.2026.11.29.19.48.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:48:01 -0800 (PST)
-Message-ID: <6b0cf1f1.e869fc0f.21328c.78cf@mx.google.com>
-Date: Sun, 29 Nov 2026 19:48:01 -0800 (PST)
+        Sun, 29 Nov 2026 19:48:02 -0800 (PST)
+Message-ID: <6b0cf1f2.0f39aca5.1aaa61.41f0@mx.google.com>
+Date: Sun, 29 Nov 2026 19:48:02 -0800 (PST)
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
 To: Tim Orling <tim.orling@konsulko.com>
 Cc: meta-virtualization@lists.yoctoproject.org
-Subject: Re: [meta-virtualization][PATCH v2 1/3] image-oci: track multi-layer
- rootfs directories with pseudo
-In-Reply-To: <20261126004756.89781-2-tim.orling@konsulko.com>
+Subject: Re: [meta-virtualization][PATCH v2 2/3] container-volatile-fixup: run
+ after empty_var_volatile
+In-Reply-To: <20261126004756.89781-3-tim.orling@konsulko.com>
 References: <20261126004756.89781-1-tim.orling@konsulko.com>
- <20261126004756.89781-2-tim.orling@konsulko.com>
+ <20261126004756.89781-3-tim.orling@konsulko.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
 List-Id: <meta-virtualization.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 30 Nov 2026 03:48:04 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10206
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 30 Nov 2026 03:48:14 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10207
 
-merged, with some edits on my side.
-
-Thanks for tracking down the root cause. I trimmed the commit message
-and moved the part about why rpm needs pseudo in the layer rootfs into
-a comment above PSEUDO_INCLUDE_PATHS, so it's there when someone reads
-the class. The rpm function level detail and the unshare example are
-dropped from the commit.
-
-The author still came through the list as
-tim.orling=konsulko.com@lists.yoctoproject.org, so I fixed that as
-well .. no need to resend.
+merged
 
 Bruce
 
-> oci_install_layer_packages() installs each packages: layer into
-> ${WORKDIR}/oci-layer-rootfs/layer-N-<name> from do_image_oci. Since
-> oe-core moved to dnf 5.4.7.0, every rpm layer install fails:
+> image.bbclass inherits rootfs-postcommands with inherit_defer, so its
+> "ROOTFS_POSTPROCESS_COMMAND += 'empty_var_volatile'" is added after the
+> recipe's own "+= rootfs_fixup_var_volatile". base-files' fstab mounts
+> tmpfs on /var/volatile, so empty_var_volatile then deletes the
+> volatile/tmp and volatile/log directories the fixup just created,
+> leaving /var/log and /var/tmp as dangling symlinks. Multi-layer
+> directories: layers then warn:
 >
->   error: cannot open Packages database in
->   Failed to load system repo from root ".../oci-layer-rootfs/layer-1-base":
->   rpmtsOpenDB failed: Invalid argument
+>   OCI: Directory not found in IMAGE_ROOTFS: /var/volatile/log
+>   OCI: Directory not found in IMAGE_ROOTFS: /var/volatile/tmp
 >
-> do_image_oci runs under pseudo, so getuid() returns 0 in dnf and rpm,
-> but the layer rootfs is not in PSEUDO_INCLUDE_PATHS, so pseudo passes
-> their syscalls through unchanged. When dnf5 loads the system repo,
-> libsolv calls rpmtsOpenDB(), and rpm's openDatabase() runs
-> rpmioMkpath(dbhome, 0755, getuid(), getgid()). That creates var/lib/rpm
-> and then chowns it to 0:0 for real. bitbake runs the task in a user
-> namespace that maps only the build user's uid (bb.utils.disable_network),
-> so the kernel rejects a chown to the unmapped uid 0 with EINVAL. rpm
-> returns before the sqlite rpmdb is created.
+> Use :append so the fixup runs after empty_var_volatile.
 >
-> dnf4 never showed this: its CLI loads the system repo with
-> load_system_repo='auto' and ignores the failure, and the next open finds
-> the directories already present and skips the chown. dnf5 makes the
-> failure fatal.
->
-> Opening the rpmdb is only the first place rpm needs root. With
-> getuid() == 0 it chowns every file it installs (fsmChown() in
-> lib/fsm.cc), and every transaction chroots into the install root
-> (rpmChrootIn() in lib/transaction.cc), as do scriptlets. Both fail
-> outside pseudo.
->
-> Running dnf with PSEUDO_DISABLED=1 instead avoids the chowns, but the
-> chroot then fails with EPERM and every transaction aborts with "Rpm
-> transaction failed", leaving all package layers empty (tried on the
-> containers-library autobuilder target).
->
-> So the layer rootfs needs pseudo for the same reason ${WORKDIR}/rootfs
-> does for do_rootfs. Add it to PSEUDO_INCLUDE_PATHS, as image.bbclass
-> does for MULTILIB_TEMP_ROOTFS. The ownership pseudo records there does
-> not reach the image: the layer is copied into the bundle with
-> --no-owner --no-group, and umoci records ownership itself.
->
-> To reproduce, build a multi-layer rpm image, for example:
->
->   inherit image image-oci
->   IMAGE_INSTALL = "base-files"
->   IMAGE_PKGTYPE = "rpm"
->   OCI_LAYER_MODE = "multi"
->   OCI_LAYERS = "base:packages:base-files+coreutils"
->
-> Without this change, log.do_image_oci shows the error above, demoted to
-> "OCI: Package installation had issues", and the layer is empty.
->
-> The EINVAL can be shown on its own with:
->
->   unshare --user --net --map-current-user sh -c 'touch f && chown 0:0 f'
+> To reproduce, build app-container-nginx (OCI_LAYER_MODE = "multi",
+> inherits container-volatile-fixup) and check log.do_image_oci for the
+> warnings above; ${IMAGE_ROOTFS}/var/volatile is empty.
 >
 > Tested with the containers-library autobuilder target (aarch64 and
 > x86-64).
 >
-> [YOCTO #16531]
->
 > AI-Generated: Uses Claude Code (Claude Opus 5.5)
 > Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 > ---
->  classes/image-oci.bbclass | 2 ++
->  1 file changed, 2 insertions(+)
+>  classes/container-volatile-fixup.bbclass | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 >
