@@ -1,92 +1,88 @@
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.24846.1796006514663355867
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.24964.1796007071402472514
  for <meta-virtualization@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 18:41:54 -0800
+ Sun, 29 Nov 2026 18:51:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=iAgjxmMK;
- spf=pass (domain: gmail.com, ip: 209.85.219.42, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-9213fddb596so65257866d6.2
-        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 18:41:54 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=zYyM7qdZ;
+ spf=pass (domain: gmail.com, ip: 209.85.160.173, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55b8cd4e2abso102948491cf.1
+        for <meta-virtualization@lists.yoctoproject.org>; Sun, 29 Nov 2026 18:51:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796006513; x=1796611313; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1796007070; x=1796611870; darn=lists.yoctoproject.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Q9pzVTWUOUQ6vlMBHyYq0Ql/TFVLt6mMH3wb/rDqu9c=;
-        b=iAgjxmMKiAoUWpvN+K/dbkTl3twy5tHKrXArSfNhjAwWusnH73hfqydh40at6OWM9C
-         DNBMXvzfRh/aBzPeQ/eqHYU2H3AELaFB/pXV211pa8DvVIfS+WEqi1jV3gt+wyEhIb6r
-         5k5lFST8E02qvV5px0hQq4oTuxWe08q9Xy3QbBKtkQW1q62/EJFYL2b5yKadhwT8/cS3
-         tSHRBU9sQZdZHBSMPKYE5F/DQoL4CrOfZ8WFpz33bEJsgeI5+9cPKHKde4FiI+wf2dka
-         akdPrBXUwGuyJLjFnRox/yZ2itqk7Y7sXc+zJnGLLpyaQe5S7dVPt4PaBYqQ9dnVysf2
-         YdFA==
+        bh=EwJeYIIToyzCVH831Xe+qONKEPw2VUE7o2wLrmS2KLM=;
+        b=zYyM7qdZSQgZRiF27yjl3HKFr/jj+0PV63/u00iv5xWx3zGfFW5Q3wdbnSVnhTuqo9
+         04rprLKZuxJ1hqAg8oKD82L5Q9Bp5Afp/3qFoh6+Qn671wJTS+AGMrbGdmF3DjQJhNeh
+         qb2ntyxJw8ySc+g7rb+wXO9zTvn9MYmJkz9S72avYN1qK/OL+Sk8YDXWk7OuwEucQvHA
+         8Zjz78Ge/3XA74/GZ3HOOY8PvN2dbN6WwXMYbl78ItLpH+us23tp0b4cxCHhaGBlwaov
+         Q7BH6wEzHpAm4e7iw56UdTN6Ciz+Hl3iMgWXCDIOBrxGpKveFyQJbggqGGgBDlGvIVAl
+         iq5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796006513; x=1796611313;
+        d=1e100.net; s=20260707; t=1796007070; x=1796611870;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Q9pzVTWUOUQ6vlMBHyYq0Ql/TFVLt6mMH3wb/rDqu9c=;
-        b=mzDxdODVuCL0hOdoag9iaYo3ZrIT1LLx2ccdJVOZY6OzRUUCdx5eYg2E0Bmq3WucKY
-         M/rHnKXIzAWvEeBqisrgY0pmjv6c1aCHgz9lxj6149484AwQQxPnXF/JgLWZxLSEe53T
-         G3QqSx6J9UGdVmCjCN0S7ExXtXyfIE5uxFwWZfvzkCmGV4oIpKxWzADMzjMm63NLoX9B
-         nnyRAzxHuSDNse4WrRQc01l84ATbqPOW/R1Rwk+Q5r+vQjNDVsIhp4ZbBPCmT5uLtWDG
-         CschrlaXBVkI8/d8SflmJaTIufctU2YbQ8V8/5GJ2bka15nRs7DIOpg1TgODUEj+R+X3
-         /L7g==
-X-Gm-Message-State: APuU4Z+ogbxRk2mYTDLf0Pv7KmwQA+U1SnLDzt9txvfEOT0YTjJy2Oqg
-	c4vfRcE3vcRArKuBRdanpD2E40JvXuFC1MVvXySyDmPLqdUTvwTVKGjy
-X-Gm-Gg: AZFdTZdCRHPNL2PMnFQ2qi8kBUsrF/DKqPHrPH0WpKWzWZj9/kbOEvS41bWfuGXxP5m
-	84m0EAwci81DgK6eCTRZkXS2QOtUGFe+1E0mN7GdSo/6csyvtVPFnWxfTXPsk/UIIOAxYNKCCWn
-	OmoGYEjdpMnLDXG+9vjr0+UFQcVzoHAtZ6CifUEHUXsatoedf3OUaOIqCn7hW5w8hxjWJVNPVBt
-	axM6lkSk/LBfbKFYUaL2coab3SGz3bYBLU3wdTZQRfS1fTQTMLE0VBTNmXbOZiZJytedaV6A1f0
-	B2d5WJ4fIHQ6Ak5T4MH84VlUNmpZjCDm7BmmQZfISPYNBZ9+I57rGUeg11pStuDqGttW8o96naB
-	CKa+VIz3ZsO3xtz/GneAkKytDvLTZyEtUjjfxNspb3wsMzg+7czKB0H7OAJFjCoh3b+EKzKCMuj
-	ROu7zSzlEaXexbyvyauvVDyXAdz4V6K2J5u6k6lqBio5jNViy1likQVE91ZihMcHUYehT1XZiTi
-	0jR1lPzc53Vzc36fNZ8HvnWjbg6Am1+z2L9wvWjP4t0/floaB20CGpdKgryPYt4kf8BxXTXb5qZ
-	//XZS6l60Ca1dtUnuP/M2OBjD9cICfOCMAbU/FhojkCLbtg/4dWgXUSNDAUUuOYm0ptFGBvABR0
-	em1cX4Ea4rIPGoe/Y6r3dLwNAzDYQZBhB2rSj3WLI8yqPoVF/Jw==
-X-Received: by 2002:a05:620a:8089:b0:949:6d95:f62b with SMTP id af79cd13be357-949ba9e753cmr5495216285a.31.1796006513358;
-        Sun, 29 Nov 2026 18:41:53 -0800 (PST)
+        bh=EwJeYIIToyzCVH831Xe+qONKEPw2VUE7o2wLrmS2KLM=;
+        b=VU3rZbiXspGuT2hzDU1J2j4Bk+V6Z+f6S0rbRQu9giAWaGi02+304Ebma4WmYj7K6j
+         /bQrkbV9xYQwKzRCHJLEQ/BfHLeHxKmu8Iw00PBqcn5jg9Vo0h6k2wENldReCJAikOiZ
+         c9gBMPrNi+0fl8xbVqSdhqniaExiZmPuLXsx/HMlGZvpFemPAfUkV5dIzoPMqNIedyZe
+         HR7cxP5p1PJlKIer6pQV20NrcLPG4uikyD4zcYl+YvXkB3HcWWQ404/NugjdLSKfyyio
+         X+c/H+pSrBXmuq5emAyjYz/VOPxwy3iJggfEhV3v4LQZo45d6+FzmjOCdJ9Y/F1KABeP
+         vYGA==
+X-Gm-Message-State: APuU4Z/5mOds1S4cvX9i2/83HoCFw7FEW/mmel2Oywh4g67Adjaz2ZkV
+	rcM8TDNHauliA2FUoXLu2U4jMw86uZRS1E1AxhM+XkiPwUEdz+JQ72x7
+X-Gm-Gg: AZFdTZc4jwgv5aYnBZP8lLOwXGGhy0PllcmKc0T86YftpJcVCw02WCWlbaZ7zu3H5yn
+	5kpdOElaXGyvYtkiBaXHGr7yt+hkIrsozil99M0XxG4o/sV7b2nXBHfFTICslYIbtpESpuXVUGM
+	fqsN+gXVj/x88tiHx9PCRtfSUPkTil7nk7ubbrwSeJjsVev5Cif4Rj+iB//1IRUm4/BceH1qvS7
+	afrv2dyPGGhgjgEKohP9EVfJCXFlCEICbnZ+Y3iX+FT/N6gNQ99Rhd7VFIIS0hR66nUuVda8+a3
+	3j95Mcowryisq1aTWMrbv03Ret9xP7sm/+4W5TuDXUG61cqt7PxV24RD5SGwnaWd2TufiLHtJ4E
+	t7Hgk2p9giGkK8n4z4CooRL4mAEcFNyq/7JwGGtubqYxUVmxQiqGiK5LxB8CyUGNrqfDfwYAENg
+	3jO6Ec6aPWwlWcK+bAkv5ZnVL7gw37eWGpWxIY88IHSS4GMKq2qYFfMEVObSxXf8yQ05MnCDXM1
+	QopGxoK8kZpaQBGFwmkLkXRK5JrPH2KIgCIG7znSFYcfsmYik1cKt1JBphyjfIHYtlGMiYxDT0e
+	MCIXcoIy8ckEYusapYycuQ1IFJPvUzCyCNBXtOFtfyoA9lQgMOBJpyzAvyWNt7bsiS7P7gH8PcY
+	AabGnPY41T8pC+MYPJyIQl+D6rNnnfocrE0ACBI6z1MYnj+15HQ==
+X-Received: by 2002:a05:622a:2b49:b0:537:c478:70e6 with SMTP id d75a77b69052e-55d76ac210dmr604301491cf.36.1796007070170;
+        Sun, 29 Nov 2026 18:51:10 -0800 (PST)
 Return-Path: <bruce.ashfield@gmail.com>
 Received: from [127.0.1.1] (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb41c105sm2460342385a.39.2026.11.29.18.41.52
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7889f8absm265734651cf.27.2026.11.29.18.51.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 18:41:52 -0800 (PST)
-Message-ID: <6b0ce270.bfc8419a.16c417.1a55@mx.google.com>
-Date: Sun, 29 Nov 2026 18:41:52 -0800 (PST)
+        Sun, 29 Nov 2026 18:51:09 -0800 (PST)
+Message-ID: <6b0ce49d.a9a8a742.8458b.8120@mx.google.com>
+Date: Sun, 29 Nov 2026 18:51:09 -0800 (PST)
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
-To: Deepak Rathore <deeratho@cisco.com>
+To: Patrick Vogelaar <patrick.vogelaar@belden.com>
 Cc: meta-virtualization@lists.yoctoproject.org
-Subject: Re: [meta-virtualization][wrynose][PATCH 3/3] docker-moby: fix
- CVE-2026-115539
-In-Reply-To: <20261125090033.2807645-3-deeratho@cisco.com>
-References: <20261125090033.2807645-1-deeratho@cisco.com>
- <20261125090033.2807645-3-deeratho@cisco.com>
+Subject: Re: [meta-virtualization][scarthgap][PATCH] podman: fix CVE-2026-94603
+In-Reply-To: <20261119-fix-cve-2026-94603-v1-1-39caa8013648@belden.com>
+References: <20261119-fix-cve-2026-94603-v1-1-39caa8013648@belden.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
 List-Id: <meta-virtualization.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 30 Nov 2026 02:42:04 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10199
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 30 Nov 2026 02:51:14 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10200
 
-merged
+merged to scarthgap, with two small fixups on my side.
+
+> [2] https://github.com/podman-container-tools/podman/commit/24706290d5c974f=
+078d8ca284026802515f28e92
+>
+> ---
+> Signed-off-by: Patrick Vogelaar <patrick.vogelaar@belden.com>
+> ---
+
+Your Signed-off-by was below the --- line, so git am dropped it and the
+commit had no sign-off. I put it back in the commit message.
+
+> +Upstream-Status: Backport [https://github.com/podman-container-tools/podma=
+n/commit/7728ba0a90094408ad9078e36c3622a651d49616]
+> +CVE: CVE-2015-94603
+
+That should be CVE-2026-94603, otherwise cve-check won't see it as
+patched. I fixed that in CVE-2026-94603-01.patch.
 
 Bruce
-
-> From: Deepak Rathore <deeratho@cisco.com>
->
-> Backport the upstream SwarmKit fix for CVE-2026-115539 into Moby's
-> vendored source. The fix preserves forwarded client identity across
-> manager hops and rejects requests that were already forwarded. The
-> upstream fix and public advisory are referenced in [1] and [2].
->
-> [1] https://github.com/moby/swarmkit/commit/277b683581ba7fdc38427ceed8d9e19=
-34aa2c52c
-> [2] https://github.com/moby/swarmkit/security/advisories/GHSA-628g-hv7f-pgjc
->
-> Signed-off-by: Deepak Rathore <deeratho@cisco.com>
-> ---
->  recipes-containers/docker/docker-moby_git.bb  |  1 +
->  .../docker/files/CVE-2026-115539.patch        | 89 +++++++++++++++++++
->  2 files changed, 90 insertions(+)
->  create mode 100644 recipes-containers/docker/files/CVE-2026-115539.patch
->
