@@ -1,167 +1,144 @@
-Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10318.1796824240937975681
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3757.1796844330340536717
  for <meta-virtualization@lists.yoctoproject.org>;
- Wed, 09 Dec 2026 05:50:41 -0800
+ Wed, 09 Dec 2026 11:25:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=m4dktvKa;
- spf=pass (domain: gmail.com, ip: 209.85.217.50, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7db39aa0479so695444137.1
-        for <meta-virtualization@lists.yoctoproject.org>; Wed, 09 Dec 2026 05:50:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796824240; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KKUEba6F5tONQ6tdk0bObssegtrp3G2Rq88xkJ18diqX1huFKKf6smQ/HQpB+XU0G7
-         h3e09uEkRB7zeIfQe98cPosMUCxr5tSU1RYBs6h01lMImGtgAM0YMNIpnMK4t//cCJA3
-         hiPEcRzsjE64eYBeZeAp1fANKxeriGrsWUzB6AQ4En6E2hNh90oGDWnGN2U5bp10XSQb
-         H7WT1tyeNfQFfzU/J0nLaFDxeoGF+o0oHvTMw2Hsz3usxlrmtIIN1qGtcChy5tjZaTu6
-         KuoGUZUm5Bpo9gU6Ka9tTmLdf1N3YAdtcG6mt4iHd79/L8ekr9h2UxvIXll+W74guTLL
-         IVng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=YbPNLlRej8slj6o47Hrjx3E/e5ivEbGZ6gvgI29AZrw=;
-        fh=r9jZQdKFtiqrcf9GQBTLFtUJt3xt4h+BOiHpHftiuSQ=;
-        b=q7XgbPE+TsfPXrtS9kd+gJQLITKlAdovwnHCHc2kAga8qKntrd1CNYHwZ8L3o3I8p6
-         YoHv7DjQs57/HVqHrQgkwmRNnijXSHlgJ8uvBcW0R7edl2yt/hV/UgIOaeevKhQUWmYN
-         ELGJzx9aCUeqbD8NaMLwpk0in7mWeiRJLFrPgowo4i7tPtMHsrxpdaeMXAO5ACXWcRxA
-         1Cjs9mj9TwVFMc/HImlYJX/jUpUMRQ1doDFfwEjoSnebjuv6h6wuSO2YVdttKTcWxXrX
-         jQ+VAcsZyxtSIMDWlP7AcKRs1DogmUyaVx/uYQ+V7eXxvLX+tZY8W11LAZbAFsLFHEcU
-         g8vg==;
-        darn=lists.yoctoproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=i/IJIdQf;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=kcjm5Y/8;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: daiane.angolini@oss.qualcomm.com)
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9FsvPg2119027
+	for <meta-virtualization@lists.yoctoproject.org>; Wed, 9 Dec 2026 19:25:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=m6XrVg8Gi4x9vGBl/BU9bUw/UtkjsYet6CK
+	Htltm9c0=; b=i/IJIdQfL8ihyIcEPyeURmIiGJfYB0somXXcBqkaWYd2yP0qttL
+	BNKK6XtfFdtDqIjkpfIzJ4L0I9oli1jN6L9Orm2DGHrf4/zQ5ET9tGwdI6hm9fJn
+	HUof1M5vZEU4p2shlkaCIUqi4Jouxfob98mOklSTB+yBDM1S1mzOwNGh1bKQujDW
+	44Hl67BZX0lVg2kebrlp1mZ/GW3MXvk1odEhYJ0p2EY7sSVaryrtG8nAm22ckc/z
+	+8GWD17fJZ+fr3/h5LrZxSXqUdPp4oZ/Dom0YG4QN56qH5fLXs0jrOqypeo9jvz4
+	Wo2OLpUQdPWw80dtleDBvQ4XG+8/45uTchw==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8muhd2a-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <meta-virtualization@lists.yoctoproject.org>; Wed, 09 Dec 2026 19:25:29 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a65fca25so2282980eec.0
+        for <meta-virtualization@lists.yoctoproject.org>; Wed, 09 Dec 2026 11:25:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796824240; x=1797429040; darn=lists.yoctoproject.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YbPNLlRej8slj6o47Hrjx3E/e5ivEbGZ6gvgI29AZrw=;
-        b=m4dktvKaDgkQIuUEWSjrfbtjAiNMN9sjTBaGxGKG4GcKOoaub2qhOQmVBFf169rHkx
-         BgWplRPWXSaeAydb3DJej9PxfgfmjAt8e8di8Ig+5iqJX/wMyYVYqxxRi1veeJqoAIsV
-         0mqX1Ww7cQQ6gPl2KC+kRhnkIpVNPJc/fiX7OgcvvdJrhIs2e2uUcgDVLj27McRn8xOR
-         dN/9F9BoSt3svgGZIz0p+TMt+cN5XGRjoXchVyFpg62apYMKWlwk129nWe2uli9yIuT2
-         5NQnQ8go24f16wNK9HTeU9p9ofpLX1xId/WpwS44/TM4YKZNgXGLuXki0BSuilDf8MSf
-         M2eA==
+        d=oss.qualcomm.com; s=google; t=1796844329; x=1797449129; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=m6XrVg8Gi4x9vGBl/BU9bUw/UtkjsYet6CKHtltm9c0=;
+        b=kcjm5Y/8o0BK3VV8rbX/Ko1GUJ4Ncmj1YGSD2QmXJ7UD+9xVSA+O+vKd7ZXizo7zPI
+         65Zp3ibR2EgCPiPWmcq8Jutgni5HwvRvypyGq4pAlHPmwAb6sKQsDpqlwJj45WxafkS0
+         arpZR499PNBI/NZrW+VJIEu26OrwI+R7vWtZDu9aTp5TS5ZPQlVvSrdj6X3mgRhIRDWr
+         BY3qSuRZMzCrjhfpsW5rnQviEneZVShrbNz5pp9k0/1JeZFXfNo94XGrbJSQOjZDz62y
+         6LTWlw+gEf/6mzCKs4rh3+lOIu13SACY9jpyv2qqOM5HNiKMWPRroW8qkPgyJD7ZVDBp
+         aLUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796824240; x=1797429040;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YbPNLlRej8slj6o47Hrjx3E/e5ivEbGZ6gvgI29AZrw=;
-        b=EWcN9TXK5vXUsMSRO2D/kVHoab5qSJohb8s4Rqqi0ABx08nsyG1LvE120rxoxScS1P
-         0+JC8wusF5nZTRN08p6LL4dg4YJ8JD/9bCgOm/s2K47p82j29U1BfD9PM1U8okz2fR8t
-         /0eDtJAVWWu+0CXd+yDhUHa82tNkGrF42bdMzCQwS62x1tHTAw1qsQQlyiQwbxItilHe
-         e89NRQwc7c7+wJ95crAJt09ZvvyX4IIuGMY3MyRKU7U6dw+Z6NsHjVLb9TA1HC3kotVT
-         TJX0eRstLe6FsIAw0UFzKGSqlyj30XX4AHioaRkcSmps3cLwc2sg5qnBcG+hNuIQyOxr
-         tdpw==
-X-Gm-Message-State: AB4q+uF7d3DKIp874O5bGruZpVCTIlZ5j+5QupHMAjfeuIBVyVspN5FV
-	joy6SEW+2t49o1pxU4RT3GHPpSPJttnxZFa7tJvH/umkwqtBcwJ4MDIwQ7aETmbhK301TfL9at+
-	f2BWi66RWn6UaVbEoQk07ZPEeriZpU7R3PtIBgNM=
-X-Gm-Gg: AZFdTZccQr3e6B8kXE4cYbOWqSjwJVodRHrp7DYW57b2OW3V0bchmz+bBDOr0wfSeGL
-	ix7oRCXrRJXRPfyKq86gkw2vR0r2ufVlFlebL0dQOkvbctLmNLLRoYUdbvFe3VSThnAKRgWD2rT
-	48Zd9ykwGrrtfVi8nxq/H7TdSMhz1Tx3illQlbQReBqw2pUmKtepIYpCXF7ee6S8JfbVgR1tkx/
-	m3J3nVsCyfpAvUfeY62vEwJkOzlwv03zLLl8kbz5kPRiQyVv/0sat10lIxZ+sTA0gT8/eumHRvM
-	fcgMcuYiWJaPXCSWyc3IGGs9rbDkxi3ttjtauUy/CVsBE8AD5XmeDEsSSGYrpgjEBPZutrtncPf
-	aOK071ygU55AxW4Q0BUiRDOHzl5dBuJcJmBYTTtS+Lul/RljsH/kDxHq9K1/vm9PKhCtLERmDLM
-	1j39G1PVjXDKncargGv5Innbn+wlmQ7l+sJ1rZDPp/ySgnhV5wKYHjdg==
-X-Received: by 2002:a05:6102:5493:b0:7db:1501:fac4 with SMTP id
- ada2fe7eead31-7db48ff0936mr668845137.13.1796824239526; Wed, 09 Dec 2026
- 05:50:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796844329; x=1797449129;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m6XrVg8Gi4x9vGBl/BU9bUw/UtkjsYet6CKHtltm9c0=;
+        b=oDHrG6zCdiMUE11wAgW84p/ik0I4ZpOZ5T2H5osN2jGTmnmP+VJwDLQI7d7pEZwXed
+         cYlTWlkh67Vij75p7lmrc2X1pqtaF/ew/jLyDh6BnsigfJpaSW5a3+o3txAvuaobtGQu
+         myzrz9op4dayOQfO70D0UzUNkoyak68nhk8Ek3IzXS2OLsEmDhO5o40yKcMRDZvzj5zm
+         whrcifR9GXk+aWaFTMX/PCahUlkzGTMpyHiA4S0FxSBEjHoRcmlIPGzzpmoyqDK2bq2W
+         6mah+wAhOFTRZwsfGdTEUKJCUJIWBoUJKAhH/Pswo7VRafpLwZXv4ZTqifraSL2Ey2dU
+         xG9g==
+X-Gm-Message-State: AB4q+uHn3FmQb5mMgwKVRrWrwqd0WssuAvA+vv97zqLXYDkkqgmr0NIo
+	REbpEgYmYOP56db1X2bGSuyiwaK5Zxx4xC8EW+P/yWjrrHKbqy0Ydxfq10KIa23egyBq6MDm7Ot
+	eV1rUnQ3EsZp02C7H9501nx8JL+mfU04GBkX/odpxmr7j0eoMJNqD6lNTNfs5Q3T9q5dsF9tibF
+	scHbO/1QKfDWmm1OCmd8wI
+X-Gm-Gg: AZFdTZeXBWlouX43AKrAsxejTYefbT//OrptD+WVKPUUJwqkFnCDU5ekx2Qb51GQ1JS
+	MNKE3ZaHAf5Crm9bKY1bfKQZoRwMOvlXRYksujrOdoaxiGmYNqbhn+0msTtY+/wsLleNCi1ksbh
+	rRMrWcZE6tP2usBwSGav0dI1AEKlz0XWJlUqeXGFeN6quxG6pf9Zp37DP//W49Lfr6obzn5cwzK
+	048xTs/wAnWswqIqSbamdRpit9t/PwD6UHLIDGVhVOICAxiPuYRYdyP0ioR0UQuRIE2Is8niFIO
+	KSCtnjspPxcupk68UV26B11wkUxd4eJE+74zOX5hdG2LwbFLH5mRuUnTsaJg6BshacXm1fo7obY
+	z+R8AWKyo6JABYFHPvGZ8KurQk4Axc0s5hbB/1SYDlax2Nt8bayXemhdsGLENNTHGnb+cexLZF1
+	+wsQmz8uZylUaJwQALOpaVo9I=
+X-Received: by 2002:a05:7300:828a:b0:386:b526:251e with SMTP id 5a478bee46e88-389bc3606d3mr2783560eec.10.1796844328685;
+        Wed, 09 Dec 2026 11:25:28 -0800 (PST)
+X-Received: by 2002:a05:7300:828a:b0:386:b526:251e with SMTP id 5a478bee46e88-389bc3606d3mr2783515eec.10.1796844327893;
+        Wed, 09 Dec 2026 11:25:27 -0800 (PST)
+Received: from nina.lan ([187.183.48.203])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef2620dsm10954927eec.6.2026.12.09.11.25.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 11:25:27 -0800 (PST)
+From: Daiane Angolini <daiane.angolini@oss.qualcomm.com>
+To: meta-virtualization@lists.yoctoproject.org
+Cc: Aleksey Vasilenko <aleksey.vasilenko@gmail.com>,
+        Bruce Ashfield <bruce.ashfield@gmail.com>,
+        Daiane Angolini <daiane.angolini@oss.qualcomm.com>
+Subject: [meta-virtualization][wrynose][PATCH] containerd: add -modcacherw to GO_BUILD_FLAGS
+Date: Wed,  9 Dec 2026 16:25:07 -0300
+Message-ID: <20261209192508.9789-1-daiane.angolini@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
 MIME-Version: 1.0
-References: <20260930144705.64792-1-tanguy.raufflet@savoirfairelinux.com>
- <6abd3113.e51cd04b.1fe4c8.0684@mx.google.com> <1760387508.1766093.1791807841997.JavaMail.zimbra@savoirfairelinux.com>
- <6ada5b42.4bcc4235.70a25.8048@mx.google.com> <1074218742.1918618.1793711762503.JavaMail.zimbra@savoirfairelinux.com>
- <6afa820c.01036f89.11cd8a.6ff7@mx.google.com> <1294544681.753540.1795102531174.JavaMail.zimbra@savoirfairelinux.com>
- <6b0cec53.bef3c80f.218fba.5e25@mx.google.com> <1668184833.964989.1796809044394.JavaMail.zimbra@savoirfairelinux.com>
-In-Reply-To: <1668184833.964989.1796809044394.JavaMail.zimbra@savoirfairelinux.com>
-From: Bruce Ashfield <bruce.ashfield@gmail.com>
-Date: Wed, 9 Dec 2026 08:50:28 -0500
-X-Gm-Features: Aa3M54qEG-5sHoftlj7Np7heavuCsWeLwuSaxhjja0qnNJrh7s7dl0dIRCdDglo
-Message-ID: <CADkTA4NAXGQuBqbs3LCcJue0ptZ_mcK_sttcZ89JqydPBbhNYQ@mail.gmail.com>
-Subject: Re: [meta-virtualization][PATCH 1/2] image-oci: add OCI runtime
- bundle output
-To: Tanguy Raufflet <tanguy.raufflet@savoirfairelinux.com>
-Cc: meta-virtualization <meta-virtualization@lists.yoctoproject.org>
-Content-Type: multipart/alternative; boundary="000000000000855899066233be00"
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b19ab29 cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=XAuqcxNhqWdpT/c4fHa+Hw==:17
+ a=8Ad4tvYqdmIA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=jEGJNhphPl8fhbe-4l0A:9
+ a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-GUID: J0OTnyi_xP8S5zc_bnjeUcHRjEECMPJU
+X-Proofpoint-ORIG-GUID: J0OTnyi_xP8S5zc_bnjeUcHRjEECMPJU
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX5TFN7aaQCRkw
+ r9HjeGFjLiJhgCrQF6BYVMlro9IO2YcgGhBws8/T3pWgVZ5jiVv2XOacT2zvAvgsTZL7MDpVw/1
+ 1Gga9MPVrJt/GIijbvvGxu77upDWt+0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfXxZH2XceCZUuS
+ EDPTjfEZc3U/XC/V6E8EFBN4G7yzHNfdCIBWbeu9ZeLPr9MAIXTGruNvqCkYg+psPUjKekEyONJ
+ dD9SdizFRFAKE3xP4PsaezEW6BRO/Cl1JCVdEdFcjSO2W972QoUt9LdaEPfxfnIvGds1z0dDkgr
+ zGBe1d37SGp22Kl0mCDgi1+fMn3x/41ZRMlo/SMNl5GjHoZh1FFbEmwKkt1VgFP2LdcjCvmauJz
+ JyjZrXARN422J9HIqjEcG2gxEq58yzfbDmSMrINjJ6Xm24s4jYSljRoP1wRHq/qP3XIlhOzkxoE
+ QMrZd40OSbGX82R0GPYzd+MwLJV7yJ6hLb34IerlRmoZJC6vn4ThXRS3/wRUH/fYEHCbOntEQ1t
+ lNQOEVSfl8hZ0a5j8E+RFPrGbtaB6aZxXjKk2qpvjq2b4cdAzpM5u+aJqfz4IGPfy4YrP0tTky5
+ 754IcqYCCP/Z/F6nmNw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1011 impostorscore=0 lowpriorityscore=0 bulkscore=0
+ priorityscore=1501 phishscore=0 malwarescore=0 spamscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090073
 List-Id: <meta-virtualization.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Wed, 09 Dec 2026 13:50:41 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10220
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Wed, 09 Dec 2026 19:25:35 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10221
+Content-Type: text/plain; charset="utf-8"
 
---000000000000855899066233be00
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+From: Aleksey Vasilenko <aleksey.vasilenko@gmail.com>
 
-On Wed, Dec 9, 2026 at 4:37=E2=80=AFAM Tanguy Raufflet <
-tanguy.raufflet@savoirfairelinux.com> wrote:
+Because containerd overrides do_compile, it misses the standard
+-modcacherw flag from go-mod.bbclass. This leaves read-only files
+in the build directory, causing permission errors during cleanup
+tasks like rm_work.
 
-> Agreed, that's a bug. The runtime doesn't change the rootfs owners, so
-> with the mappings set the files have to be owned by the host ids. The
-> fix shifts the owners through the mappings in config.json when the
-> bundle is archived, so with your values root's files are 231072:231072
-> and a uid 1000 file is 232072. A file owned by an id outside the
-> mappings is now a build error rather than a file the container can't
-> use.
->
-> It's on master-next now as "image-oci: own the bundle rootfs by the
-> mapped host ids" .. let me know if it works with the ISMS container.
->
-> Hello Bruce,
->
-> Sorry for the late reply, yes this is working !
->
+Explicitly add the flag to GO_BUILD_FLAGS to fix this.
 
-Great news. Thanks for the confirmation!
+Signed-off-by: krant <aleksey.vasilenko@gmail.com>
+Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
+(cherry picked from commit 44bd102560b829a91fb1d0223ce3cf5200d5f44a)
+Signed-off-by: Daiane Angolini <daiane.angolini@oss.qualcomm.com>
+---
+ recipes-containers/containerd/containerd_git.bb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Bruce
+diff --git a/recipes-containers/containerd/containerd_git.bb b/recipes-containers/containerd/containerd_git.bb
+index 7bee0584..43177c2e 100644
+--- a/recipes-containers/containerd/containerd_git.bb
++++ b/recipes-containers/containerd/containerd_git.bb
+@@ -58,7 +58,7 @@ do_compile() {
+     # cannot find package runtime/cgo (using -importcfg)
+     #        ... recipe-sysroot-native/usr/lib/aarch64-poky-linux/go/pkg/tool/linux_amd64/link:
+     #        cannot open file : open : no such file or directory
+-    export GO_BUILD_FLAGS="-trimpath -a -pkgdir dontusecurrentpkgs"
++    export GO_BUILD_FLAGS="-trimpath -a -pkgdir dontusecurrentpkgs -modcacherw"
+     # As of v2.2.0+ the GO11MODULE setting breaks the build (linking errors). It doesn't
+     # seem necessary anymore. Leaving it here for now as a breakcrumb if other errors pop
+     # up
+-- 
+2.53.0
 
-
-
->
-> Thanks,
-> Tanguy,
->
->
-
---=20
-- Thou shalt not follow the NULL pointer, for chaos and madness await thee
-at its end
-- "Use the force Harry" - Gandalf, Star Trek II
-
---000000000000855899066233be00
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_default" style=3D"fon=
-t-size:small"><br></div></div><br><div class=3D"gmail_quote gmail_quote_con=
-tainer"><div dir=3D"ltr" class=3D"gmail_attr">On Wed, Dec 9, 2026 at 4:37=
-=E2=80=AFAM Tanguy Raufflet &lt;<a href=3D"mailto:tanguy.raufflet@savoirfai=
-relinux.com">tanguy.raufflet@savoirfairelinux.com</a>&gt; wrote:<br></div><=
-blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-l=
-eft:1px solid rgb(204,204,204);padding-left:1ex"><div><div style=3D"font-fa=
-mily:arial,helvetica,sans-serif;font-size:12pt;color:rgb(0,0,0)"><div><bloc=
-kquote style=3D"border-left:2px solid rgb(16,16,255);margin-left:5px;paddin=
-g-left:5px;color:rgb(0,0,0);font-weight:normal;font-style:normal;text-decor=
-ation:none;font-family:Helvetica,Arial,sans-serif;font-size:12pt">Agreed, t=
-hat&#39;s a bug. The runtime doesn&#39;t change the rootfs owners, so<br>wi=
-th the mappings set the files have to be owned by the host ids. The<br>fix =
-shifts the owners through the mappings in config.json when the<br>bundle is=
- archived, so with your values root&#39;s files are 231072:231072<br>and a =
-uid 1000 file is 232072. A file owned by an id outside the<br>mappings is n=
-ow a build error rather than a file the container can&#39;t<br>use.<br><br>=
-It&#39;s on master-next now as &quot;image-oci: own the bundle rootfs by th=
-e<br>mapped host ids&quot; .. let me know if it works with the ISMS contain=
-er.</blockquote><div>Hello Bruce,</div><div><br></div><div>Sorry for the la=
-te reply, yes this is working !</div></div></div></div></blockquote><div><b=
-r></div><div><div class=3D"gmail_default" style=3D"font-size:small">Great n=
-ews. Thanks for the confirmation!</div><div class=3D"gmail_default" style=
-=3D"font-size:small"><br></div><div class=3D"gmail_default" style=3D"font-s=
-ize:small">Bruce</div><br></div><div>=C2=A0</div><blockquote class=3D"gmail=
-_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204=
-,204);padding-left:1ex"><div><div style=3D"font-family:arial,helvetica,sans=
--serif;font-size:12pt;color:rgb(0,0,0)"><div><div><br></div><div>Thanks,</d=
-iv><div>Tanguy,</div><div><br></div></div></div></div></blockquote></div><d=
-iv><br clear=3D"all"></div><div><br></div><span class=3D"gmail_signature_pr=
-efix">-- </span><br><div dir=3D"ltr" class=3D"gmail_signature">- Thou shalt=
- not follow the NULL pointer, for chaos and madness await thee at its end<b=
-r>- &quot;Use the force Harry&quot; - Gandalf, Star Trek II<br><br></div></=
-div>
-
---000000000000855899066233be00--
