@@ -1,130 +1,100 @@
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.23870.1797029308208226820
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.79755.1797267156459124190
  for <meta-virtualization@lists.yoctoproject.org>;
- Fri, 11 Dec 2026 14:48:28 -0800
+ Mon, 14 Dec 2026 08:52:36 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@qualcomm.com header.s=qcppdkim1 header.b=PoeXd+yq;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: qualcomm.com, ip: 205.220.180.131, mailfrom: nirameka@qualcomm.com)
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBK7Scr840519;
-	Fri, 11 Dec 2026 22:48:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=42kMesc6YrRUIQpksOwyox
-	WneunHEUsu9iydImcOHB0=; b=PoeXd+yqAt+RYhA5XEkzKQpGxxOZ2WGwEcSo0x
-	Zc3WrcebXI0HP0ZJP1xnjQlqKSWy6jSl8ffbgla7VWCh/VuXbjin22lxm9yYiibS
-	49+xEdBH7HF8s0cgNLRJd6jGHNZ0/FzKpSsyTN30z+/ADET97xHBfx22A/WU5qg6
-	oRsrwoSJtvrjCvrQs+xdz2glxoekHU/rZMGKwX6MP4XCMEpoj82c4xmutmhH59pl
-	IaYIAWE2h4swVn6gHDgs30gQD8ChaoKR+oQ0r30+6f/e/umpZRhjOEmVLqIEdq2m
-	Lk0U+8eEmCLsOXpTee0QGj+F8WYZUvOEwyisVPaR8ugnDCJw==
-Received: from nalasppmta05.qualcomm.com (Global_NAT1.qualcomm.com [129.46.96.20])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgp6bs0f1-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 22:48:26 +0000 (GMT)
-Received: from pps.filterd (nalasppmta05.qualcomm.com [127.0.0.1])
-	by NALASPPMTA05.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBMmPpr082602;
-	Fri, 11 Dec 2026 22:48:25 GMT
-Received: from hu-devc-lv-u24-a.qualcomm.com (hu-nirameka-lv.qualcomm.com [10.81.87.106])
-	by NALASPPMTA05.qualcomm.com (PPS) with ESMTPS id 6BBMmPdo082591
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 22:48:25 +0000 (GMT)
-Received: by hu-devc-lv-u24-a.qualcomm.com (Postfix, from userid 4849491)
-	id 640CB21C25; Fri, 11 Dec 2026 14:48:25 -0800 (PST)
-From: Niranjan Reddy Mekala <nirameka@qti.qualcomm.com>
-To: meta-virtualization@lists.yoctoproject.org
-Cc: bruce.ashfield@gmail.com,
-        Niranjan Reddy Mekala <nirameka@qti.qualcomm.com>
-Subject: [meta-virtualization][wrynose][PATCH] libvirt: disable secrets encryption for embedded environments
-Date: Fri, 11 Dec 2026 14:48:21 -0800
-Message-ID: <20261211224822.3762016-1-nirameka@qti.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+ dkim=pass header.i=@baylibre.com header.s=google header.b=Wm56+j3j;
+ spf=pass (domain: baylibre.com, ip: 74.125.82.176, mailfrom: rnunez@baylibre.com)
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386c336eab8so306122eec.0
+        for <meta-virtualization@lists.yoctoproject.org>; Mon, 14 Dec 2026 08:52:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797267156; x=1797871956; darn=lists.yoctoproject.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MNZ3Af7CdcRLMsPiMhMgHYWsXdTw6zTuHMhLo+MKtlQ=;
+        b=Wm56+j3jxRdE2wuEzWBj9Mh0DVCuzZU9uO3hG2cxzlC+xf+P7kMPxdbuyHy+v/K9T2
+         R94F+WihG9A/MmE3Ei4qwwsN2zOZeRfVHVGKaKexqbhmeOeOQ40Dz0Yso+gQ9+E6PhsI
+         upKcthGmSVenbyiZQxWwAAYY+QK1A3i4rQWwe4n4NUduW4AH1/OBlvW0rwIyF6+y43Yo
+         EGvzpbyorBmqDkqz+CEIy7nT1LIkaWTH4Z0Esux5TIBguCODFtq4GPqt8sl2kNkkKjeW
+         c8/TZwM8VkEGq18iCZZSrQEgKMmbRnLBbmHan6pa3Fvk3sIqwMGWW3G6OWLnj/W1ymzY
+         n+aw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797267156; x=1797871956;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MNZ3Af7CdcRLMsPiMhMgHYWsXdTw6zTuHMhLo+MKtlQ=;
+        b=fCgpoNHWJHdt+fX6HMJMCXN98K5gFjmjiwwE/36W2mbs0423P7wBw4Nq30NU1i99Bf
+         CvEGFVHjFh0je1hWiOwr1v/l1oLRC5bXIqQ4kF3H6o09asIfmB2Vu8G7Oe/y2JnoyCyO
+         6/OjwcK7ytfWbbI8HqjpbpIDnIRVSwqiIhTcBthMO725NEUzFRHlq33vBm1AzsrIxOzV
+         jyX33wfYiKmvJo7HN2zQMwl2KIOhQgt9mxQV39ODV35PHMVSTAU1v1SCL1Ft41RFc1br
+         EoradaeH2u4atqoIYrprDGRbMOVUttZ+kY7oTSnl0EA6xsLxklwpFpd/H8a2o43Gs3o3
+         2tGw==
+X-Gm-Message-State: APuU4Z+9LA0iePTrQ6rWPoXY1ZtR0v9wKAcIvh+OTPOCsyMMX3SFS9ww
+	CSh5pAfkBuRkIc4kSZCHX+QZ0MVw7DCnAWKMqojs4WrpIu2fyT+5e6SHreZ/5CwwONc=
+X-Gm-Gg: AZFdTZezaLsG2CiymkGZc7H2b9QzVDimGInxHh+6EytCGeJLAES3l9KxHU9sKxSsAUr
+	w1y/GBVsZLWQW104RSkgqXvKQfEmMWOdfupcBwMYsP35a7rRgIeMqi1ywjW3sbE6DyUostM++gE
+	+auP0ynSVMp/XpN8eZwgPtxwKtw0I7kt/JjIZrLBxuO6TS+0m3uzccTxdlHqP02DWMaPqXOMHfZ
+	yoKJ9aXPmpT03JnABd9RTDw+x4fAr0B7f97p7tPc2wRMDsyDby3mOlKc32NsCTQ7w+4lUOthg91
+	p5Tka0naFbW186gAiD+V59EH2rZ9bwdVYrWIy6h3BxLAkCuOEJwP7VYPtbjaSZyILV67O/PR6NC
+	YVOMoCArsr+eO36iTk5wdpyqCyrENCeAPbDJpbcLuV0jjfm6FlgIGj1HNU26QFEVQfJkI3sx0gT
+	MXxSrnfi08QipMMOfZBhwIEKPqqWZENx6lpMOkD8qa9JWH/i1PfLI/dMhLCob1iFN6C1TXN9Stt
+	NAMRLQE32d2217adnmm7l8+bmTL66um0YSLB76wW6YN/qMup3BOiH5d8FFWql8Bv5pP21kdgu8l
+	7QCWzVoL/LI7qELPYZsu
+X-Received: by 2002:a05:701a:cc12:20b0:1b2:42db:8a5d with SMTP id a92af1059eb24-1b77f5c86eemr410526c88.3.1797267155610;
+        Mon, 14 Dec 2026 08:52:35 -0800 (PST)
+Return-Path: <rnunez@baylibre.com>
+Received: from acer-e1 ([2804:7f0:7540:ff5c:5471:ddc9:4fc9:4])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b62f33632fsm13751134c88.4.2026.12.14.08.52.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:52:35 -0800 (PST)
+Date: Mon, 14 Dec 2026 13:52:31 -0300
+From: Ronaldo Nunez <rnunez@baylibre.com>
+To: Bruce Ashfield <bruce.ashfield@gmail.com>
+Cc: meta-virtualization@lists.yoctoproject.org
+Subject: Re: [meta-virtualization][PATCH] xen: fix sstate namespace collision
+Message-ID: <ayAez-hIo6ZL1Hxi@acer-e1>
+References: <20261123-sstate-collision-fix-v1-1-ba36dfe1ccdc@baylibre.com>
+ <6b0cfb1b.757e2132.247dc9.ba9c@mx.google.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=EutHPicA c=1 sm=1 tr=0 ts=6b1c7dba cx=c_pps
- a=ouPCqIW2jiPt+lZRy3xVPw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=8Ad4tvYqdmIA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=Wo9XloTSGQZBf-tOWJgA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA5MCBTYWx0ZWRfX14o2K3Ojm5S6
- IPpAhNL/9Lwa09JSzcOfKgkOWMAB+3VvuFdvmcT02lVbOA8tbmqkeCYpwIgef7CaibsS/LjwpPL
- q+LbHuotnC4I1ZMJNcKYsMNq3SavOFq9cLtKHy4+mnKQDx7bCFJuf4XduN3AaRN3BpZmRTT8OEs
- 9+WnNAFTvN20rwOP3EcFRJatMNpYfZHDqveV+0zgrgVadFaH4XxUkqnl4nwnVlxXcD//hEYn5yK
- HJjC6qaI5oVZQvtvHMoUQDu/Ukz0QO5KyZPrpAF1yhcR9fLMyALBDeis4UL0X+Qz9IF8hy+XnlK
- DhfcDpg8rq3HA7VxiWgYDxXOe+0oUBmbpd0yJRe/xijdH9AWoP6ZP33rhwY4Q9PI0c0Wim8WXiJ
- w3tYKXCsPhg8EX39x+lXGmaB46mIUXJ2fTrOOI76LxluEnuTTeeF/m5VBKcBmnBhDfmX0nriiWO
- 5desD4disehwugNhTFA==
-X-Proofpoint-GUID: oO8TswkaNzgiuu37MkkSApQPToHdVxVG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA5MCBTYWx0ZWRfX2wjnEQ9HM7va
- DVnN5skD4K73ON/lASE7Lsn+Ax20qKLDEAwvJPxuzBjV31tL7BTge9A03pCnb6yUd09lR3D9fnQ
- qNfFVulHFEdLu/rUygdX9YOKpkY23xE=
-X-Proofpoint-ORIG-GUID: oO8TswkaNzgiuu37MkkSApQPToHdVxVG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_05,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 adultscore=0 suspectscore=0 spamscore=0
- phishscore=0 clxscore=1015 priorityscore=1501 lowpriorityscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110090
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by mx0a-0031df01.pphosted.com id 6BBK7Scr840519
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <6b0cfb1b.757e2132.247dc9.ba9c@mx.google.com>
 List-Id: <meta-virtualization.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Fri, 11 Dec 2026 22:48:38 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10223
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Mon, 14 Dec 2026 16:52:39 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10224
 
-From: Bruce Ashfield <bruce.ashfield@gmail.com>
+Hi Bruce,
 
-Libvirt v12 added encrypted secrets storage using systemd-creds. The
-build-time virt-secret-init-encryption.service generates an encrypted
-credential via 'systemd-creds encrypt' tied to the build host's TPM
-or machine key. At runtime in a QEMU VM (or any different machine),
-the credential cannot be decrypted, causing libvirtd to fail with
-"Invalid encryption key for the secret" and refuse to start.
+On Sun, Nov 29, 2026 at 08:27:07PM -0800, Bruce Ashfield wrote:
+> What was the actual error you hit ? Can you put it in the commit
+> message, along with the two machines ? Without it, I'm guessing at
+> which part of the build is colliding.
 
-Set encrypt_data =3D 0 in secret.conf and remove the stale build-time
-encrypted key file. Embedded and QEMU-based environments do not have
-persistent machine credentials needed for this feature.
+The error raises during do_deploy. The actual message is "Recipe
+xen is trying to install files into shared area when those files already
+exist". I'll include that info into v2 commit message.
 
-Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
-(cherry picked from commit beb966e84df011f8039df61f24d941345164a2a3)
-Signed-off-by: Niranjan Reddy Mekala <nirameka@qti.qualcomm.com>
----
- recipes-extended/libvirt/libvirt_git.bb | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> Making the hypervisor machine specific seems reasonable to me, it is
+> in the same spot as a kernel or bootloader.
+> 
+> xen-tools is a different story. With this, every toolstack package
+> (the libraries, xl, the python bits) is built and packaged once per
+> machine, even when the tune is identical. So I'd like to know what
+> actually differs in xen-tools between your two machines before taking
+> that. If it's only the hypervisor whose output changes, then only it
+> needs the change.
 
-diff --git a/recipes-extended/libvirt/libvirt_git.bb b/recipes-extended/l=
-ibvirt/libvirt_git.bb
-index e42bb400..ca44e9c7 100644
---- a/recipes-extended/libvirt/libvirt_git.bb
-+++ b/recipes-extended/libvirt/libvirt_git.bb
-@@ -219,6 +219,16 @@ do_install:append() {
- 	install -m 0644 ${UNPACKDIR}/libvirtd.conf ${D}/etc/libvirt/libvirtd.co=
-nf
- 	install -m 0644 ${UNPACKDIR}/libvirt-qemu.conf ${D}${nonarch_libdir}/sy=
-susers.d/libvirt-qemu.conf
-=20
-+	# Disable secrets encryption =E2=80=94 requires systemd-creds with TPM =
-or
-+	# persistent host key that embedded/QEMU environments do not have.
-+	# The encrypted credential generated at build time cannot be decrypted
-+	# at runtime on a different machine, causing libvirtd to fail with
-+	# "Invalid encryption key for the secret".
-+	sed -i 's/^#encrypt_data =3D 1/encrypt_data =3D 0/' ${D}${sysconfdir}/l=
-ibvirt/secret.conf
-+	# Remove the stale build-time encrypted key so the init service
-+	# does not skip regeneration on first boot
-+	rm -f ${D}${localstatedir}/lib/libvirt/secrets/secrets-encryption-key
-+
- 	if ${@bb.utils.contains('DISTRO_FEATURES','sysvinit','true','false',d)}=
-; then
- 	    # This will wind up in the libvirtd package, but will NOT be invoke=
-d by default.
- 	    #
---=20
-2.43.0
+Indeed, I'll check xen-tool case deeper, but I suspect that keeping
+only the fix for xen recipe may be enough.
+ 
+> What does the qemuarm64-derived machine change ? If it's adding xen
+> config fragments, or anything else that changes what gets built, that
+> would explain which recipe needs to be machine specific.
 
+It adds qemuarm64 to MACHINEOVERRIDES after inheriting qemuarm64.conf
+(it's the same trick qemux86copy used by oe-selftest).
+
+Ronaldo
