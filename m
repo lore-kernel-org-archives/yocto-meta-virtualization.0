@@ -1,123 +1,80 @@
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7058.1797638449507272828
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.7361.1797639875065388188
  for <meta-virtualization@lists.yoctoproject.org>;
- Fri, 18 Dec 2026 16:00:49 -0800
+ Fri, 18 Dec 2026 16:24:35 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=qi32bU9U;
- spf=pass (domain: gmail.com, ip: 209.85.160.176, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-537548b811aso16990661cf.3
-        for <meta-virtualization@lists.yoctoproject.org>; Fri, 18 Dec 2026 16:00:49 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=y6WHLiCk;
+ spf=pass (domain: gmail.com, ip: 209.85.222.170, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94c3441515fso139856885a.0
+        for <meta-virtualization@lists.yoctoproject.org>; Fri, 18 Dec 2026 16:24:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797638448; x=1798243248; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1797639874; x=1798244674; darn=lists.yoctoproject.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=LlODq79FzUnGGr07ZEQwekMYkbkJ71EzA8DNHFOgrCk=;
-        b=qi32bU9Uo+NO+7OjD36CQ8KgXBCfPHLBhmVdb0vCMJdlWf3mCGry0GuUVF7IH6SQCj
-         SPxI9beuCODooy25/lEsDbVVHiEMdcYoiusUdCREzV2Wnj/bNvn9etoxOblH/vUb7T8R
-         FnhAupXLYwuOAenXfEcmSkHp6kJ7Q1O5Ys6iFcmm6WYiUcdGH2XL6KqE/Jm3X3Fx2uox
-         Oh1W0bUI0c0B05e6DpYz9BpE1FVXqMg/fMbrcpH/j1boELMVVGgXvhQcmPxqyh/XUR1J
-         a45ut0sBVzN2JozKVd1xK4kLS5P3zjpN/sfnEl2zlO/WwNV2ZCtL0rd01fH7dwD5Sk6A
-         /j1w==
+        bh=M0HTL/do1ykcKQnGevxQyha+cP/14t3yOEu5vmGPo+o=;
+        b=y6WHLiCklRwJVTKY9qiqRfbtsFmczAPaO9bgp/0LZgyE2uhwU1zd2KReTxCLpL2BZB
+         LzIAvgXV8jtqSAYmNqoQX938fGYIzYJwlvhsnwSV01BO05g2+cGeHLQUwfcx7uJS9jnc
+         48QK7HhnaQf+HnQsHcna2J0I8Kz5bS6Mvt7h/Jo+1HqYCQ0KJIkngFlw6DMSqzYOY2J5
+         96N4IdWRX4mhI+oOQwkPiNqBlCqaNUt1X99GQg9JdFg2ty3lw9aCEwLBdBIQrNQZXGtY
+         pk3yLEKkTjjN8zOpS1WSoHG3a0OoOMmxpl9so+3KOQxap+uXf1RVfvVIGKJzNI85Fcd1
+         JG8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797638448; x=1798243248;
+        d=1e100.net; s=20260707; t=1797639874; x=1798244674;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LlODq79FzUnGGr07ZEQwekMYkbkJ71EzA8DNHFOgrCk=;
-        b=hzpA1/Mqo/na0Hq4Av7ovfvd0VGtWmmbh036ErCJROPOoU3K90p6S1B4u9S03Hdn+L
-         sT+HlJ7BUo3lHUc+VtQiXQ1pKnJOcLJroVn0aZxLHMOSMU72UAEqTFuLiu0u035w1cHQ
-         syS5ZYQNNLZeVNBHpH47pZQIpwcfDiGp/sz1Kcajl8bxW8y9pP5hKxWvNgwtpoFcWbEA
-         shST2fW/a0d07dxqcqUWKYFV0bP14P7czNRC8KzR5/EqOqEjnSJHI+mhTNsykLs7YRvh
-         t9lS1p+bhxOFsDpkMH+SDLVN7qloM5Q9IHh6Yabdtskjc/BoFGIbpORgBka9OshR6yd6
-         Y/sg==
-X-Gm-Message-State: AB4q+uEbrngpUF9KQNIe6tJaMLuFXA9KH/GEuVPjGEeKaC9g9wnLoI1B
-	fF16IHrDUXnmaWAzbXnnKNM9nlcSo14qC+uWeXvoS3fmRQ4Gd3/6yENYgsct/o8D
-X-Gm-Gg: AZFdTZeekw118OuI2c/KxgOsFnFo/paw21d28d6X9+Huc0pemBCOG6NCyHesWgIAMWN
-	XhOsKC/M73nMD/YAv5Cg68PxnHjYtBNInl1xgh4soNNanLV9/rsK7TzOsphR4HDmJwd+g9uEF/d
-	2jh34U0cYBtLyliCZzlX4ADdOFQQ8Vt8oxiZyAhZshV97TQ5MSELo+7CTbNO+3DfzcszCTqb3p5
-	+6l+jjIk25NJ3yIJN3F38hc7EmT77RPWL4Kkvm4hAe8YAeLtwnC6mXII3TJ3n25zDbAxvBRUPR1
-	ntHP4bYs/hafqWmTD7IKtGoA7HglrBtG5nDBlFY5Oxr2rZeGft5QlhQcVqOBzwz0yxHce3PjyCL
-	sYh0Xgf+On1lQJOMxVEP1VN9tyTq9+4VJHriT9nTzGCa3BDOldlZDbStdWPXpB6rW+61q8XRj5s
-	CR3c8OS+JBDzIDxEyMZKFssZp3OHfrYxLtyj6fIesO3sFTkdavcVks+pgCq7UVUSG3ACXtWG3TI
-	FJjZVyFo2ZPALu/Ay687hHX2hqy4zk4f9ebPnI6XOe8BQ+dcJsT/LcaAYsxF0PmxIKpFeajPtL5
-	/02tGUA0iXbuGhJ4Mbsze9lc0QnPQ4KoxPun1YoInG4zFSqLQJF1XznLinzfwXR9Cw5X1TtqVU0
-	lCLYBPJzdsvUZrlDXgelGDya1x5G5naOpAOmopec6b/r7Kr7m/88VYixQRXEF0BfTOj2K/tc=
-X-Received: by 2002:a05:622a:8729:b0:55f:5dc8:ba18 with SMTP id d75a77b69052e-5606a688d68mr2631091cf.16.1797638448277;
-        Fri, 18 Dec 2026 16:00:48 -0800 (PST)
+        bh=M0HTL/do1ykcKQnGevxQyha+cP/14t3yOEu5vmGPo+o=;
+        b=F7mF5eYReV1oDclYayxNSOF1G5nPA8ZD9WkoHJ1RVtOvUvIH2+xRCcBBtuNg8H69Bo
+         pNpjyvvTzV3MTyG0JePaLNmWuHC71MZ7SBNJckMtXaKphl9UX5Kyvvh2iyEb4f2BFMYW
+         9rlpT0GaopjP8Do1zeogoI0vbkUPOGCowD0FdQI3R7Nt7eLGMJQz6vAAyUoSypL5sRV/
+         7A+rUsxHBBUyw8LHVq/ukeO+yDlqDxitIxb/KNQWMbSvor5JP4ccrGaUaTVgH3/A7Fmr
+         ZtLPYFDw88iD6m3SMeggyQj6CLLKvUSjIbwRANPu55VQ59K1nxEPupeqBuuUnpMDoXA3
+         TpeA==
+X-Gm-Message-State: AB4q+uHbsVhw8Kwt5whoMWB0A3uUhlGAK+x1WD5lexEMA10VndyhODt3
+	v2J7ydnGkD5ZRrwn1ymgHu49sfBHkuekIyeMYK3VaGflJ1lMu8dw85Pz
+X-Gm-Gg: AZFdTZcG9GOE4DLTzkzLyUyrzyiMqCu872rWPwzOGmJhStA2ahwiePi/8AtNC7TbkaI
+	WwbwZIpJm7XqDrsw4CMNpL3yFm7iV8HuEb6akgwN6CP16p6CnzTStOH0zVmrPA+VxG3zJ+F41a7
+	ISz8cm96Ov0dOFPR0iEpWACh9WmCTmV1NjldyDrPWIqfNKGAEKlSMmV3uZU9JW8u0fD2e0/t7jF
+	GKijfAzyNbnxZg9wmxi8xizVeWxgn304vTjA/zyDYdttCqgIhdjAprOlEDyn4Hw0bCP0H72eSPV
+	BTwkKeMmLzrKDYIyUnCSiFJf+GpCd43jt4qHNDVwdi9h4sQ2cs33AYoh/iJETcRFRCQFlR+rXXY
+	GA1y8E/fYwoV9KluZHR9qp+KeQcKULz/9MXarJ7ELccXymLElYVbIh8DpY0YnbeyUoYn6QIxcAP
+	pZCY3DK1Y2OLsrs7C9IZAmj3Cqs+xyqoduW4ISJfd+vJ/FQoiGzYNuUSbPbXmR9JnyyECoZqZzp
+	kgzKN3dHEsK7aSdmbY7MLCqv9reVlvkg0Yp6hsq0bYHTTyjWb67XY8Zn2zacFR1XGLF9OX2qdrH
+	Jo7uMZEgd4x1ebLFQLGTSEkfQFADpGhNmzlDsYgg6qxYoWEjmZlCZp4JCiMb+roqxvllmuKD6zY
+	DPK/EhIZujxKGu46uuJy4Hkt3TGgQN8+SFdK32QZTZrwcZK+vYBixav6HhjI6eXHri1bA3pY=
+X-Received: by 2002:a05:620a:470c:b0:93e:6e6a:b686 with SMTP id af79cd13be357-9515ca08773mr330564085a.29.1797639873918;
+        Fri, 18 Dec 2026 16:24:33 -0800 (PST)
 Return-Path: <bruce.ashfield@gmail.com>
 Received: from [127.0.1.1] (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a698462sm1173461cf.29.2026.12.18.16.00.46
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951e00d88a4sm12145785a.38.2026.12.18.16.24.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 16:00:47 -0800 (PST)
-Message-ID: <6b25c92f.a56822fe.31734.97fd@mx.google.com>
-Date: Fri, 18 Dec 2026 16:00:47 -0800 (PST)
+        Fri, 18 Dec 2026 16:24:33 -0800 (PST)
+Message-ID: <6b25cec1.6ace130e.7926a.a65d@mx.google.com>
+Date: Fri, 18 Dec 2026 16:24:33 -0800 (PST)
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
-To: nirameka@qti.qualcomm.com
-Cc: meta-virtualization@lists.yoctoproject.org
-Subject: Re: [meta-virtualization][wrynose][PATCH] libvirt: disable secrets
- encryption for embedded environments
-In-Reply-To: <20261211222742.3735586-1-nirameka@qti.qualcomm.com>
-References: <20261211222742.3735586-1-nirameka@qti.qualcomm.com>
+To: chenqi_hycx@cetc.com.cn
+Cc: meta-virtualization@lists.yoctoproject.org, chen_q07@163.com
+Subject: Re: [meta-virtualization][PATCH] layer.conf: update selinux layer name
+In-Reply-To: <20261218010423.571585-1-chenqi_hycx@cetc.com.cn>
+References: <20261218010423.571585-1-chenqi_hycx@cetc.com.cn>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
 List-Id: <meta-virtualization.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Sat, 19 Dec 2026 00:00:55 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10239
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Sat, 19 Dec 2026 00:24:45 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10240
 
-merged
+On Fri, 18 Dec 2026 09:04:23 +0800, Chen Qi wrote:
+> The selinux layer name has changed from selinux to meta-selinux to
+> conform to latest layer convention.
+
+Thanks Chen. I've fixed this with my own commit, "layer.conf: recommend
+meta-selinux by its new layer name", which will be on master-next
+shortly, so I won't be taking this one.
+
+It was flagged when I converted meta-virtualization to the new layer
+format .. I just missed that meta-selinux had since been updated.
 
 Bruce
-
-On Fri, 11 Dec 2026 14:27:42 -0800, Niranjan Reddy Mekala wrote:
-> From: Bruce Ashfield <bruce.ashfield@gmail.com>
->
-> Libvirt v12 added encrypted secrets storage using systemd-creds. The
-> build-time virt-secret-init-encryption.service generates an encrypted
-> credential via 'systemd-creds encrypt' tied to the build host's TPM
-> or machine key. At runtime in a QEMU VM (or any different machine),
-> the credential cannot be decrypted, causing libvirtd to fail with
-> "Invalid encryption key for the secret" and refuse to start.
->
-> Set encrypt_data =3D 0 in secret.conf and remove the stale build-time
-> encrypted key file. Embedded and QEMU-based environments do not have
-> persistent machine credentials needed for this feature.
->
-> Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
-> (cherry picked from commit beb966e84df011f8039df61f24d941345164a2a3)
-> Signed-off-by: Niranjan Reddy Mekala <nirameka@qti.qualcomm.com>
-> ---
->  recipes-extended/libvirt/libvirt_git.bb | 10 ++++++++++
->  1 file changed, 10 insertions(+)
->
-> diff --git a/recipes-extended/libvirt/libvirt_git.bb b/recipes-extended/lib=
-virt/libvirt_git.bb
-> index e42bb400..ca44e9c7 100644
-> --- a/recipes-extended/libvirt/libvirt_git.bb
-> +++ b/recipes-extended/libvirt/libvirt_git.bb
-> @@ -219,6 +219,16 @@ do_install:append() {
->  	install -m 0644 ${UNPACKDIR}/libvirtd.conf ${D}/etc/libvirt/libvirtd.conf
->  	install -m 0644 ${UNPACKDIR}/libvirt-qemu.conf ${D}${nonarch_libdir}/sysu=
-sers.d/libvirt-qemu.conf
-> =20
-> +	# Disable secrets encryption =E2=80=94 requires systemd-creds with TPM or
-> +	# persistent host key that embedded/QEMU environments do not have.
-> +	# The encrypted credential generated at build time cannot be decrypted
-> +	# at runtime on a different machine, causing libvirtd to fail with
-> +	# "Invalid encryption key for the secret".
-> +	sed -i 's/^#encrypt_data =3D 1/encrypt_data =3D 0/' ${D}${sysconfdir}/lib=
-virt/secret.conf
-> +	# Remove the stale build-time encrypted key so the init service
-> +	# does not skip regeneration on first boot
-> +	rm -f ${D}${localstatedir}/lib/libvirt/secrets/secrets-encryption-key
-> +
->  	if ${@bb.utils.contains('DISTRO_FEATURES','sysvinit','true','false',d)}; =
-then
->  	    # This will wind up in the libvirtd package, but will NOT be invoked =
-by default.
->  	    #
-> --=20
-> 2.43.0
->
