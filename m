@@ -1,80 +1,86 @@
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.7361.1797639875065388188
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.7371.1797639905204686833
  for <meta-virtualization@lists.yoctoproject.org>;
- Fri, 18 Dec 2026 16:24:35 -0800
+ Fri, 18 Dec 2026 16:25:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=y6WHLiCk;
- spf=pass (domain: gmail.com, ip: 209.85.222.170, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94c3441515fso139856885a.0
-        for <meta-virtualization@lists.yoctoproject.org>; Fri, 18 Dec 2026 16:24:34 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=P1agwAqC;
+ spf=pass (domain: gmail.com, ip: 209.85.222.172, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-945e6d9ceeaso238392985a.0
+        for <meta-virtualization@lists.yoctoproject.org>; Fri, 18 Dec 2026 16:25:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797639874; x=1798244674; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1797639904; x=1798244704; darn=lists.yoctoproject.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=M0HTL/do1ykcKQnGevxQyha+cP/14t3yOEu5vmGPo+o=;
-        b=y6WHLiCklRwJVTKY9qiqRfbtsFmczAPaO9bgp/0LZgyE2uhwU1zd2KReTxCLpL2BZB
-         LzIAvgXV8jtqSAYmNqoQX938fGYIzYJwlvhsnwSV01BO05g2+cGeHLQUwfcx7uJS9jnc
-         48QK7HhnaQf+HnQsHcna2J0I8Kz5bS6Mvt7h/Jo+1HqYCQ0KJIkngFlw6DMSqzYOY2J5
-         96N4IdWRX4mhI+oOQwkPiNqBlCqaNUt1X99GQg9JdFg2ty3lw9aCEwLBdBIQrNQZXGtY
-         pk3yLEKkTjjN8zOpS1WSoHG3a0OoOMmxpl9so+3KOQxap+uXf1RVfvVIGKJzNI85Fcd1
-         JG8Q==
+        bh=DZ8XaXx19MfGMEF2pV3uwHW9262hhH6bLTzW5qYYgzI=;
+        b=P1agwAqCbQUmrRE8brfLea4mzcKueNZuiVSx8P5FD75OA0eg11KNfLTQ7Fxf/Cf8Ea
+         jYwIYTCUGsxxxGAJTbufmwntQr/vxFtuLJvqb42LqJTgC2f8PcHR6n6Vam6TMRLZU6XJ
+         iDTN7TB7TINbvf6Pu9svYj8QONmMr1vLNFXjiDpPU9dwwWeWH1VKpJi8MuxSMjmiM8am
+         b1XjYZiyuc4K2bC4JN4j0447A+CSDROnt2QPVgv15pEfsnJ28IkgsmmEqeugBlGl4voq
+         zuZb+++btZ/jEw0Krqir44LSQpnVEg07zz8BkEXIidQdZjQuvGWZzjKasIhBEsVi0+rt
+         vrvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797639874; x=1798244674;
+        d=1e100.net; s=20260707; t=1797639904; x=1798244704;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=M0HTL/do1ykcKQnGevxQyha+cP/14t3yOEu5vmGPo+o=;
-        b=F7mF5eYReV1oDclYayxNSOF1G5nPA8ZD9WkoHJ1RVtOvUvIH2+xRCcBBtuNg8H69Bo
-         pNpjyvvTzV3MTyG0JePaLNmWuHC71MZ7SBNJckMtXaKphl9UX5Kyvvh2iyEb4f2BFMYW
-         9rlpT0GaopjP8Do1zeogoI0vbkUPOGCowD0FdQI3R7Nt7eLGMJQz6vAAyUoSypL5sRV/
-         7A+rUsxHBBUyw8LHVq/ukeO+yDlqDxitIxb/KNQWMbSvor5JP4ccrGaUaTVgH3/A7Fmr
-         ZtLPYFDw88iD6m3SMeggyQj6CLLKvUSjIbwRANPu55VQ59K1nxEPupeqBuuUnpMDoXA3
-         TpeA==
-X-Gm-Message-State: AB4q+uHbsVhw8Kwt5whoMWB0A3uUhlGAK+x1WD5lexEMA10VndyhODt3
-	v2J7ydnGkD5ZRrwn1ymgHu49sfBHkuekIyeMYK3VaGflJ1lMu8dw85Pz
-X-Gm-Gg: AZFdTZcG9GOE4DLTzkzLyUyrzyiMqCu872rWPwzOGmJhStA2ahwiePi/8AtNC7TbkaI
-	WwbwZIpJm7XqDrsw4CMNpL3yFm7iV8HuEb6akgwN6CP16p6CnzTStOH0zVmrPA+VxG3zJ+F41a7
-	ISz8cm96Ov0dOFPR0iEpWACh9WmCTmV1NjldyDrPWIqfNKGAEKlSMmV3uZU9JW8u0fD2e0/t7jF
-	GKijfAzyNbnxZg9wmxi8xizVeWxgn304vTjA/zyDYdttCqgIhdjAprOlEDyn4Hw0bCP0H72eSPV
-	BTwkKeMmLzrKDYIyUnCSiFJf+GpCd43jt4qHNDVwdi9h4sQ2cs33AYoh/iJETcRFRCQFlR+rXXY
-	GA1y8E/fYwoV9KluZHR9qp+KeQcKULz/9MXarJ7ELccXymLElYVbIh8DpY0YnbeyUoYn6QIxcAP
-	pZCY3DK1Y2OLsrs7C9IZAmj3Cqs+xyqoduW4ISJfd+vJ/FQoiGzYNuUSbPbXmR9JnyyECoZqZzp
-	kgzKN3dHEsK7aSdmbY7MLCqv9reVlvkg0Yp6hsq0bYHTTyjWb67XY8Zn2zacFR1XGLF9OX2qdrH
-	Jo7uMZEgd4x1ebLFQLGTSEkfQFADpGhNmzlDsYgg6qxYoWEjmZlCZp4JCiMb+roqxvllmuKD6zY
-	DPK/EhIZujxKGu46uuJy4Hkt3TGgQN8+SFdK32QZTZrwcZK+vYBixav6HhjI6eXHri1bA3pY=
-X-Received: by 2002:a05:620a:470c:b0:93e:6e6a:b686 with SMTP id af79cd13be357-9515ca08773mr330564085a.29.1797639873918;
-        Fri, 18 Dec 2026 16:24:33 -0800 (PST)
+        bh=DZ8XaXx19MfGMEF2pV3uwHW9262hhH6bLTzW5qYYgzI=;
+        b=eSwAJhs5525PIeb3+DYJQLgBxKkoRHM3AxfS0hK31n5VfEL/E/uniLiiLPrGJyVc35
+         OWxqemJiiA4QSCvffjN7fJU9mA8Ah/JdH6uKHDGOD037dZrt1ebulE7Bbpv29kZiSGTj
+         dSVXf6iUojNEcVFbn/09Yt3lZglthznc92HqMs9ikPkBRo55ftEFjpmZf5JGohYm4k2o
+         V5bK0nh3ILlJifsEx3L0n0J+d9DsL8BFemksYnNm05vY7TGtKVLTrVyJFsgE+twEw8dx
+         f3cdxPL40gUM64oj0vkmMoEwc/d61YoKyeH+4DQyRLaQf3uftlz319VZvYMyFa2aLdpW
+         DCOw==
+X-Gm-Message-State: AB4q+uGHr9uX8W68XGQ6z72nR7fRQoyk40buVncclX4r9x9wjwRg/rpy
+	hUW1uJoG6xVc96zlodjDllbuDUO9RRyRYQMGbbZDwt7zbJEbMABvM/Dkjh6G/qZn
+X-Gm-Gg: AZFdTZfQw7nhCVj03xwuiZOiNd8FjTeJ9dPNJkSp7BSn4Y8Da4dcnRT//6jrJn19rUD
+	bkcvY3nLNibwmjr6TthF5aIfmGG1lc08nlviZwC1aHkKRmpibLCh2hOUjBjyNp9HLQ9m8zcJa+t
+	fZhsF4VhFBwDxmpll7FNEAlP4iE488F8OgODQ4XB6deicLTwGsBAwZFacT74I04CsIcOchkIPbP
+	j5NP40/ijA3UZahgPspdDyuji4zj1XH8fZOfWZHnbF1wvIR5uKx4HGeveegbgF/FTCfEydhPYL7
+	jB9SKmiT6I0VsJm8CoahknM7bmzRBnLeFn6mINH6deyzOg0NxNb2VFMyG026T8NXLe5M/BqqRCY
+	2zXxdC0DY62CepfhWTOiVcxzg0Kj+zp9o4yKLdNCjIAlcYU/0L6hc4P00wb2KFMOgdLyEG1GGsI
+	HSdcJNJxbL9N3IAjpK4RrT0Etj3nBL38He5SYDdRF8bcoEmhXjcrVqE+cJKgATwo9E6V97qosRb
+	mvEUKSaEr7ULUxUITFc39e+2EPsPIAtr96cAAXgHnhoImZ4js76uhwdjZM+mIflWXLa7q5ECkPk
+	pE6ydiU3D7S7FhQLNmcjBoHTc1dhu6MK6nbnXKIdJyZjgKIpn+WNJsIXBBCuMG9ANysawSRWSoh
+	XAnbn2cKjch4NUxuQRcevf9kKFg+idjMZcwuIXauiwoI7QrfCrzsVgKG1HSWE3J6YeCnqcIk=
+X-Received: by 2002:a05:620a:2941:b0:94c:6567:1f90 with SMTP id af79cd13be357-951da0ba335mr50598985a.8.1797639903948;
+        Fri, 18 Dec 2026 16:25:03 -0800 (PST)
 Return-Path: <bruce.ashfield@gmail.com>
 Received: from [127.0.1.1] (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951e00d88a4sm12145785a.38.2026.12.18.16.24.33
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc350e64sm14248985a.5.2026.12.18.16.25.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 16:24:33 -0800 (PST)
-Message-ID: <6b25cec1.6ace130e.7926a.a65d@mx.google.com>
-Date: Fri, 18 Dec 2026 16:24:33 -0800 (PST)
+        Fri, 18 Dec 2026 16:25:03 -0800 (PST)
+Message-ID: <6b25cedf.f0b011bb.a8d37.ee76@mx.google.com>
+Date: Fri, 18 Dec 2026 16:25:03 -0800 (PST)
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
-To: chenqi_hycx@cetc.com.cn
-Cc: meta-virtualization@lists.yoctoproject.org, chen_q07@163.com
-Subject: Re: [meta-virtualization][PATCH] layer.conf: update selinux layer name
-In-Reply-To: <20261218010423.571585-1-chenqi_hycx@cetc.com.cn>
-References: <20261218010423.571585-1-chenqi_hycx@cetc.com.cn>
+To: richard.purdie@linuxfoundation.org
+Cc: meta-virtualization@lists.yoctoproject.org
+Subject: Re: [meta-virtualization] [PATCH 1/4] recipes/classes: Use booleans
+ for task and variable flags
+In-Reply-To: <20261214231300.48048-1-richard.purdie@linuxfoundation.org>
+References: <20261214231300.48048-1-richard.purdie@linuxfoundation.org>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
 List-Id: <meta-virtualization.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Sat, 19 Dec 2026 00:24:45 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10240
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Sat, 19 Dec 2026 00:25:15 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10241
 
-On Fri, 18 Dec 2026 09:04:23 +0800, Chen Qi wrote:
-> The selinux layer name has changed from selinux to meta-selinux to
-> conform to latest layer convention.
+merged
 
-Thanks Chen. I've fixed this with my own commit, "layer.conf: recommend
-meta-selinux by its new layer name", which will be on master-next
-shortly, so I won't be taking this one.
-
-It was flagged when I converted meta-virtualization to the new layer
-format .. I just missed that meta-selinux had since been updated.
+I did some more conversions after this, in "recipes/classes: use
+booleans for strictly checked variables" on top of the series:
+EXCLUDE_FROM_WORLD, INHIBIT_DEFAULT_DEPS, SSTATE_SKIP_CREATION,
+INHIBIT_PACKAGE_DEBUG_SPLIT and CLEANBROKEN across 22 files, so the
+layer parses with the strict checks in my builds. meta-cloud-services
+has the same CLEANBROKEN change on master.
 
 Bruce
+
+On Mon, 14 Dec 2026 23:12:51 +0000, Richard Purdie wrote:
+> Bitbake now uses boolean values for task flags. Update those flags
+> to use boolean values.
+>
+> AI-Generated: Uses Claude Opus 5.5
+> Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org
