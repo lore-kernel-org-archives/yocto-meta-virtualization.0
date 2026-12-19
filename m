@@ -1,109 +1,86 @@
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.7845.1797641716486312366
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.7856.1797641774066597185
  for <meta-virtualization@lists.yoctoproject.org>;
- Fri, 18 Dec 2026 16:55:16 -0800
+ Fri, 18 Dec 2026 16:56:14 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Hjfk5Edm;
- spf=pass (domain: gmail.com, ip: 209.85.219.49, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-91f0274f88cso27785576d6.0
-        for <meta-virtualization@lists.yoctoproject.org>; Fri, 18 Dec 2026 16:55:16 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=NeSRs+ul;
+ spf=pass (domain: gmail.com, ip: 209.85.160.179, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-53644b28706so29493091cf.3
+        for <meta-virtualization@lists.yoctoproject.org>; Fri, 18 Dec 2026 16:56:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797641715; x=1798246515; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1797641773; x=1798246573; darn=lists.yoctoproject.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=OGiiPvPJx4dtr5xQ/332x+qBuLqGue0sOMQyphA3oi0=;
-        b=Hjfk5EdmPKhUOxVqq9ffyA5IZ4IiCGpwa5tvp0ZKB+rjbyMX9BB1Imv5wObZ8ZO6KJ
-         sI0jbG7Y39zL5F+WyjMokBvt6QqI5Sx1336zOs9y9oubE8sc+y6hA7DOosdSJRmrTD2n
-         R9KxpXo6/Z1jwL0wP2dacXSfME5kJHTIiTve1ttUPYEk1RYTfMcMpUrCKchrfD5QL5jZ
-         ZkQIGswkzYRk+rlpk9+K9ue0Z5iAN1n2KobleBZMnShcjvgMd15xNsG7D2wOcXZ3+U01
-         aUV1lW388//ipIrkG5/ogqzai0O7Uc+dTfRp97fVKkmS9DqwglPCWKwMBLXi/ZchL9dx
-         +jDg==
+        bh=rYmPpV1GNhsFGm2R2ZPsx6rDT+DE+294UkQ3laUM2R0=;
+        b=NeSRs+ulv39TqV6FgDzpf8DHsd8PVVIFahHZshtCWZyh2hO/JiLoWBh5EEZ5XlWnsL
+         TBc86ti5/siQ7qSAxdkdecX//JzrQsmCqnrDMIarSGmeTl639lKZME7IHoXzOhv+B2FA
+         VG5d4KG2DI+R+UX5UrTkLX8kKbSq3smVrp9mG8lO/hUcQAmBhIrbVoevmrigcrsuJmpL
+         tgzh185nNQwfO83GBsPaauoSJSPOFniWdVcEanHHmAx35KeLgiUWQR8iw+CUr5g/pgYd
+         7fn9kWlawBxM+L4ziNovaCBIVY9OGAjVKxskYnZ/kM7sWBeRsIfuq/qGhKNlZJ1uqfQW
+         eKug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797641715; x=1798246515;
+        d=1e100.net; s=20260707; t=1797641773; x=1798246573;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OGiiPvPJx4dtr5xQ/332x+qBuLqGue0sOMQyphA3oi0=;
-        b=fmnfGi9UGCi075pqi4e9tsXF/PXr138ZAbmlViyBZ6x3RrHyC90ZStJnvnlQnVVWxu
-         IYzGOUl+LqpGjy2HCcFIbNbO8/hg3U3Z6xe2xErNHDIkgCuvEltNugCgneqGFaiPGw6U
-         5Wf2h9OhCcTBNA62Jcy9p/xBa6l78v1pq/tz26XrCjP6iTqIiK32dGiMqkUl+8iA5TF7
-         QJmYs9IaWEoVl95DiJO0y1DvG3x1crT7GVKmuDIGJE9XZZVvRkSyIIrNnKdjDF+JVNWz
-         uxzJt2e7K+qrEaOo/YR8osy521Nj6bl3DZxVlGU8IODGr7evgGK7jrSqEurT2BGkAOYL
-         m+rA==
-X-Gm-Message-State: AB4q+uGCSufOu62t37jmniP/OOuep8gx5aQqHJrdrbbDVEKQ+Hzv88Q0
-	PJwc55vqHmQPT2UF+jgsQu8lByMqw29ub6jByIke6TWcVzaDEe3EEH3y
-X-Gm-Gg: AZFdTZf6K2VWVXN8L24W0jjh0m1/k2fs0mNwl4MPmWTczncSUI/9GQanzBvhk3dy2Y7
-	uP03+7KnwhziMNCO5DjLcj/KKnuv9Du7JS94YniPXYO34BXzZmlD/qVIYdC+Yaq4B9o6/CoTFvp
-	u/PLcyQp1Dl+V7R3XvpGxKJdPep/+vvYhnenYanV+burwO2GJ3wcmqf8gj1AwCnJIjGLsgiyvM7
-	8MtHcSNIh9G/EFfsDtPW9jwe7e8OsLHxFVG/G+DRBkkIk7EgQR0kRYhLtED5ta1M5gjFokVqtrc
-	xWjSotSOSA+ycXuLsjCyrIcuWHrU8UbpojIF7JLc00l2j84+JjHJMNQUcwCMxNlKoAHYZJMAN7T
-	XckySPL5pnPGJRf6X4sANB/4ixDpGMg3v8NFi7zlcp1HSmvdaoGpShNGpC5OFItbZeeiuMW/a9v
-	S4MtPQ+WrtYI87KxLQ3iePscqt7cd/asSmlii+TuuNqZIPAewKemjzn0DbPCoU6ygb7cAeHd9vk
-	hoCe73+8oCKIW5ElFP0hIb4fP4Ls865i7izvo4zGXyxjuuiqN5POcxXQAIC7867Y0Jj3XMlJ/Xn
-	g+Vl7gWL3mR3pPFl//hBIn5h09RmslPoebBvYSTMOASj1Q9fAyB/4ZLhnr3AG5XpEg2o6cGlTlU
-	mgciDQaeGZSS9k2tcPF3ukTRfvlXV34jKNhHHF1+H6rmJxaDeKy2R/CVEzJGmvldxN5rLvow=
-X-Received: by 2002:a05:6214:448e:b0:924:3054:ed3e with SMTP id 6a1803df08f44-924715f72aamr2290396d6.1.1797641715358;
-        Fri, 18 Dec 2026 16:55:15 -0800 (PST)
+        bh=rYmPpV1GNhsFGm2R2ZPsx6rDT+DE+294UkQ3laUM2R0=;
+        b=T5UOfpwfl7ode/9SsyzAX9N3m4pdw4iEK93pmZ9TdDfRLDIC1SWjuEFBQkZmxrD3mn
+         OeXUvLAs8kVrJx3hmfHRQZoE2DPtqVqC0qio3NI8D18AFHkQAkc/72e18cRRwznLGHz9
+         U2T+2xBCy7k8m5FNbLQHJu7g5IsI+TCpypFYb9KbaThIyEEkLTZUaStyLLNFcLpMEi9O
+         ZnYYFJmuSkgxcktTSTIg9hQmhMaOVsD81YlcnUb2QTXgm2H9h5GuA+LH9DnFlKD1aH1S
+         ZbmsbxKUUACGpF3Kc00BLCrz21PWAVSiulc3dW28NtGd775zp+9CRxFVtkZwD8Ot8XAo
+         nygA==
+X-Gm-Message-State: AB4q+uH/dIJblTZxV7nVyFKrm12zidMlhUl9zBRC8UdMT/j7lUVKbvK0
+	8gTUDb69VXk8TEGdi1j9CQ8pFH8phVXfpPDeoikcq5Guijgr/NQL3As8
+X-Gm-Gg: AZFdTZeJrQVUna4Y7/pwz/POGER6WqKwYOgt4t/3XY5OHLcM4Zdkby7HvCZ0ZzlHO9c
+	WWwj0aYQsawkdR132h95IoAb5OkybjhzGRGCCKPCJvPyHktjPgxgae8dKisCq6vNCrEJcNfGxx8
+	h7ljGV+RJXuf6ezQeVuR9JBJ8bcCDXPtga8ttFvD36/VnMckDkeytZWRGvRX3dM2WOGtSuo4LG3
+	4nl/uWvE2yaCxwAdvnV/cn4ReG0/l4GFwpi2dNnalNWQouMA93qHzeX/sh8+PD4Hj91kn1+VxQm
+	rZelQZaPfkVpvb+BNuqfY30KSHCf1akDNHLqrdPBH7OYuaXqqeSEgMrhKGp/BXueiYWgON6USx3
+	VEUDBW91qsnSU0rr8Jh2GdQxGnwd7EWp9M+ss9eqBE8VxF7sxW7Ww5c9pS/YOt0Pq8g8eLQ9YtX
+	Au0VsRiJzvtNKIA2DhaY/Te/Bow5v3v9hscz2dFvXT/BmgadkAbk/z1b4tQ1xI4mRSGWjtWlQWM
+	eEhGMtSULpCkl7Ing/YeHYugJanimeBxuz30DG2OM+SAPIyRJxIJ0OZ0R3ykOSD9VwVsm004/YY
+	8qneLF+cGCQt9PyRbfH0SdxX2kFP3RPW2nOu1g897h/dR8MlnpoXWJi2UP3DkRoidShAwWEEPJx
+	rWMprYHQBl8Jfq8ZNbNZhFbI9fsFUMtoFhsJbdFFg/NgdHIae4kdgwFfqzMeeRvaBMovALI8=
+X-Received: by 2002:ac8:444d:0:b0:560:2bbf:8dd3 with SMTP id d75a77b69052e-5606a6420a2mr3985731cf.70.1797641772937;
+        Fri, 18 Dec 2026 16:56:12 -0800 (PST)
 Return-Path: <bruce.ashfield@gmail.com>
 Received: from [127.0.1.1] (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef4057fsm1348036d6.35.2026.12.18.16.55.14
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a6988fasm2222501cf.28.2026.12.18.16.56.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 16:55:14 -0800 (PST)
-Message-ID: <6b25d5f2.738847b4.370ad4.d8ee@mx.google.com>
-Date: Fri, 18 Dec 2026 16:55:14 -0800 (PST)
+        Fri, 18 Dec 2026 16:56:12 -0800 (PST)
+Message-ID: <6b25d62c.d49f74f3.399fc.092d@mx.google.com>
+Date: Fri, 18 Dec 2026 16:56:12 -0800 (PST)
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
-To: sven.reschke@web.de
-Cc: meta-virtualization@lists.yoctoproject.org
-Subject: Re: [meta-virtualization] Thanks and possible bug in go-mod-vcs.bbclass
-In-Reply-To: <3a6ffa40-5a87-4845-8dc5-d721ebb5c912@web.de>
-References: <3a6ffa40-5a87-4845-8dc5-d721ebb5c912@web.de>
+To: hfranco@baylibre.com
+Cc: meta-virtualization@lists.yoctoproject.org, rnunez@baylibre.com
+Subject: Re: [meta-virtualization][PATCH v2] xen: add initial riscv64 support
+In-Reply-To: <20261130151413.976786-1-hfranco@baylibre.com>
+References: <20261130151413.976786-1-hfranco@baylibre.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
 List-Id: <meta-virtualization.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Sat, 19 Dec 2026 00:55:25 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10245
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Sat, 19 Dec 2026 00:56:15 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10246
 
-On Fri, 11 Dec 2026 20:42:26 +0100, Sven Reschke wrote:
-> First of all I want to thank you for your great scripts for generating
-> recipes for go language software.
-> Before I was using your old oe-go-mod-autogen way, which was a bit
-> cumbersome and required manual work. Now I wanted to switch to the new
-> oe-go-mod-vcs way and it worked much better :-)
-
-Thanks .. good to hear it's working better for you than the old way.
-
-> I found one issue during the compile step, after the do_discover_modules
-> step. I've received the following error message:
-> ../../pkg/mod/cloud.google.com/go/storage@v1.71.1/grpc_metrics.go:24:2:
-> github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric@=
-v0.63.0:
-> parsing go.mod: | module declares its path as:
-> github.com/GoogleCloudPlatform/opentelemetry-operations-go | but was
-> required as:
-> github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric
-> After some back and forth with the AI (sorry for that), it seems that
-> the problem is, that the .mod file contains a comment as the first line.
-
-No need to apologize, the diagnosis is right. That go.mod starts with a
-"// Deprecated:" line, which is how Go marks deprecated modules, so it
-won't be the last one we see. When the class couldn't find the module
-line it fell back to the root of the repository, and picked up the
-wrong module.
-
-> The following is the patch I've applied to my local environment. It's
-> not beautiful, but it seems to work at least on my end:
-
-I've fixed it with "go-mod-vcs: find the module directive past go.mod
-comments", which will be on master-next shortly. It's along the same
-lines as your patch: both places that
-read go.mod now skip comments and blank lines until they find the module
-directive. It also fixes the subdirectory search for quoted module paths
-and ones with a trailing comment, which had the same problem.
-
-If you get a chance to try it with ntfy and drop your local patch, let me
-know if anything else turns up.
+merged
 
 Bruce
+
+On Mon, 30 Nov 2026 12:12:28 -0300, Hiago De Franco wrote:
+> Add riscv64 to the Xen architecture mapping and allow the Xen hypervisor
+> recipe to build for it.
+>
+> Xen sets its own -march and -mabi flags for RISC-V, so clear TUNE_CCARGS
+> for riscv64 in the same way as is already done for aarch64.
+>
+> The Xen tools do not support riscv64 yet, so skip the xen-tools deploy
+> dependencies on that architecture.
+>
+> Add a qemuriscv64 section to the Xen build and boot documentation.
+>
+> Tested-by: Ronaldo Nunez <rnunez@baylibre.com>
+> Signed-off-by: Hiago De Franco <hfranco@baylibre.com>
