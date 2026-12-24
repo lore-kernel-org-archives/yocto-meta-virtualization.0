@@ -1,148 +1,298 @@
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2494.1798083190031654040
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8544.1798118189869066156
  for <meta-virtualization@lists.yoctoproject.org>;
- Wed, 23 Dec 2026 19:33:10 -0800
+ Thu, 24 Dec 2026 05:16:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=ODQiOV3L;
- spf=pass (domain: gmail.com, ip: 209.85.160.171, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-560203069c7so22736911cf.1
-        for <meta-virtualization@lists.yoctoproject.org>; Wed, 23 Dec 2026 19:33:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798083189; x=1798687989; darn=lists.yoctoproject.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VW+Rbq1/+XXNYVZCfhAvKh0eGHHZDMfxpCWGwXxPr6w=;
-        b=ODQiOV3LO0wPsSbniDDC9AsyAXsRsVTEIxygjDYjVFAkjf3lH4KJKpRewCzcJMimZl
-         YttYHUdrP/HZYPBWzgOlvRHtab7VX5XIVZm/ngtzCDb1wjF9qmHxRXQQewBmc83ECzFv
-         haTPrN7YQFK2z8TDUzkLc3OfH8a6Ey6IMecnqTkzr6tvJ+VGEkOUKO1E1EdRJJEgiF0H
-         CJQJ4+OS6udP5W0/N/ytQi8w6p780ttb/azAOT++Nm9A/5f7tRtmrsE/IA8QPk63k3bw
-         n3ruS/RYnYusmTh/uiaggw+0KTp5MDDXF2T6IxEtp2aOsyDiZKCVjSpDwvBWDhvdqvyB
-         adbA==
+ dkim=none (message not signed); spf=pass (domain: gmail.com, ip: 209.85.128.47, mailfrom: thomas.roos.1983@gmail.com)
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so19945475e9.1
+        for <meta-virtualization@lists.yoctoproject.org>; Thu, 24 Dec 2026 05:16:29 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798083189; x=1798687989;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1798118188; x=1798722988;
+        h=to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VW+Rbq1/+XXNYVZCfhAvKh0eGHHZDMfxpCWGwXxPr6w=;
-        b=anH2MDHxbzNZS8MkeKRMCityAqDNv3ddDoTIPGJSVqadO4rgODmj8wdA1V6vpNnVFC
-         4D+t2jtwQomxWAtV6qxmz90gF80Nezb6vip25EkXiDjinHQTkYTJ5ALIDnfKhkkqwgoN
-         rp7YudVwsq7maSok2NVBFMp7K8SBS6bZtjskLonLUNxU3Z4v+YJc+MrUrJhvtHUb4ufY
-         In969G68nYG6A0y41B9IjhCYdP6s8cSYhUuUTI76ywM/drsoU0zA5uh2SxhSwQQT6I5n
-         2j6sGijSvJmwS0bV38qPfCas4BrnbEhiLvHUty3Z0JTwxfjLL8G7L2HHA3SC7Kaju6t9
-         d8/g==
-X-Gm-Message-State: AB4q+uFe4xzpI+tIdk7fiPc6Yk6sVaBFKomGFV52HAd/YDLaBUzcLjag
-	5JOB0kq50Duq4YRr4dl/fJD3gQ/y8pMQphSnFrYLKRHgRE5oFecZl8Nqyp1/Ax5y
-X-Gm-Gg: AZFdTZfhd19NcSppdfMwkU007VwRubtFk/YB53z0a1y/Zer2f5wxIPxsMAU5Nx/qn8D
-	/2n5KWo7cQ6GlwaT/KvqT0SiDc60mp4zIv7lt6PSAu0rPKaps7UWTX5BiMJdeOgI4nVSuVz862q
-	CzUsu5YVfcHqo3LrRYSdFMojLbN5Dbcj6u9gp9v5USeHRBJcN6zABdpI6wjD7uyDy24BLDlOPyD
-	ZNky8EzQhOo1H6Y8ekG4lC4aQ1c4LbcejX6M4z2g1I1R0xH85RqGDFCLUrjX3NWkSfzJ6l+/+2o
-	VeSzJoLi4XLgCF0WwMt/qScRlMMX2RaW2ygAdnAyF/ee01NCF8JPmFfXyskh7nPQsY7ztjHMcjA
-	np5vJ3nlg3qFi+K6h9YIzldqm/GaGRhIkMSJK6E8zy+vb5jYs4UB+8KzJ23C62xYKeJD+B/+eAH
-	nmLRK2ZdyRlu4nS/af6t/i5tfzDyZ0jrbK+Uf56Jxx+ke0dAfDsugBFzaRK+fQuL24w8Ln6Spwr
-	Yjf0kQZwD6poIcEFLreoKhMWPcS9bWZBe3TmEs7ZsIIXy+g1C+3i8EmnUYT925/TQWmcTbqkBLU
-	8yslNSI3a597sKvskfcsMpRnr2MnRioJaSSvArHO5ptCuSxMc8q7L9yyrz4WetNLlYoozOXKaf/
-	eR0iCuROpmF1lsEfkkYX1ABjx5i2eGT0iwdQNrNRBL1PmF1GS7xzeLayZeycvBcG56DfxN66Kmc
-	hrTXpC1ClxBZR6cQa7
-X-Received: by 2002:ac8:5a0d:0:b0:55e:d4f2:33fb with SMTP id d75a77b69052e-5608f4aa54amr133988971cf.75.1798083188821;
-        Wed, 23 Dec 2026 19:33:08 -0800 (PST)
-Return-Path: <bruce.ashfield@gmail.com>
-Received: from [127.0.1.1] (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a68591fsm135456421cf.27.2026.12.23.19.33.08
+        bh=1BdDzH2fQXUIs0Dky7bmM6crxU4ZoXUTLd0hLuW83Fw=;
+        b=qXMW010zDY2TGaE5FONsEiTwtoODNcC8UwHyCdaCXtah9it5GyWLqHRqlVgWKo26F1
+         NH2sCuH3Sara48OztL/0ulYSprLqD3ECk71qD05UPxj7NRtWsC3h+InJ8BY4k7AGgCI2
+         YqAB1RHhwEeSgKKOy6dAOEaQ4gNCrEql8q+mo1HGBTbuoebjhq0QWtniTjKordTZ9CRw
+         dUDlu4TW8sKZp+a87he7Yk96iaEkUOkaYe8UCMebG5u2FkX3KcfUdaWCELfSswn0PzQV
+         woL19gaLy1SSFl7QdHuspOz/4ifKK062aXME1bG+OUWGMUMkGg1L0vwua4Do4mR7g5JL
+         0g1w==
+X-Gm-Message-State: AB4q+uFgLElP3MgLq2PUqK+/d4MtO8VnYy13RI7FciEbcEuz1BqEVj9U
+	fo6uOkDqDMGXMHrhgzRZoS5GAIdKpWikPOg9WQ+f6HOXJyoSeBMdpL+ZOrJSe6PMZcQ=
+X-Gm-Gg: AZFdTZeAMsbqpU+Kjfil+u9e1Ij5HiTpaq/60ltpvP9NIkpCcnv7pmI2BSHWIEmaku5
+	aC7fAxuRkp4ZDwK0IgvngixZEA1haw56GvHAQlV2WRTrTerhFjLFCBQr94ltZfAxPhPT3NRBpSV
+	jpN3dcW++8DBvChpMwYlMmLeeLaU3B/vflZnG4rVm4BNozH7ImKwwcSNtQENRwsg3lc4x5/IomB
+	sc45Ij65mbJhVpJAnJRAN0lNLfY4uGEaKA4MXJwxtHwBdur0iBsG1nXVO+WmjAZjlW4DMNk9gpl
+	Seq0mxHAHKcTcFrXXrxpkF31WulI/5vydn04cC40yz5055qos0YFbDaBwH8BqH/KtFiOuyXMjHo
+	bZ7InvtYhcFEuSoFKyE5emU7gKz3mIRuulwbkNg6EStny2H6KkMgGUUQhOxMgjOWSY28nneF79c
+	eMXharcjbzW0GjSfhyiqHp+R10ryXFMFuznk0D24RUJtJjXkpikZve3eKB/ZbOhqsmFZFnS0Tx7
+	jNim3XqBJ4B6SOL9MItrWANjIIDaRtuPMJCtP43t0aDlYvcS5EL7z6KhhRCflN5QPwoChMMarVs
+	/pWgwSLLFAS20AWsYg6rDsMZu0mpvn+y/uIp/WjSSYnKfRJ/zsgPklcXpqq75TlY4p3yiGF2CCh
+	Y8kYIuHo+GlLQKyArQaJqB9nHnGZk4clwYIwbMJvr6O3ndvxykTqAmp2UzG9oENKJmBzz6A==
+X-Received: by 2002:a05:600c:3b9d:b0:4bd:ca55:7184 with SMTP id 5b1f17b1804b1-4bdcf85be56mr154220805e9.3.1798118188032;
+        Thu, 24 Dec 2026 05:16:28 -0800 (PST)
+Return-Path: <thomas.roos.1983@gmail.com>
+Received: from [192.168.0.22] ([2a02:810d:ae08:d00:49ed:8b87:61b7:5501])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm383697465e9.1.2026.12.24.05.16.27
+        for <meta-virtualization@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 19:33:08 -0800 (PST)
-Message-ID: <6b2c9274.a9a8a742.c8620.8616@mx.google.com>
-Date: Wed, 23 Dec 2026 19:33:08 -0800 (PST)
-From: Bruce Ashfield <bruce.ashfield@gmail.com>
-To: meta-virtualization@lists.yoctoproject.org
-Cc: Thomas Roos <thomas@roosesweb.de>
-Subject: Re: [meta-virtualization][PATCH 0/3] libkrun: run containers as small
- virtual machines
-In-Reply-To: <20261224-libkrun-v1-0-ff5e7eb5fb6d@roosesweb.de>
-References: <20261224-libkrun-v1-0-ff5e7eb5fb6d@roosesweb.de>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+        Thu, 24 Dec 2026 05:16:27 -0800 (PST)
+From: Thomas Roos <thomas@roosesweb.de>
+Date: Thu, 24 Dec 2026 14:16:27 +0100
+Subject: [meta-virtualization][PATCH RESEND v2 1/4] linux-yocto-krun: add
+ recipe
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261224-libkrun-v2-1-864d6bd2cab1@roosesweb.de>
+References: <20261224-libkrun-v2-0-864d6bd2cab1@roosesweb.de>
+In-Reply-To: <20261224-libkrun-v2-0-864d6bd2cab1@roosesweb.de>
+To: meta-virtualization@lists.yoctoproject.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798118187; l=7170;
+ i=thomas@roosesweb.de; s=20261222; h=from:subject:message-id;
+ bh=Up/f1/KAJ066q1IJLCl8FAhUJeGkbI9+9W86ufwwbYU=;
+ b=9Wcp2cHd2fgyrMheAIFBbX2ehbr/lkXQq0TJahsY2Shq6miVNuLIa18VIHSWPg9A6jWNm+Tzs
+ KjytHfS0o81CGPbOt+5fb0PHaBK0tibOQB7/guS07axiGq4CdwNclEQ
+X-Developer-Key: i=thomas@roosesweb.de; a=ed25519;
+ pk=GZwKL/Qvq2KBmk/P/CZ47Z5bSM9Exb7p633PoRhVb8E=
 List-Id: <meta-virtualization.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Thu, 24 Dec 2026 03:33:18 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10249
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Thu, 24 Dec 2026 13:16:35 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10251
 
-> This series lets crun run each container in a small virtual machine with its
-> own kernel (krun):
->
-> - libkrunfw: the guest kernel as a shared library
-> - libkrun: the virtual machine monitor, also a library
-> - crun: a PACKAGECONFIG to use them, off by default
+Add a guest kernel for the virtual machines of libkrun. It is linux-yocto-tiny
+with its own kernel metadata, so it follows the updates of linux-yocto, takes
+fragments and is a kernel for the CVE check.
 
-Thanks for the series .. Let me open by saying that yes this does
-belong in meta-virtualization, but we need to do some work before
-it is ready.
+It is built next to the kernel of the machine, with KERNEL_PACKAGE_NAME. The
+hardware is always the one of libkrun, so the configuration does not include
+the drivers of the machine. It has no modules, as the kernel is one file.
 
-Choice is good. But the choices we offer need to make sense and
-provide features that are compelling. What's the elevator pitch for
-this ? There'a alread a long history of containers fronting VMs in
-meta-virtualization, so we have to consider it from That context. If
-you have a use case where crun + libkrun is the right fit (the
-KVM-only part, the single process VMM, something else ?),
+The recipe requires linux-yocto-tiny_7.2.bb, so the stable updates of oe-core
+arrive without a change here. When oe-core removes 7.2, it has to move to the
+next version.
 
-I had looked at libkrun a few years ago, but haven't been keeping
-up with it since.
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Signed-off-by: Thomas Roos <thomas@roosesweb.de>
+---
+ .../krun-kmeta/bsp/krun/krun-arm64-tiny.scc        |   8 ++
+ .../krun-kmeta/bsp/krun/krun-x86-tiny.scc          |   9 ++
+ .../krun-kmeta/bsp/krun/krun-x86.cfg               |  12 +++
+ .../linux-yocto-krun/krun-kmeta/bsp/krun/krun.cfg  | 120 +++++++++++++++++++++
+ recipes-kernel/linux/linux-yocto-krun_7.2.bb       |  29 +++++
+ 5 files changed, 178 insertions(+)
 
-The main problem for me is libkrunfw. It builds a second Linux kernel
-outside of linux-yocto, with its own source tree, its own config and
-its own make invocation in a library recipe. We had exactly that with
-runx, and getting rid of it was a big part of why runx went away. A
-kernel built that way gets none of the kernel tooling: no fragments or
-kernel cache, no -stable updates through linux-yocto, and CVE tracking
-sees a "libkrunfw" rather than a 6.12 kernel. That's a lot to take on
-for one runtime.
+diff --git a/recipes-kernel/linux/linux-yocto-krun/krun-kmeta/bsp/krun/krun-arm64-tiny.scc b/recipes-kernel/linux/linux-yocto-krun/krun-kmeta/bsp/krun/krun-arm64-tiny.scc
+new file mode 100644
+index 00000000..94fe7381
+--- /dev/null
++++ b/recipes-kernel/linux/linux-yocto-krun/krun-kmeta/bsp/krun/krun-arm64-tiny.scc
+@@ -0,0 +1,8 @@
++# SPDX-License-Identifier: MIT
++define KMACHINE krun-arm64
++define KTYPE tiny
++define KARCH arm64
++
++include ktypes/tiny/tiny.scc
++
++kconf non-hardware krun.cfg
+diff --git a/recipes-kernel/linux/linux-yocto-krun/krun-kmeta/bsp/krun/krun-x86-tiny.scc b/recipes-kernel/linux/linux-yocto-krun/krun-kmeta/bsp/krun/krun-x86-tiny.scc
+new file mode 100644
+index 00000000..84edc23b
+--- /dev/null
++++ b/recipes-kernel/linux/linux-yocto-krun/krun-kmeta/bsp/krun/krun-x86-tiny.scc
+@@ -0,0 +1,9 @@
++# SPDX-License-Identifier: MIT
++define KMACHINE krun-x86
++define KTYPE tiny
++define KARCH x86_64
++
++include ktypes/tiny/tiny.scc
++
++kconf non-hardware krun.cfg
++kconf hardware krun-x86.cfg
+diff --git a/recipes-kernel/linux/linux-yocto-krun/krun-kmeta/bsp/krun/krun-x86.cfg b/recipes-kernel/linux/linux-yocto-krun/krun-kmeta/bsp/krun/krun-x86.cfg
+new file mode 100644
+index 00000000..f0aa9753
+--- /dev/null
++++ b/recipes-kernel/linux/linux-yocto-krun/krun-kmeta/bsp/krun/krun-x86.cfg
+@@ -0,0 +1,12 @@
++# SPDX-License-Identifier: MIT
++CONFIG_HYPERVISOR_GUEST=y
++CONFIG_PARAVIRT=y
++CONFIG_KVM_GUEST=y
++CONFIG_PVH=y
++# libkrun describes the processors in an MP table
++CONFIG_X86_MPPARSE=y
++CONFIG_CPU_MITIGATIONS=y
++CONFIG_MITIGATION_RETPOLINE=y
++CONFIG_IA32_EMULATION=y
++CONFIG_SERIAL_8250=y
++CONFIG_SERIAL_8250_CONSOLE=y
+diff --git a/recipes-kernel/linux/linux-yocto-krun/krun-kmeta/bsp/krun/krun.cfg b/recipes-kernel/linux/linux-yocto-krun/krun-kmeta/bsp/krun/krun.cfg
+new file mode 100644
+index 00000000..df21dd5f
+--- /dev/null
++++ b/recipes-kernel/linux/linux-yocto-krun/krun-kmeta/bsp/krun/krun.cfg
+@@ -0,0 +1,120 @@
++# SPDX-License-Identifier: MIT
++# The kernel is a single file, there are no modules in the guest
++# CONFIG_MODULES is not set
++CONFIG_64BIT=y
++CONFIG_SMP=y
++CONFIG_PRINTK=y
++CONFIG_TTY=y
++CONFIG_UNIX98_PTYS=y
++CONFIG_HIGH_RES_TIMERS=y
++CONFIG_NO_HZ_IDLE=y
++CONFIG_PREEMPT_LAZY=y
++CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE=y
++
++# libkrun lists its devices on the command line. It has no PCI.
++# CONFIG_PCI is not set
++CONFIG_VIRTIO_MENU=y
++CONFIG_VIRTIO_MMIO=y
++CONFIG_VIRTIO_MMIO_CMDLINE_DEVICES=y
++CONFIG_VIRTIO_BALLOON=y
++CONFIG_VIRTIO_CONSOLE=y
++CONFIG_HVC_DRIVER=y
++CONFIG_NETDEVICES=y
++CONFIG_NET_CORE=y
++CONFIG_VIRTIO_NET=y
++CONFIG_BLK_DEV=y
++CONFIG_VIRTIO_BLK=y
++CONFIG_HW_RANDOM=y
++CONFIG_HW_RANDOM_VIRTIO=y
++CONFIG_VSOCKETS=y
++CONFIG_VIRTIO_VSOCKETS=y
++
++# The root file system comes from the host
++CONFIG_FUSE_FS=y
++CONFIG_VIRTIO_FS=y
++CONFIG_DEVTMPFS=y
++CONFIG_DEVTMPFS_MOUNT=y
++CONFIG_TMPFS=y
++CONFIG_TMPFS_POSIX_ACL=y
++CONFIG_TMPFS_XATTR=y
++CONFIG_PROC_FS=y
++CONFIG_SYSFS=y
++CONFIG_EXT4_FS=y
++CONFIG_OVERLAY_FS=y
++CONFIG_INOTIFY_USER=y
++CONFIG_FANOTIFY=y
++
++# System calls that programs in containers expect
++CONFIG_BINFMT_ELF=y
++CONFIG_BINFMT_SCRIPT=y
++CONFIG_BINFMT_MISC=y
++CONFIG_MULTIUSER=y
++CONFIG_SHMEM=y
++CONFIG_AIO=y
++CONFIG_IO_URING=y
++CONFIG_ADVISE_SYSCALLS=y
++CONFIG_MEMBARRIER=y
++CONFIG_RSEQ=y
++CONFIG_EPOLL=y
++CONFIG_SIGNALFD=y
++CONFIG_TIMERFD=y
++CONFIG_EVENTFD=y
++CONFIG_FUTEX=y
++CONFIG_POSIX_TIMERS=y
++CONFIG_SYSVIPC=y
++CONFIG_POSIX_MQUEUE=y
++CONFIG_FILE_LOCKING=y
++CONFIG_FHANDLE=y
++CONFIG_MEMFD_CREATE=y
++CONFIG_USERFAULTFD=y
++CONFIG_TRANSPARENT_HUGEPAGE=y
++CONFIG_KCMP=y
++CONFIG_SECCOMP=y
++CONFIG_SECCOMP_FILTER=y
++CONFIG_SECURITY=y
++CONFIG_SECURITY_LANDLOCK=y
++CONFIG_BPF_SYSCALL=y
++CONFIG_LSM="landlock"
++
++# Containers in the guest
++CONFIG_NAMESPACES=y
++CONFIG_UTS_NS=y
++CONFIG_IPC_NS=y
++CONFIG_USER_NS=y
++CONFIG_PID_NS=y
++CONFIG_NET_NS=y
++CONFIG_CGROUPS=y
++CONFIG_MEMCG=y
++CONFIG_BLK_CGROUP=y
++CONFIG_CGROUP_SCHED=y
++CONFIG_FAIR_GROUP_SCHED=y
++CONFIG_CFS_BANDWIDTH=y
++CONFIG_CGROUP_PIDS=y
++CONFIG_CGROUP_FREEZER=y
++CONFIG_CPUSETS=y
++CONFIG_CGROUP_CPUACCT=y
++CONFIG_CGROUP_BPF=y
++
++# Network
++CONFIG_NET=y
++CONFIG_PACKET=y
++CONFIG_UNIX=y
++CONFIG_INET=y
++CONFIG_IPV6=y
++CONFIG_TUN=y
++CONFIG_VETH=y
++CONFIG_BRIDGE=y
++CONFIG_NETFILTER=y
++CONFIG_NETFILTER_ADVANCED=y
++CONFIG_NF_CONNTRACK=y
++CONFIG_NF_TABLES=y
++CONFIG_NF_TABLES_INET=y
++CONFIG_NF_TABLES_IPV4=y
++CONFIG_NF_TABLES_IPV6=y
++CONFIG_NFT_CT=y
++CONFIG_NFT_MASQ=y
++CONFIG_NFT_NAT=y
++CONFIG_NFT_REJECT=y
++CONFIG_NFT_FIB_INET=y
++CONFIG_NFT_FIB_IPV4=y
++CONFIG_NFT_FIB_IPV6=y
+diff --git a/recipes-kernel/linux/linux-yocto-krun_7.2.bb b/recipes-kernel/linux/linux-yocto-krun_7.2.bb
+new file mode 100644
+index 00000000..b1c2d4dd
+--- /dev/null
++++ b/recipes-kernel/linux/linux-yocto-krun_7.2.bb
+@@ -0,0 +1,29 @@
++SUMMARY = "Linux kernel for the virtual machines of libkrun"
++DESCRIPTION = "Small kernel without modules. libkrun starts it in the virtual machine of a container."
++HOMEPAGE = "https://www.yoctoproject.org/"
++LICENSE = "GPL-2.0-only"
++
++require recipes-kernel/linux/linux-yocto-tiny_7.2.bb
++
++# Next to the kernel of the machine, not instead of it
++PROVIDES:remove = "virtual/kernel"
++KERNEL_PACKAGE_NAME = "kernel-krun"
++
++SRC_URI += "file://krun-kmeta;type=kmeta;name=krun-kmeta;destsuffix=krun-kmeta"
++
++# The hardware is always the one of libkrun, whatever machine it runs on
++KMACHINE:x86-64 = "krun-x86"
++KMACHINE:aarch64 = "krun-arm64"
++COMPATIBLE_MACHINE = "(.*)"
++COMPATIBLE_HOST = "(x86_64|aarch64).*-linux"
++KERNEL_FEATURES = ""
++KERNEL_FEATURES:remove = "cfg/virtio.scc cfg/efi.scc cfg/fs/vfat.scc"
++
++# libkrun starts the uncompressed kernel
++KERNEL_IMAGETYPE = "Image"
++KERNEL_IMAGETYPE:x86-64 = "vmlinux"
++
++# The guest runs one container, krun.cfg has all it needs. The features for a container
++# host are mostly modules.
++SKIP_META_VIRT_KERNEL_INCLUDE = "1"
++META_VIRT_KERNEL_CHECK_WARNING_INHIBIT = "1"
 
-In meta-virtualization the preference (but not the only way) guest
-kernel for VM-isolated containers comes from linux-yocto (that is how
-vxn works), and I'd want anything else along these lines to do the
-same as an option. support linux-yocto AND something custom.
+-- 
+2.56.1
 
-The frameork for VM isolation (vxn) and the vcontainer runtimes
-that are part of meta-virt have KVM support arriving soon (as my
-presentations last year were saying), so it would be nice to align
-the offereings as much as possible.
-
-I actually see how I could use parts of libkrun to provide the KVM
-backend for vruntime, and it would allow me to create as little as
-possible that is new.
-
-> The versions belong together: crun loads libkrun.so.1, and libkrun 1.19 loa=
-ds
-> libkrunfw.so.5. The newer libkrun 2 and libkrunfw 6 do not work with it.
-
-That's the other concern. We'd be starting out on the old stable lines
-of both, pinned there by crun's dlopen. That's a maintenance burden from
-day one, and the kernel in libkrunfw 5.6.x is the one carrying the
-security exposure.
-
-As far as I can tell, crun's krun handler can already be given an
-external kernel (krun.custom_kernel and kernel_path in /.krun_vm.json,
-via krun_set_kernel), and libkrun only falls back to libkrunfw when no
-kernel is given. So a version that boots a linux-yocto kernel and drops
-libkrunfw might be possible. I haven't tried it though, and the default
-TSI networking depends on libkrunfw's kernel patches, so it would need
-passt or a tap device instead. Needing a patched kernel isn't a
-selling point, it is something I've avoided for the most part.
-
-I would be willing to carry those patches in a linux-yocto branch
-as part of getting it onto a common kernel base.
-
-In other words, I'm willing to put in effort myself on helping
-this get into the tree.
-
-One smaller thing for a v2:
-
-> +# After update_crates keep only the part of the Cargo.lock at the top, the=
- others are
-> +# for examples and tools that are not built
-
-The crates .inc needs to be what update_crates generates. A hand trimmed
-file gets lost on the first regeneration.
-
-Bruce
