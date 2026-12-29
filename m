@@ -1,237 +1,171 @@
-Received: from mout.web.de (mout.web.de [212.227.15.14])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.20595.1798411514901027652
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.9493.1798561738490254899
  for <meta-virtualization@lists.yoctoproject.org>;
- Sun, 27 Dec 2026 14:45:15 -0800
+ Tue, 29 Dec 2026 08:28:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: signature did not verify: crypto/rsa: verification error" header.i=sven.reschke@web.de header.s=s29768273 header.b=GLiTjGxk;
- spf=pass (domain: web.de, ip: 212.227.15.14, mailfrom: sven.reschke@web.de)
-DKIM2-Signature: i=1; m=1; t=1798411513;
- mf=PFN2ZW4uUmVzY2hrZUB3ZWIuZGU+;
- rt=PG1ldGEtdmlydHVhbGl6YXRpb25AbGlzdHMueW9jdG9wcm9qZWN0Lm9yZz4=;
- d=web.de;
- s=s29768273:rsa-sha256:m7jJmVEO2sZNiV8W1QLixk+iT4WY
-   99q/GthHSldUXTXAOan9EopmDj6/93jALL1M/8jzXRbxJ3FKSKA3/A3V+98tUm8ggBnYlrU/oEq
-   RE9CSLH8Ja+Q18M1K0R2aXlG/x2dsjTqfQVKLI0kSUdK1/75IPVJKEZr7WgyZ15hBcte4D5RKme
-   V+CNYNSitDmW4yAE6S/UtK6N7EjAa7NIkRVqa3CX5CsrJYLd90y824UdcCHNwPkAPfZA8DVncbW
-   VBUab4iWx/scIaUPw+Hllva3K4393ZtikomjvGgbhWwIFbi4INcgFSab/HW8Rn4nXyk0zVb9jc9
-   iIdOrWfrRZYfOA==;
-Message-Instance: m=1;
- h=sha256:
-   hJyz+lrBjem5YKFr6I8KYGWQP8ywMAf8fcvmkuZjUp0=:
-   mwPcSWhZY8wkUys3EBX6EN/G8+sHPZt3WZcTgGfu5rU=,
-  sha512:
-   57UHKAsIF92ULfQU+i32uHcBEukj+yJeY1C7Ig8mQXReHZVtUkiP8Wr04t9vQRmcNJ4cHIOzgPPN0aWIZSmguQ==:
-   IDJk6+OXfGjH1p1SiUg5wV2Pe7hMR65W0+64OLSIYX9k9V0atGGAj5ecJVonCKcLJyLAjar2rfGJfvS5O5Y2ow==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798411513; x=1799016313; i=sven.reschke@web.de;
-	bh=mwPcSWhZY8wkUys3EBX6EN/G8+sHPZt3WZcTgGfu5rU=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=GLiTjGxkbCqn+eHRl3j/A6F0JUbgCTsl3h+PN2wlzRi5ibRfKkSCL47H58L0JHFK
-	 wXwJ0XjOoStyRNIomycLpL506QN4KDKpFIQLXCqZpDxoXP4bJqlXjY6IckXUPUK32
-	 phCUEWfc5KQGIis0ppk2s5sRKu5Zg5hlmjc5qAPV7dYbTtMcWTXmJH7pw5XTNJ0u5
-	 LV6fTxIZhkqhqRB1B/D8rcFFgV+DUCcT1nJyRaiN2JCqZbUyA0Y8etvzJpV01s+jz
-	 oFesr6mG54FqJTaZd5yeymwO2egVkg4luxy9NKvX3ZdZ58SB35VK56b1sd+olXmcv
-	 9+akjNyAJE17pMM7vQ==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb005
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1Mf3qY-1yFLzW2EMU-00amvW for
- <meta-virtualization@lists.yoctoproject.org>; Sun, 27 Dec 2026 23:45:12 +0100
-Message-ID: <9e359ff7-e427-4a69-8af6-481b9c959123@web.de>
-Date: Sun, 27 Dec 2026 23:45:10 +0100
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=VGPzY9mP;
+ spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: benjamin.robin@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 324CC1A1C9E
+	for <meta-virtualization@lists.yoctoproject.org>; Tue, 29 Dec 2026 16:28:56 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EDED160772
+	for <meta-virtualization@lists.yoctoproject.org>; Tue, 29 Dec 2026 16:28:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1A14F1155006D;
+	Tue, 29 Dec 2026 17:28:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798561731; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=PK4r3/QGZ0eeJwHR+fbShE4cKr5DcAmgPyov6gcpA6o=;
+	b=VGPzY9mP9zOAdPW3bQMsviWXhj6Lms4Sf/EhjXyXaSd30Jyt60xiThIJOE1ygXBv/Dnv4d
+	znX0wiR1S13N7hnmegaxLTkDh6/6y6QQkyE52B1wCf9rFMGyQGE1bA/Rg/Sns1N+F7a1Pe
+	BRFcja2jaiOhSr2s7BUHLxpfnFK734P0znZ4ChFPh7/GrW654waj0ejX+D+zIKULpuMeL/
+	1dlhZ6574FWXtRhVWp7drE8/gGS2R05ne00eeE7QKX3q0sHdr1Tt0JYzUibSXDB/gLRDJm
+	dU2C6QdE5rT4R/NWiA++C10utcg9Yu41XITfOrDWfWZtQLK7nvn9r2xCa9ojmg==
+From: "Benjamin Robin (Schneider Electric)" <benjamin.robin@bootlin.com>
+Date: Tue, 29 Dec 2026 17:28:45 +0100
+Subject: [scarthgap][PATCH] containerd: update to v2.0.15
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [meta-virtualization] Thanks and possible bug in
- go-mod-vcs.bbclass
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-containerd-update-2-0-15-v1-1-8d7722868cc5@bootlin.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMMQ7CMAxA0atUnrHUmAQEV6k6hMRtzZBGcYqQq
+ t6dAOMb/t9BuQgr3LsdCr9EZU0N5tRBWHyaGSU2A/V0MUQ3DGuqXhKXiFuOvjIS9mgcWmvdmWJ
+ wVzdBy3PhSd6/9TD+rdvjyaF+f4MGX+oy+zzCcXwAfQ+LcocAAAA=
+X-Change-ID: 20261229-containerd-update-2-0-15-444532dc575f
 To: meta-virtualization@lists.yoctoproject.org
-References: <3a6ffa40-5a87-4845-8dc5-d721ebb5c912@web.de>
- <6b25d5f2.738847b4.370ad4.d8ee@mx.google.com>
-Content-Language: de-DE
-From: Sven Reschke <Sven.Reschke@web.de>
-In-Reply-To: <6b25d5f2.738847b4.370ad4.d8ee@mx.google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:QdgEbkxyMpDPWWwt15V6bAC9m7H9z8gfrVV4iTvv3uSlrIOo+AE
- qC8koWUG3MzIV4EtZFcYJjP8SPJGuF/m4R2atNDAFK/LgyYT/U1gHeTuWbbBbYNHfZhv879
- ymD0BG6qxQ8DgN1cuV97PJm0EBobfjjDZgzeiJ+Jwz/KSOeBy8vb+hde3zoEQdXrfyNhn2W
- ogQ0QH0GLwVg+yTUtu94Q==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:F6VZojGZWAw=;pD8PYOOVipy5ft25PVjPuoCYrcX
- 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
+Cc: olivier.benjamin@bootlin.com, miguel.gazquez@bootlin.com, 
+ thomas.petazzoni@bootlin.com, 
+ "Benjamin Robin (Schneider Electric)" <benjamin.robin@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <meta-virtualization.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Sun, 27 Dec 2026 22:45:21 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10257
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-virtualization@lists.yoctoproject.org>; Tue, 29 Dec 2026 16:29:07 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-virtualization/message/10258
 
-Hi,
+Bumping containerd to version v2.0.15, which comprises the following
+commits since v2.0.10:
 
-sorry for the late response:
-I:
-- reverted my local changes
-- cherry-picked your patch to the blacksail branch
-- deleted the previously generated go-mod-*.inc files
-- reran the=C2=A0 do_discover_modules task
+ac3d9297a4a3 Prepare release notes for v2.0.15
+898fa535c0d2 bump github.com/containerd/callscreen@v0.1.0
+0903ba05f2f8 remotes/docker/config: use strconv.FormatBool
+bc646768d40d containerd-stress: screen image pulls
+c863769180cd ctr: screen registry requests by default
+85624fa4c7a4 cri: add enforce_local_pull_destination_policy
+353661936811 transfer: add enforce_destination_policy config
+bdeb29260954 remotes/docker: add destination policy support
+7ef429a509b8 move host tlsconfig update to a separate function
+fae1bf98ab89 wrong explicitTLS value when dialTimeout is set
+3afd2bd3c9a4 cri: cache transports in registryHosts
+c95b11b1ac36 cri: copy slice in registryEndpoints
+2de8a4c82333 CI: update Fedora to 45
+d0d0de42df09 integration: deflake TestFailFastWhenConnectShim
+663f02ff2f29 client: restrict checkpoint runtime selection
+ad68c0c8dc44 docs: describe the annotations passed to the sandbox controller
+2633303d9074 cri: pass pod annotations to the sandbox controller
+071064528326 set annotations parameter in CreateSandbox request
+a922597f728f runtime: invoke shim.Delete when connection is closed
+3e6d4fec7a15 contrib/apparmor: Deny AF_VSOCK sockets in default container profile
+efc93108ce0a contrib/apparmor: Deny AF_ALG sockets in default container profile
+5092f25399d8 docker: fetch only from hosts with pull capability
+a0cc25d69004 vendor: github.com/go-jose/go-jose/v4 v4.1.7 (security)
+904c83820e26 vendor: github.com/go-jose/go-jose/v4 v4.1.6 (security)
+d976fa7e8d56 vendor: github.com/go-jose/go-jose/v4 v4.1.5
+eb3943cc6bfe go.mod: github.com/moby/sys/user v0.5.1
+431e45474108 update to go1.26.11
+eb7ad9db4875 go.mod: github.com/gorilla/websocket v1.5.1
+fb838e813045 go.mod: golang.org/x/net v0.60.0
+676045164549 go.mod: github.com/moby/sys/user v0.4.1
+2a78bb166489 pkg/oci: update TestOpenUserFileCapsReads to use newlined data
+a7ceef63ed6a go.mod: github.com/klauspost/compress v1.20.2
+6815e72d5884 go.mod: go.opentelemetry.io/otel v1.47.0
+ed60e46a8391 core/runtime/v2: remove uses of otelgrpc.UnaryClientInterceptor
+6d236b212f3b Update to go1.26.9
+f46458e2b777 Bump Go to 1.26.0
+c47406f06fe0 fix linter issues
+2bae78366012 overlay: use userxattr on tmpfs when it supports user xattrs
+91b917ee3f27 script/vm: install kernel-modules-extra from the image's point release
+09604a85e654 apparmor: allow signals and ptrace for unconfined stacked peers
+05f5b038c93e remotes/docker: close request body when authorization fails
+5ea335bfd699 overlay: don't override a configured index mount option
+a8862db5547a fixes for runtime_platforms migration
+228f3ab28a2b core/unpack: bound layer fetch concurrency
+ddd7d5bc4f50 core/unpack: bound queued layer references
+70046e05ff64 core/images: move traversal limits to an internal package
+22c79d183096 fixes nil config flakes for spec and runtimeoptions
+d314e3253e25 workflows: pin runner to ubuntu-24.04
+4cffe8296c0c ci: retry limactl start on VM boot failure
+03cf8c0f2b4b script/vm: mask systemd-tmpfiles-clean.timer
+ac1af6eb3cf2 workflows: update release actions to Node 24
+30145a48d25f Prepare release notes for v2.0.14
+21fd0a996b9c content, remotes: bound reads to expected size
+eb878c296ff4 script/critest.sh: always skip OOMKilled on systemd cgroup
+95be879a5c21 *: skip critest OOMKilled testcase for systemd cgroup
+9101dc4e31cd integration/client: fix TestContainerExecLargeOutputWithTTY
+16e119c179d3 ci:fix ci TestContainerExecLargeOutputWithTTY panic
+85b6459b2488 cri: should not follow log file
+1e0b4964e3f5 core/unpack: tighten comments around id-mapping label filtering
+6e92298203f0 core/unpack: don't honor id-mapping labels from image annotations
+1183551f12e8 seccomp: Use an allow-list for socket domains
+29ab0dcca0ad [CI] Prevents triggering of an inactive issue/PR check for forked repository.
+23c28d68ce44 Makefile: remove go mod download from integration
+4b397616648d ci: skip linters steps in private repositories
+db335dfa0d70 workflows: skip non-CI jobs in private forks
+87c035016f8a Prepare release notes for v2.0.13
+2dbcee240ed7 Bound Walk references
+a2e7a37e0c34 Bound Dispatch concurrency and references
+16ba4910feb5 pkg/oci: mask thermal interrupt info
+6850f41724f9 core/unpack: fetch layers of every config-sharing manifest
+d6a01e72ab3f Prepare release notes for v2.0.12
+56058341cb9f Set SystemTemp env var to config temp on Windows
+eebea8c4c912 cri: cancel ExecSync IO drain on context cancellation
+6c060c9525bd archive: skip redundant opaque whiteout walks
+88c95d56da27 core/remotes/docker: normalize descriptor URL origins
+7711c3d21889 core/remotes/docker: strip sensitive headers on desc.urls fetch
+84c6caa67d38 ctr: add --scrub-logs flag for Windows
+5fcdfaab2222 cri/config: use ScrubLogs by default on Windows
+b452f285600b ci: bound Go fuzzing by execution count
+a15448870588 CI: migrate Vagrant to Lima
+71a73c8a0f38 remotes: surface OCI error body on HEAD 403 via GET fallback
+24a2ac9db444 Prepare release notes for v2.0.11
+8f0774f1a0c7 Update go to 1.26.5/1.25.12
+f89266ecb9d2 ci: pin fog-json to resolve gem conflict
+179b642d662d fix:avoid content storage pollution by limiting the fallback on ref resolution
 
-With that the build worked out of the box, so I would say the issue is=20
-fixed :-)
+Signed-off-by: Benjamin Robin (Schneider Electric) <benjamin.robin@bootlin.com>
+---
+ recipes-containers/containerd/containerd-opencontainers_git.bb | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Thank you again very much for your work.
+diff --git a/recipes-containers/containerd/containerd-opencontainers_git.bb b/recipes-containers/containerd/containerd-opencontainers_git.bb
+index bd2a9117b098..6c6f6a45aac3 100644
+--- a/recipes-containers/containerd/containerd-opencontainers_git.bb
++++ b/recipes-containers/containerd/containerd-opencontainers_git.bb
+@@ -5,7 +5,7 @@ DESCRIPTION = "containerd is a daemon to control runC, built for performance and
+                support as well as checkpoint and restore for cloning and live migration of containers."
+ 
+ 
+-SRCREV = "ffa3ba0cfc08e443758c01c73a69db403d31ad1b"
++SRCREV = "b21075224aa87239b0dbb2e1a84217256a47250c"
+ SRC_URI = "git://github.com/containerd/containerd;branch=release/2.0;protocol=https;destsuffix=git/src/github.com/containerd/containerd/v2 \
+            file://0001-Makefile-allow-GO_BUILD_FLAGS-to-be-externally-speci.patch \
+            file://0001-build-don-t-use-gcflags-to-define-trimpath.patch \
+@@ -15,8 +15,8 @@ SRC_URI = "git://github.com/containerd/containerd;branch=release/2.0;protocol=ht
+ LICENSE = "Apache-2.0"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=1269f40c0d099c21a871163984590d89"
+ 
+-CONTAINERD_VERSION = "v2.0.10"
+-CVE_VERSION = "2.0.10"
++CONTAINERD_VERSION = "v2.0.15"
++CVE_VERSION = "2.0.15"
+ 
+ # EXTRA_OEMAKE += "GODEBUG=1"
+ 
 
-Cheers,
-Sven
+---
+base-commit: d14f92df630ea4d7e77b1fc0504c837db9c72611
+change-id: 20261229-containerd-update-2-0-15-444532dc575f
 
-Am 19.12.26 um 01:55 schrieb Bruce Ashfield via meta-virtualization:
-> On Fri, 11 Dec 2026 20:42:26 +0100, Sven Reschke wrote:
->> First of all I want to thank you for your great scripts for generating
->> recipes for go language software.
->> Before I was using your old oe-go-mod-autogen way, which was a bit
->> cumbersome and required manual work. Now I wanted to switch to the new
->> oe-go-mod-vcs way and it worked much better :-)
-> Thanks .. good to hear it's working better for you than the old way.
->
->> I found one issue during the compile step, after the do_discover_module=
-s
->> step. I've received the following error message:
->> ../../pkg/mod/cloud.google.com/go/storage@v1.71.1/grpc_metrics.go:24:2:
->> github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/met=
-ric@v0.63.0:
->> parsing go.mod: | module declares its path as:
->> github.com/GoogleCloudPlatform/opentelemetry-operations-go | but was
->> required as:
->> github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/met=
-ric
->> After some back and forth with the AI (sorry for that), it seems that
->> the problem is, that the .mod file contains a comment as the first line=
-.
-> No need to apologize, the diagnosis is right. That go.mod starts with a
-> "// Deprecated:" line, which is how Go marks deprecated modules, so it
-> won't be the last one we see. When the class couldn't find the module
-> line it fell back to the root of the repository, and picked up the
-> wrong module.
->
->> The following is the patch I've applied to my local environment. It's
->> not beautiful, but it seems to work at least on my end:
-> I've fixed it with "go-mod-vcs: find the module directive past go.mod
-> comments", which will be on master-next shortly. It's along the same
-> lines as your patch: both places that
-> read go.mod now skip comments and blank lines until they find the module
-> directive. It also fixes the subdirectory search for quoted module paths
-> and ones with a trailing comment, which had the same problem.
->
-> If you get a chance to try it with ntfy and drop your local patch, let m=
-e
-> know if anything else turns up.
->
-> Bruce
->
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#10245): https://lists.yoctoproject.org/g/meta-virtua=
-lization/message/10245
-> Mute This Topic: https://lists.yoctoproject.org/mt/122718281/10795448
-> Group Owner: meta-virtualization+owner@lists.yoctoproject.org
-> Unsubscribe: https://lists.yoctoproject.org/g/meta-virtualization/unsub =
-[sven.reschke@web.de]
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+Best regards,
+--  
+Benjamin Robin (Schneider Electric) <benjamin.robin@bootlin.com>
 
